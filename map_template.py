@@ -20,7 +20,7 @@ def build_elev_svg(prof):
   return "".join(out), f"{round(min_e)}m – {round(max_e)}m"
 
 def build_map_js(payload):
-  js_lines = [
+  js_lines = (
       "(function(){",
       "const dot=String.fromCharCode(46),data=__PAY__,gm='https://www'+dot+'google'+dot+'com/maps?q=';",
       "const lnk=(la,lo)=>'<'+'a href=\"'+gm+la+','+lo+'\" target=\"_blank\">Open in Google Maps ↗<'+'/a>';",
@@ -46,7 +46,7 @@ def build_map_js(payload):
       "L.marker([data.latest.lat,data.latest.lon],{icon:latestIco,zIndexOffset:1000}).addTo(map).bindPopup('<b>🚴 Latest Position</b><br>'+new Date(data.latest.time).toLocaleString()+'<br>'+lnk(data.latest.lat,data.latest.lon));",
       "if(b.length)map.fitBounds(b,{padding:[35,35]});",
       "};document.head.appendChild(js);})();"
-  ]
+  )
   return "\n".join(js_lines).replace("__PAY__", payload).replace("list()", "[]")
 
 def render_html(d):
@@ -65,7 +65,7 @@ def render_html(d):
     weather_inner = f'{lt}div style="border-top:1px solid #bbf7d0;margin-top:7px;padding-top:7px">{lt}div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#14532d">{lt}span style="display:flex;align-items:center;gap:5px">{lt}span style="font-size:15px;line-height:1">{w["icon"]}{lt}/span>{lt}b style="font-size:13px">{w["temp"]}°C{lt}/b> {lt}span style="font-size:11px;color:#166534">({w["desc"]}){lt}/span>{lt}/span>{lt}span style="font-weight:800;font-size:12px">💨 {w["wind"]} km/h {w["dir"]}{lt}/span>{lt}/div>{fc_wrap}{lt}/div>'
   elif not d["is_live"]:
     weather_inner = f'{lt}div style="border-top:1px solid #fecaca;margin-top:8px;padding-top:7px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:700;color:#991b1b">{lt}span style="font-size:17px;line-height:1">🛌{lt}/span>{lt}span>Off ta bed{lt}/span>{lt}span style="font-size:15px;line-height:1">💤{lt}/span>{lt}/div>'
-  parts = [
+  parts = (
       f'{lt}!DOCTYPE html>{lt}html lang="en">{lt}head>{lt}meta charset="utf-8">{lt}meta name="viewport" content="width=device-width, initial-scale=1">{lt}meta http-equiv="refresh" content="900">{lt}title>Tour De Phil - Cycle Tracker{lt}/title>{lt}style>html,body{{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:sans-serif}}{css_anim}{lt}/style>{lt}/head>{lt}body>',
       f'{lt}div style="position:relative;width:100vw;height:100vh;overflow:hidden">{lt}div id="cmap" style="width:100%;height:100%;z-index:1">{lt}/div>',
       f'{lt}div style="position:absolute;top:14px;right:14px;z-index:1000;background:rgba(255,255,255,0.96);padding:14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.15);width:285px;transform:scale(1.1);transform-origin:top right">',
