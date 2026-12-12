@@ -419,7 +419,6 @@ print(
 )
 
 import json
-from IPython.display import HTML, display
 
 def build_elev_svg(prof):
   if len(prof) < 2:
@@ -515,7 +514,6 @@ def build_map_js(payload):
 print("✅ Helpers ready")
 
 import json
-from IPython.display import HTML, display
 
 d = TRIP_DATA
 mk = d['mode_km']
