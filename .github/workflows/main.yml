@@ -12,12 +12,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
-          python-version: '3.11'
+          python-version: '3.12'
       - name: Install dependencies
-        run: pip install requests global-land-mask
+        run: pip install requests numpy global-land-mask
       - name: Build map
         run: python build_map.py
       - name: Publish updated index.html
