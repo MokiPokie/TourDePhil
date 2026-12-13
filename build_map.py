@@ -620,7 +620,14 @@ html = f"""
   {lt}/div>
 {lt}/div>
 {lt}script>{js_code}{lt}/script>"""
-full_page = f'<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="900"><title>Tour De Phil - Cycle Tracker</title><style>html,body{{margin:0;padding:0;width:100%;overflow-x:hidden}}</style></head><body>{html.replace("height:895px", "height:780px")}</body></html>'
+full_page = (
+    '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport"'
+    ' content="width=device-width, initial-scale=1"><meta name="robots"'
+    ' content="noindex, nofollow"><meta http-equiv="refresh"'
+    ' content="900"><title>Tour De Phil - Cycle'
+    ' Tracker</title><style>html,body,#tdp-wrap{margin:0;padding:0;width:100%;height:100%;overflow:hidden}</style></head><body>'
+    f'{html.replace("height:895px", "height:100%")}</body></html>'
+)
 
 with open("index.html", "w", encoding="utf-8") as f:
   f.write(full_page)
