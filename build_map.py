@@ -10,7 +10,7 @@ START_DATE = "2026-11-20T00:00z"
 PASSWORD = ""
 MIN_STOP_HOURS = 6.0
 ACTIVE_TIMEOUT_MINS = 60
-FORCE_LIVE_TEST = True  # Set to True to preview live weather & pulsing dot; set to False for real live behavior
+FORCE_LIVE_TEST = False  # Set to True to preview live weather & pulsing dot; set to False for real live behavior
 
 MANUAL_OVERRIDES = [
     {
