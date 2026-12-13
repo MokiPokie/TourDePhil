@@ -509,7 +509,7 @@ def build_map_js(payload):
     const latestIco = L.divIcon({html:'<div style="font-size:20px;line-height:1;background:'+(data.is_live?'#dcfce7':'#fee2e2')+';border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.35);'+liveRing+'">🚴</div>',className:'',iconSize:[32,32],iconAnchor:[16,16]});
     L.marker([data.latest.lat,data.latest.lon],{icon:latestIco,zIndexOffset:1000}).addTo(map).bindPopup('<b>🚴 Latest Position</b><br>'+new Date(data.latest.time).toLocaleString()+'<br>'+lnk(data.latest.lat,data.latest.lon));
     function syncPins(){
-      const zOk=map.getZoom()>=6;
+      const zOk=map.getZoom()>=7;
       if(zOk&&map.hasLayer(stopGrp)){if(!map.hasLayer(stopPins))map.addLayer(stopPins);}else if(map.hasLayer(stopPins))map.removeLayer(stopPins);
       if(zOk&&map.hasLayer(trnGrp)){if(!map.hasLayer(trnPins))map.addLayer(trnPins);}else if(map.hasLayer(trnPins))map.removeLayer(trnPins);
     }
