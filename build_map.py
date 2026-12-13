@@ -587,7 +587,7 @@ if d['is_live'] and w:
 elif not d['is_live']:
   weather_inner = (
       f'{lt}div style="border-top:1px solid #fecaca;margin-top:8px;padding-top:7px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:700;color:#991b1b">'
-      f'{lt}span>Off ta bed 🛌 for some good kip 💤{lt}/span>'
+      f'{lt}span>Off ta bed 🛌 for some good kippage 💤{lt}/span>'
       f'{lt}/div>'
   )
 
@@ -597,7 +597,6 @@ html = f"""
   {lt}div id="cmap" style="width:100%;height:100%;z-index:1">{lt}/div>
   {lt}div id="tdp-card" style="position:absolute;top:14px;right:14px;z-index:1000;background:rgba(255,255,255,0.96);padding:14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.15);width:285px;transform:scale(1.2);transform-origin:top right">
     {lt}div title="Status: {d['last_event']}" style="{pill_style}border-radius:14px;padding:10px 12px;margin-bottom:18px">
-      # <--- ADD justify-content:center; ON THIS NEXT LINE --->
       {lt}div style="font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:-0.01em">
         {lt}span style="height:10px;width:10px;border-radius:50%;display:inline-block;flex-shrink:0;{dot_s}">{lt}/span>{lt}span>Tour De Phil - Cycle Tracker{lt}/span>
       {lt}/div>{loc_top}{weather_inner}
