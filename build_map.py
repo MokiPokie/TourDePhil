@@ -535,10 +535,10 @@ else:
       "70%{box-shadow:0 0 0 14px rgba(22,163,74,0)}"
       "100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}"
       "@media(max-width:640px){"
-      "#tdp-wrap{display:flex!important;flex-direction:column!important;height:100vh!important;min-height:760px!important;}"
-      "#cmap{height:48%!important;width:100%!important;flex-shrink:0!important;}"
+      "#tdp-wrap{display:flex!important;flex-direction:column!important;height:760px!important;}"
+      "#cmap{height:350px!important;width:100%!important;flex-shrink:0!important;}"
       "#tdp-card{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;"
-      "width:100%!important;box-sizing:border-box!important;height:52%!important;overflow-y:auto!important;"
+      "width:100%!important;box-sizing:border-box!important;height:410px!important;overflow-y:auto!important;"
       "transform:none!important;border-radius:0!important;box-shadow:0 -4px 12px rgba(0,0,0,0.1)!important;padding:12px!important;}"
       ".leaflet-control-layers{transform:scale(0.8);transform-origin:top left;}}"
   )
@@ -620,7 +620,7 @@ html = f"""
   {lt}/div>
 {lt}/div>
 {lt}script>{js_code}{lt}/script>"""
-full_page = f'<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="900"><title>Tour De Phil - Cycle Tracker</title><style>html,body,#tdp-wrap{{margin:0;padding:0;width:100%;height:100%;overflow:hidden}}</style></head><body>{html.replace("height:895px", "height:100%")}</body></html>'
+full_page = f'<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="900"><title>Tour De Phil - Cycle Tracker</title><style>html,body{{margin:0;padding:0;width:100%;overflow-x:hidden}}</style></head><body>{html.replace("height:895px", "height:780px")}</body></html>'
 
 with open("index.html", "w", encoding="utf-8") as f:
   f.write(full_page)
