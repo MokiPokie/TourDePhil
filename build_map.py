@@ -190,15 +190,19 @@ def fetch_live_weather(lat, lon):
   return None
 
 auth = ("", PASSWORD) if PASSWORD else None
-xml_data = next(
-    (
-        r.text
-        for u in URLS
-        if (r := requests.get(u, auth=auth, timeout=10)).status_code == 200
-        and "<kml" in r.text.lower()
-    ),
-    None,
-)
+xml_data = None
+for u in URLS:
+  try:
+    r = requests.get(u, auth=auth, timeout=30)
+    if r.status_code == 200 and "<kml" in r.text.lower():
+      xml_data = r.text
+      break
+  except Exception as e:
+    print(f"Skipping {u}: {e}")
+
+if not xml_data:
+  print("⚠️ Garmin feed temporarily unreachable; keeping existing index.html.")
+  raise SystemExit(0)
 
 root = ET.fromstring(xml_data)
 raw_points = []
