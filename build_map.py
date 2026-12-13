@@ -528,13 +528,17 @@ else:
   dot_s = 'background:#ef4444;'
   pill_style = 'background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d;'
 
-css_anim = (
-    '@keyframes tdpPulse{0%,100%{opacity:1;transform:scale(1)}'
-    '50%{opacity:0.3;transform:scale(0.85)}}'
-    '@keyframes tdpRadar{0%{box-shadow:0 0 0 0 rgba(22,163,74,0.75)}'
-    '70%{box-shadow:0 0 0 14px rgba(22,163,74,0)}'
-    '100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}'
-)
+  css_anim = (
+      "@keyframes tdpPulse{0%,100%{opacity:1;transform:scale(1)}"
+      "50%{opacity:0.3;transform:scale(0.85)}}"
+      "@keyframes tdpRadar{0%{box-shadow:0 0 0 0 rgba(22,163,74,0.75)}"
+      "70%{box-shadow:0 0 0 14px rgba(22,163,74,0)}"
+      "100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}"
+      "@media(max-width:640px){"
+      "#tdp-card{top:auto!important;bottom:10px!important;left:10px!important;right:10px!important;"
+      "width:auto!important;max-height:52vh!important;overflow-y:auto!important;transform:none!important;padding:10px!important;}"
+      ".leaflet-control-layers{transform:scale(0.85);transform-origin:top left;}}"
+  )
 
 loc_top = ''
 weather_inner = ''
@@ -577,7 +581,7 @@ html = f"""
 {lt}style>{css_anim}{lt}/style>
 {lt}div style="position:relative;width:100%;height:895px;border-radius:12px;overflow:hidden;border:1px solid #cbd5e1;font-family:sans-serif">
   {lt}div id="cmap" style="width:100%;height:100%;z-index:1">{lt}/div>
-  {lt}div style="position:absolute;top:14px;right:14px;z-index:1000;background:rgba(255,255,255,0.96);padding:14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.15);width:285px;transform:scale(1.2);transform-origin:top right">
+  {lt}div id="tdp-card" style="position:absolute;top:14px;right:14px;z-index:1000;background:rgba(255,255,255,0.96);padding:14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.15);width:285px;transform:scale(1.2);transform-origin:top right">
     {lt}div title="Status: {d['last_event']}" style="{pill_style}border-radius:14px;padding:10px 12px;margin-bottom:18px">
       {lt}div style="font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px;letter-spacing:-0.01em">
         {lt}span style="height:10px;width:10px;border-radius:50%;display:inline-block;flex-shrink:0;{dot_s}">{lt}/span>{lt}span>Tour De Phil - Cycle Tracker{lt}/span>
