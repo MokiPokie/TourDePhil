@@ -606,7 +606,7 @@ if d['is_live'] and w:
 elif not d['is_live']:
   weather_inner = (
       f'{lt}div style="border-top:1px solid #fecaca;margin-top:8px;padding-top:7px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:700;color:#991b1b">'
-      f'{lt}span>Off ta bed 🛌 for some good kippage 💤{lt}/span>'
+      f'{lt}span>Off ta bed 🛌 for some good kip 💤{lt}/span>'
       f'{lt}/div>'
   )
 
