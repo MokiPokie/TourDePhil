@@ -539,12 +539,19 @@ else:
       "70%{box-shadow:0 0 0 14px rgba(22,163,74,0)}"
       "100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}"
       "@media(max-width:640px){"
-      "#tdp-wrap{display:flex!important;flex-direction:column!important;height:760px!important;}"
-      "#cmap{height:350px!important;width:100%!important;flex-shrink:0!important;}"
+      "#tdp-wrap{display:flex!important;flex-direction:column!important;height:100%!important;}"
+      "#cmap{height:48%!important;width:100%!important;flex-shrink:0!important;}"
       "#tdp-card{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;"
-      "width:100%!important;box-sizing:border-box!important;height:410px!important;overflow-y:auto!important;"
+      "width:100%!important;box-sizing:border-box!important;height:52%!important;overflow-y:auto!important;"
       "transform:none!important;border-radius:0!important;box-shadow:0 -4px 12px rgba(0,0,0,0.1)!important;padding:12px!important;}"
-      ".leaflet-control-layers{transform:scale(0.8);transform-origin:top left;}}"
+      ".leaflet-top.leaflet-left{display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:6px!important;padding:8px!important;}"
+      ".leaflet-top.leaflet-left .leaflet-control{margin:0!important;box-sizing:border-box!important;}"
+      ".leaflet-control-zoom{height:64px!important;display:flex!important;flex-direction:column!important;}"
+      ".leaflet-control-zoom a{width:30px!important;height:31px!important;line-height:30px!important;}"
+      ".leaflet-control-layers{height:64px!important;padding:4px 8px!important;display:flex!important;align-items:center!important;transform:none!important;}"
+      ".leaflet-control-layers-list{display:grid!important;grid-template-columns:auto auto!important;gap:2px 10px!important;align-items:center!important;font-size:11px!important;line-height:1.2!important;}"
+      ".leaflet-control-layers-separator{display:none!important;}"
+      ".leaflet-control-layers label{margin:0!important;display:flex!important;align-items:center!important;gap:3px!important;white-space:nowrap!important;}}"
   )
 
 loc_top = ''
