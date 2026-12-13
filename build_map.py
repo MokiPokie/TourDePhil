@@ -514,7 +514,17 @@ def build_map_js(payload):
       if(zOk&&map.hasLayer(trnGrp)){if(!map.hasLayer(trnPins))map.addLayer(trnPins);}else if(map.hasLayer(trnPins))map.removeLayer(trnPins);
     }
     map.on('zoomend overlayadd overlayremove',syncPins);
-    if(b.length)map.fitBounds(b,{padding:[35,35]});
+    const savedView = sessionStorage.getItem('tdp_view');
+    if (savedView) {
+      const v = JSON.parse(savedView);
+      map.setView([v.lat, v.lng], v.zoom);
+    } else if (b.length) {
+      map.fitBounds(b, {padding: [35, 35]});
+    }
+    map.on('moveend zoomend', function() {
+      const c = map.getCenter();
+      sessionStorage.setItem('tdp_view', JSON.stringify({lat: c.lat, lng: c.lng, zoom: map.getZoom()}));
+    });
     syncPins();
   };
   document.head.appendChild(js);
