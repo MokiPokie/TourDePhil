@@ -535,9 +535,12 @@ else:
       "70%{box-shadow:0 0 0 14px rgba(22,163,74,0)}"
       "100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}"
       "@media(max-width:640px){"
-      "#tdp-card{top:auto!important;bottom:10px!important;left:10px!important;right:10px!important;"
-      "width:auto!important;max-height:52vh!important;overflow-y:auto!important;transform:none!important;padding:10px!important;}"
-      ".leaflet-control-layers{transform:scale(0.85);transform-origin:top left;}}"
+      "#tdp-wrap{display:flex!important;flex-direction:column!important;height:100vh!important;min-height:760px!important;}"
+      "#cmap{height:48%!important;width:100%!important;flex-shrink:0!important;}"
+      "#tdp-card{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;"
+      "width:100%!important;box-sizing:border-box!important;height:52%!important;overflow-y:auto!important;"
+      "transform:none!important;border-radius:0!important;box-shadow:0 -4px 12px rgba(0,0,0,0.1)!important;padding:12px!important;}"
+      ".leaflet-control-layers{transform:scale(0.8);transform-origin:top left;}}"
   )
 
 loc_top = ''
@@ -579,7 +582,7 @@ elif not d['is_live']:
 
 html = f"""
 {lt}style>{css_anim}{lt}/style>
-{lt}div style="position:relative;width:100%;height:895px;border-radius:12px;overflow:hidden;border:1px solid #cbd5e1;font-family:sans-serif">
+{lt}div id="tdp-wrap" style="position:relative;width:100%;height:895px;border-radius:12px;overflow:hidden;border:1px solid #cbd5e1;font-family:sans-serif">
   {lt}div id="cmap" style="width:100%;height:100%;z-index:1">{lt}/div>
   {lt}div id="tdp-card" style="position:absolute;top:14px;right:14px;z-index:1000;background:rgba(255,255,255,0.96);padding:14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.15);width:285px;transform:scale(1.2);transform-origin:top right">
     {lt}div title="Status: {d['last_event']}" style="{pill_style}border-radius:14px;padding:10px 12px;margin-bottom:18px">
