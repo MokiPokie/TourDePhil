@@ -654,7 +654,7 @@ full_page = (
     '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport"'
     ' content="width=device-width, initial-scale=1"><meta name="robots"'
     ' content="noindex, nofollow"><meta http-equiv="refresh"'
-    ' content="900"><title>Tour De Phil - Cycle'
+    ' content="1200"><title>Tour De Phil - Cycle'
     ' Tracker</title><style>html,body,#tdp-wrap{margin:0;padding:0;width:100%;height:100%;overflow:hidden}</style></head><body>'
     f'{html.replace("height:895px", "height:100%")}</body></html>'
 )
