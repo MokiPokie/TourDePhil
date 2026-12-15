@@ -65,7 +65,7 @@
     L.control.layers({'Street':st,'Satellite':sat},{'⛺ Rest Stops':stopGrp,'✈️⛴️🚆🚗 Transit Legs':trnGrp},{position:'topleft',collapsed:false}).addTo(map);
     const b=[];
     data.cycle_segments.forEach(s=>{if(s.length){L.polyline(s,{color:'#0284c7',weight:4}).addTo(map);s.forEach(p=>b.push(p));}});
-    data.transits.forEach(t=>{const cf=ms[t.mode]||ms.plane;const spd=t.mode==='plane'?'':' ('+t.speed+' km/h)';L.polyline(t.coords,{color:cf.c,weight:3.5,dashArray:'8,8',opacity:.9}).addTo(trnGrp);L.marker(t.mid,{icon:ico(t.emoji,15,cf.b)}).addTo(trnPins).bindPopup('<b>'+t.emoji+' '+t.label+'</b><br>'+t.km.toLocaleString()+' km'+spd);});
+    data.transits.forEach(t=>{const cf=ms[t.mode]||ms.plane;L.polyline(t.coords,{color:cf.c,weight:3.5,dashArray:'8,8',opacity:.9}).addTo(trnGrp);L.marker(t.mid,{icon:ico(t.emoji,15,cf.b)}).addTo(trnPins).bindPopup('<b>'+t.emoji+' '+t.label+'</b><br>'+t.km.toLocaleString()+' km');});
     L.circleMarker([data.start.lat,data.start.lon],{radius:8,fillColor:'#16a34a',color:'#fff',weight:2.5,fillOpacity:1}).addTo(map).bindPopup('<b>🟢 Trip Start</b><br>'+new Date(data.start.time).toLocaleString()+'<br>'+lnk(data.start.lat,data.start.lon));
     data.stops.forEach(s=>L.marker([s.lat,s.lon],{icon:ico('⛺',15,'#f3e8ff')}).addTo(stopPins).bindPopup('<b>⛺ Stop #'+s.num+' ('+s.hrs+'h)</b><br>Arr: '+new Date(s.arr).toLocaleString()+'<br>Dep: '+new Date(s.dep).toLocaleString()+'<br>'+lnk(s.lat,s.lon)));
     const liveRing = data.is_live ? 'border:2.5px solid #16a34a;animation:tdpRadar 1.8s infinite;' : 'border:2px solid #fff;';
