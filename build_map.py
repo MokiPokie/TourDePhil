@@ -20,6 +20,84 @@ MANUAL_OVERRIDES = [
         "emoji": "🚆",
         "label": "Train",
     },
+    {
+        "p1": (-34.9263, 138.5953),
+        "p2": (-34.9450, 138.5306),
+        "mode": "car",
+        "emoji": "🚗",
+        "label": "Car",
+    },
+    {
+        "p1": (13.6900, 100.7501),
+        "p2": (13.7222, 100.7525),
+        "mode": "car",
+        "emoji": "🚗",
+        "label": "Car",
+    },
+]
+
+MANUAL_POINTS = [
+    # 1. Left Adelaide accommodation (06:10 ACDT = 19:40 UTC Dec 14)
+    {
+        "time": "2026-12-14T19:40:00Z",
+        "lat": -34.926288,
+        "lon": 138.595276,
+        "ele": 40.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 2. Arrived Adelaide Airport (06:30 ACDT = 20:00 UTC Dec 14) & Departed 4h later (10:30 ACDT = 00:00 UTC Dec 15)
+    {
+        "time": "2026-12-14T20:00:00Z",
+        "lat": -34.9450,
+        "lon": 138.5306,
+        "ele": 6.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    {
+        "time": "2026-12-15T00:00:00Z",
+        "lat": -34.9450,
+        "lon": 138.5306,
+        "ele": 6.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 3. Layover at Kuala Lumpur International Airport (17:30 MYT = 09:30 UTC Dec 15, depart 12:30 UTC)
+    {
+        "time": "2026-12-15T09:30:00Z",
+        "lat": 2.7456,
+        "lon": 101.7099,
+        "ele": 21.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    {
+        "time": "2026-12-15T12:30:00Z",
+        "lat": 2.7456,
+        "lon": 101.7099,
+        "ele": 21.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 4. Arrived Suvarnabhumi Airport Bangkok (21:30 ICT = 14:30 UTC Dec 15)
+    {
+        "time": "2026-12-15T14:30:00Z",
+        "lat": 13.6900,
+        "lon": 100.7501,
+        "ele": 2.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 5. Arrived Grand BS Airport Hotel Suvarnabhumi via taxi (22:30 ICT = 15:30 UTC Dec 15)
+    {
+        "time": "2026-12-15T15:30:00Z",
+        "lat": 13.7222,
+        "lon": 100.7525,
+        "ele": 3.0,
+        "text": "",
+        "event": "Manual Point",
+    },
 ]
 
 dot = chr(46)
@@ -236,6 +314,7 @@ for elem in root.iter():
             "event": evt,
         })
 
+raw_points.extend(MANUAL_POINTS)
 raw_points.sort(key=lambda p: p["time"])
 clean_points, seen = [], set()
 for p in raw_points:
