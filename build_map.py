@@ -16,13 +16,15 @@ MANUAL_OVERRIDES = [
     {
         "p1": (-37.79, 144.95),
         "p2": (-38.14, 144.36),
+        "rad": 15.0,
         "mode": "train",
         "emoji": "🚆",
         "label": "Train",
     },
     {
-        "p1": (-34.9263, 138.5953),
+        "p1": (-34.926288, 138.595276),
         "p2": (-34.9450, 138.5306),
+        "rad": 0.8,
         "mode": "car",
         "emoji": "🚗",
         "label": "Car",
@@ -30,6 +32,7 @@ MANUAL_OVERRIDES = [
     {
         "p1": (13.6900, 100.7501),
         "p2": (13.7222, 100.7525),
+        "rad": 0.8,
         "mode": "car",
         "emoji": "🚗",
         "label": "Car",
@@ -125,9 +128,10 @@ def parse_iso(ts):
 
 def check_override(lat1, lon1, lat2, lon2):
   for ov in MANUAL_OVERRIDES:
+    rad = ov.get("rad", 15.0)
     if (
-        haversine_km(lat1, lon1, ov["p1"][0], ov["p1"][1]) < 15.0
-        and haversine_km(lat2, lon2, ov["p2"][0], ov["p2"][1]) < 15.0
+        haversine_km(lat1, lon1, ov["p1"][0], ov["p1"][1]) < rad
+        and haversine_km(lat2, lon2, ov["p2"][0], ov["p2"][1]) < rad
     ):
       return ov["mode"], ov["emoji"], ov["label"]
   return None
