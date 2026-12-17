@@ -601,6 +601,16 @@ def build_map_js(payload):
   if(pf.length>1&&edot){
     const W=246,H=56,pd=4,mn=Math.min(...pf.map(p=>p.e)),mx=Math.max(...pf.map(p=>p.e)),sp=Math.max(10,mx-mn),md=Math.max(1,pf[pf.length-1].d);
     const pts=pf.map(p=>[(p.d/md)*W,H-pd-((p.e-mn)/sp)*(H-pd*2),p]);
+    const ns='http://w3.org';
+    [[Math.round(mx)+'m',11],[Math.round(mn)+'m',H-3]].forEach(([txt,y])=>{
+      const t=document.createElementNS(ns,'text');
+      t.setAttribute('x','4');t.setAttribute('y',y);
+      t.setAttribute('font-size','9');t.setAttribute('font-weight','600');
+      t.setAttribute('fill','#475569');t.setAttribute('stroke','#fff');
+      t.setAttribute('stroke-width','2.5');t.setAttribute('paint-order','stroke');
+      t.textContent=txt;
+      svg.insertBefore(t,edot);
+    });
     svg.addEventListener('mousemove',e=>{
       const r=svg.getBoundingClientRect(),rx=((e.clientX-r.left)/r.width)*W;
       let cl=pts[0];for(const pt of pts)if(Math.abs(pt[0]-rx)<Math.abs(cl[0]-rx))cl=pt;
