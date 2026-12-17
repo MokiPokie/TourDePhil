@@ -2,7 +2,7 @@ name: Update Tour De Phil Map
 
 on:
   schedule:
-    - cron: '*/20 * * * *'
+    - cron: '*/10 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -13,17 +13,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: Check adaptive schedule (10m live / 30m offline)
+        id: gate
+        run: |
+          MIN=$(date -u +%M)
+          LIVE=$(python3 -c "import json,os; print(json.load(open('status.json')).get('is_live', False) if os.path.exists('status.json') else True)")
+          if [ "$LIVE" != "True" ] && [ "$((10#$MIN % 30))" -ne 0 ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            echo "Offline and not a 30-min mark (:$MIN) — skipping."
+            echo "skip=true" >> $GITHUB_OUTPUT
+          else
+            echo "skip=false" >> $GITHUB_OUTPUT
+          fi
       - uses: actions/setup-python@v6
+        if: steps.gate.outputs.skip != 'true'
         with:
           python-version: '3.12'
       - name: Install dependencies
+        if: steps.gate.outputs.skip != 'true'
         run: pip install requests numpy global-land-mask
       - name: Build map
+        if: steps.gate.outputs.skip != 'true'
         run: python build_map.py
       - name: Publish updated index.html
+        if: steps.gate.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
-          git add index.html
+          git add index.html status.json
           git diff --staged --quiet || git commit -m "Auto-update map"
           git push
