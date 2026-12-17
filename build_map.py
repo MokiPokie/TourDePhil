@@ -15,6 +15,7 @@ START_DATE = "2026-11-20T00:00z"
 PASSWORD = ""
 MIN_STOP_HOURS = 6.0
 ACTIVE_TIMEOUT_MINS = 60
+WORKER_URL = "https://tourdephil-garmin-proxy.mokipokie.workers.dev"
 FORCE_LIVE_TEST = False  # Set to True to preview live weather & pulsing dot; set to False for real live behavior
 
 MANUAL_OVERRIDES = [
@@ -529,6 +530,7 @@ latest_nz = latest_dt.strftime("%d %b %Y, %I:%M %p %Z")
 
 TRIP_DATA = {
     "is_live": is_live,
+    "worker_url": WORKER_URL,
     "weather": live_weather,
     "last_event": latest.get("event", ""),
     "checked_at": now_nz,
@@ -678,11 +680,49 @@ def build_map_js(payload):
     L.circleMarker([data.start.lat,data.start.lon],{radius:8,fillColor:'#16a34a',color:'#fff',weight:2.5,fillOpacity:1}).addTo(map).bindPopup('<b>🟢 Trip Start</b><br>'+new Date(data.start.time).toLocaleString()+'<br>'+lnk(data.start.lat,data.start.lon));
     const fmtDur=h=>h>=24?Math.floor(h/24)+'d '+(h%24).toFixed(1)+'h':h+'h';
     data.stops.forEach(s=>L.marker([s.lat,s.lon],{icon:ico('⛺',15,'#f3e8ff')}).addTo(stopPins).bindPopup('<b>⛺ Stop #'+s.num+' ('+fmtDur(s.hrs)+')</b><br>Cycle Distance: <b>'+s.session_km.toFixed(1)+' km</b><br>Arr: '+new Date(s.arr).toLocaleString()+'<br>Dep: '+new Date(s.dep).toLocaleString()+'<br>'+lnk(s.lat,s.lon)));
-    const liveRing = data.is_live ? 'border:2.5px solid #16a34a;animation:tdpRadar 1.8s infinite;' : 'border:2px solid #fff;';
-    const latestIco = L.divIcon({html:'<div style="font-size:20px;line-height:1;background:'+(data.is_live?'#dcfce7':'#fee2e2')+';border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.35);'+liveRing+'">🚴</div>',className:'',iconSize:[32,32],iconAnchor:[16,16]});
+    const mkLatestIco = live => L.divIcon({html:'<div style="font-size:20px;line-height:1;background:'+(live?'#dcfce7':'#fee2e2')+';border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.35);'+(live?'border:2.5px solid #16a34a;animation:tdpRadar 1.8s infinite;':'border:2px solid #fff;')+'">🚴</div>',className:'',iconSize:[32,32],iconAnchor:[16,16]});
     const seg=data.cycle_segments[data.cycle_segments.length-1]||[];let sKm=0;for(let i=1;i<seg.length;i++){const R=6371,dLa=(seg[i][0]-seg[i-1][0])*Math.PI/180,dLo=(seg[i][1]-seg[i-1][1])*Math.PI/180,a=Math.sin(dLa/2)**2+Math.cos(seg[i-1][0]*Math.PI/180)*Math.cos(seg[i][0]*Math.PI/180)*Math.sin(dLo/2)**2;sKm+=R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));}
-    L.marker([data.latest.lat,data.latest.lon],{icon:latestIco,zIndexOffset:1000}).addTo(map).bindPopup('<b>🚴 Latest Position</b>'+(data.is_live?'<br>Session: <b>'+sKm.toFixed(1)+' km</b>':'')+'<br>'+new Date(data.latest.time).toLocaleString()+'<br>'+lnk(data.latest.lat,data.latest.lon));
-    function syncPins(){
+    const fmtNZ = dObj => {
+      const p = new Intl.DateTimeFormat('en-NZ', {timeZone:'Pacific/Auckland',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true,timeZoneName:'short'}).formatToParts(dObj).reduce((a,x)=>(a[x.type]=x.value,a),{});
+      return `${p.day} ${p.month} ${p.year}, ${p.hour}:${p.minute} ${(p.dayPeriod||'').toUpperCase()} ${p.timeZoneName}`;
+    };
+    const latestMarker = L.marker([data.latest.lat,data.latest.lon],{icon:mkLatestIco(data.is_live),zIndexOffset:1000}).addTo(map).bindPopup('<b>🚴 Latest Position</b>'+(data.is_live?'<br>Cycle Distance: <b>'+sKm.toFixed(1)+' km</b>':'')+'<br>'+data.latest_nz+'<br>'+lnk(data.latest.lat,data.latest.lon));
+    const liveTail = L.polyline([],{color:'#0284c7',weight:4}).addTo(map);
+
+    async function checkLiveGarmin(){
+      if(!data.worker_url) return;
+      try {
+        const res = await fetch(data.worker_url + '?d1=' + encodeURIComponent(data.latest.time) + '&t=' + Date.now());
+        if(!res.ok) return;
+        const xml = new DOMParser().parseFromString(await res.text(), 'text/xml');
+        const pms = Array.from(xml.getElementsByTagName('Placemark'));
+        const newPts = [];
+        for(const pm of pms){
+          const wEl = pm.getElementsByTagName('when')[0];
+          const cEl = pm.getElementsByTagName('coordinates')[0];
+          if(!wEl || !cEl) continue;
+          const tStr = wEl.textContent.trim();
+          const [lon, lat] = cEl.textContent.trim().split(',').map(Number);
+          if(new Date(tStr) > new Date(data.latest.time)) newPts.push({time: tStr, lat, lon});
+        }
+        newPts.sort((a,b) => new Date(a.time) - new Date(b.time));
+        const footEl = document.getElementById('foot-ts');
+        let pinNz = data.latest_nz;
+        if(newPts.length){
+          const newest = newPts[newPts.length - 1];
+          latestMarker.setLatLng([newest.lat, newest.lon]);
+          latestMarker.setIcon(mkLatestIco(true));
+          liveTail.setLatLngs([[data.latest.lat, data.latest.lon], ...newPts.map(p => [p.lat, p.lon])]);
+          document.getElementById('gbtn').href = gm + newest.lat + ',' + newest.lon;
+          pinNz = fmtNZ(new Date(newest.time));
+          latestMarker.setPopupContent('<b>🚴 Latest Position (Live)</b><br>'+pinNz+'<br>'+lnk(newest.lat, newest.lon));
+        }
+        if(footEl) footEl.innerHTML = 'Last pin: ' + pinNz + '<br>Last checked: ' + fmtNZ(new Date());
+      } catch(e) {}
+    }
+    checkLiveGarmin();
+    setInterval(checkLiveGarmin, 120000);
+      function syncPins(){
       const zOk=map.getZoom()>=7;
       if(zOk&&map.hasLayer(stopGrp)){if(!map.hasLayer(stopPins))map.addLayer(stopPins);}else if(map.hasLayer(stopPins))map.removeLayer(stopPins);
       if(zOk&&map.hasLayer(trnGrp)){if(!map.hasLayer(trnPins))map.addLayer(trnPins);}else if(map.hasLayer(trnPins))map.removeLayer(trnPins);
@@ -826,7 +866,7 @@ html = f"""
       {lt}div style="border-top:1px solid #e2e8f0;margin-top:3px;padding-top:3px">{lt}span style="color:#0284c7;font-weight:700">━━{lt}/span> Bike &nbsp;{lt}span style="color:#8b5cf6;font-weight:700">┅┅{lt}/span> ✈️ &nbsp;{lt}span style="color:#0d9488;font-weight:700">┅┅{lt}/span> ⛴️ &nbsp;{lt}span style="color:#ec4899;font-weight:700">┅┅{lt}/span> 🚆 &nbsp;{lt}span style="color:#f97316;font-weight:700">┅┅{lt}/span> 🚗{lt}/div>
     {lt}/div>
     {lt}a id="gbtn" href="#" target="_blank" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:12px;padding:7px;border-radius:8px">Open Latest Pin in Google Maps ↗{lt}/a>
-    {lt}div style="font-size:10px;color:#94a3b8;text-align:center;margin-top:4px;line-height:1.35">
+    {lt}div id="foot-ts" style="font-size:10px;color:#94a3b8;text-align:center;margin-top:4px;line-height:1.35">
       Last pin: {d['latest_nz']}{lt}br>
       Last checked: {d['checked_at']}
     {lt}/div>
