@@ -601,7 +601,7 @@ def build_map_js(payload):
   if(pf.length>1&&edot){
     const W=246,H=56,pd=4,mn=Math.min(...pf.map(p=>p.e)),mx=Math.max(...pf.map(p=>p.e)),sp=Math.max(10,mx-mn),md=Math.max(1,pf[pf.length-1].d);
     const pts=pf.map(p=>[(p.d/md)*W,H-pd-((p.e-mn)/sp)*(H-pd*2),p]);
-    const ns='http://w3.org';
+    const ns='http://www'+dot+'w3'+dot+'org/2000/svg';
     [[Math.round(mx)+'m',11],[Math.round(mn)+'m',H-3]].forEach(([txt,y])=>{
       const t=document.createElementNS(ns,'text');
       t.setAttribute('x','4');t.setAttribute('y',y);
