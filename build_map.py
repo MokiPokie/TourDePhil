@@ -607,7 +607,7 @@ def build_map_js(payload):
         const btn = L.DomUtil.create('a', '', div);
         btn.href = '#';
         btn.title = 'Zoom to Latest Position';
-        btn.innerHTML = '🎯';
+        btn.innerHTML = '𖦏';
         L.DomEvent.disableClickPropagation(div);
         L.DomEvent.on(btn, 'click', function(e) {
           L.DomEvent.preventDefault(e);
@@ -676,7 +676,7 @@ css_anim = (
     ".leaflet-control-zoom{order:1!important;height:64px!important;display:flex!important;flex-direction:column!important;}"
     ".leaflet-control-zoom a{width:30px!important;height:31px!important;line-height:30px!important;}"
     ".tdp-loc-ctrl{order:2!important;height:64px!important;display:flex!important;align-items:center!important;}"
-    ".tdp-loc-ctrl a{width:34px!important;height:62px!important;line-height:62px!important;font-size:17px!important;text-align:center!important;}"
+    ".tdp-loc-ctrl a{width:52px!important;height:62px!important;line-height:62px!important;font-size:28px!important;font-weight:700!important;text-align:center!important;}" 
     ".leaflet-control-layers{order:3!important;height:64px!important;padding:4px 10px!important;display:flex!important;align-items:center!important;transform:none!important;}"
     ".leaflet-control-layers-list{display:grid!important;grid-template-columns:auto auto!important;gap:2px 12px!important;align-items:center!important;font-size:11.5px!important;line-height:1.2!important;}"
     ".leaflet-control-layers-separator{display:none!important;}"
