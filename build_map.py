@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 import math
 import os
 import xml.etree.ElementTree as ET
@@ -488,11 +489,18 @@ elev_50 = [
     for pt in elev_log[start_idx:]
 ]
 
+nz_tz = ZoneInfo("Pacific/Auckland")
+
+now_nz = datetime.now(nz_tz).strftime("%d %b %Y, %I:%M %p %Z")
+latest_dt = datetime.fromisoformat(latest["time"].replace("Z", "+00:00")).astimezone(nz_tz)
+latest_nz = latest_dt.strftime("%d %b %Y, %I:%M %p %Z")
+
 TRIP_DATA = {
     "is_live": is_live,
     "weather": live_weather,
     "last_event": latest.get("event", ""),
-    "checked_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    "checked_at": now_nz,
+    "latest_nz": latest_nz,
     "cycle_km": round(cycle_km, 2),
     "transit_km": round(transit_km, 1),
     "world_total_km": round(world_total_km, 2),
