@@ -563,12 +563,17 @@ def build_map_js(payload):
   const dot=String.fromCharCode(46),data=__PAY__,gm='https://www'+dot+'google'+dot+'com/maps?q=';
   const lnk=(la,lo)=>'<'+'a href="'+gm+la+','+lo+'" target="_blank">Open in Google Maps ↗<'+'/a>';
   document.getElementById('gbtn').href=gm+data.latest.lat+','+data.latest.lon;
-    const clkEl = document.getElementById('loc-clock');
+  const clkEl = document.getElementById('loc-clock');
   if (clkEl && data.weather && data.weather.tz) {
     const tzLabel = data.weather.tz_abbr || data.weather.tz;
     const updClk = () => {
-      const tStr = new Date().toLocaleTimeString([], {timeZone: data.weather.tz, hour: '2-digit', minute: '2-digit'});
-      clkEl.textContent = '🕒 ' + tStr + ' ' + tzLabel;
+      const now = new Date();
+      const tStr = now.toLocaleTimeString([], {timeZone: data.weather.tz, hour: '2-digit', minute: '2-digit'});
+      const locMs = new Date(now.toLocaleString('en-US', {timeZone: data.weather.tz})).getTime();
+      const nzMs = new Date(now.toLocaleString('en-US', {timeZone: 'Pacific/Auckland'})).getTime();
+      const diffHrs = Math.round(((locMs - nzMs) / 3600000) * 2) / 2;
+      const diffStr = diffHrs === 0 ? ' (same as NZ)' : ' (' + (diffHrs > 0 ? '+' : '') + diffHrs + (Math.abs(diffHrs) === 1 ? ' hr NZ)' : ' hrs NZ)');
+      clkEl.textContent = '🕒 ' + tStr + ' ' + tzLabel + diffStr;
     };
     updClk();
     setInterval(updClk, 30000);
