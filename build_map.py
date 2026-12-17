@@ -710,12 +710,19 @@ def build_map_js(payload):
         let pinNz = data.latest_nz;
         if(newPts.length){
           const newest = newPts[newPts.length - 1];
+          const tailCoords = [[data.latest.lat, data.latest.lon], ...newPts.map(p => [p.lat, p.lon])];
+          let liveKm = sKm;
+          for(let i=1; i<tailCoords.length; i++){
+            const R=6371, dLa=(tailCoords[i][0]-tailCoords[i-1][0])*Math.PI/180, dLo=(tailCoords[i][1]-tailCoords[i-1][1])*Math.PI/180;
+            const a=Math.sin(dLa/2)**2 + Math.cos(tailCoords[i-1][0]*Math.PI/180)*Math.cos(tailCoords[i][0]*Math.PI/180)*Math.sin(dLo/2)**2;
+            liveKm += R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+          }
           latestMarker.setLatLng([newest.lat, newest.lon]);
           latestMarker.setIcon(mkLatestIco(true));
-          liveTail.setLatLngs([[data.latest.lat, data.latest.lon], ...newPts.map(p => [p.lat, p.lon])]);
+          liveTail.setLatLngs(tailCoords);
           document.getElementById('gbtn').href = gm + newest.lat + ',' + newest.lon;
           pinNz = fmtNZ(new Date(newest.time));
-          latestMarker.setPopupContent('<b>🚴 Latest Position (Live)</b><br>'+pinNz+'<br>'+lnk(newest.lat, newest.lon));
+          latestMarker.setPopupContent('<b>🚴 Latest Position (Live)</b><br>Cycle Distance: <b>'+liveKm.toFixed(1)+' km</b><br>'+pinNz+'<br>'+lnk(newest.lat, newest.lon));
         }
         if(footEl) footEl.innerHTML = 'Last pin: ' + pinNz + '<br>Last checked: ' + fmtNZ(new Date());
       } catch(e) {}
