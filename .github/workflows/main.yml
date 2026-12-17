@@ -2,7 +2,7 @@ name: Update Tour De Phil Map
 
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Check adaptive schedule (10m live / 30m offline)
+      - name: Check adaptive schedule (5m live / 30m offline)
         id: gate
         run: |
           MIN=$(date -u +%M)
