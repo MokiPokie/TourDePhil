@@ -683,10 +683,7 @@ if d['is_live'] and w:
   loc_top = (
       f'{lt}div style="margin-top:12px;font-size:10.5px;font-weight:700;color:#15803d;line-height:1.45">'
       f'{lt}div id="loc-clock" style="color:#166534">{lt}/div>'
-      f'{lt}div style="display:flex;justify-content:space-between;align-items:center">'
-      f'{lt}span>📍 {loc_label}{lt}/span>'
-      f'{lt}span style="font-size:8.5px;text-transform:uppercase;color:#16a34a;font-weight:700">Live Weather{lt}/span>'
-      f'{lt}/div>'
+      f'{lt}div>📍 {loc_label}{lt}/div>'
       f'{lt}/div>'
   )
   fc_rows = ''.join([
@@ -702,7 +699,8 @@ if d['is_live'] and w:
       else ''
   )
   weather_inner = (
-      f'{lt}div style="border-top:1px solid #bbf7d0;margin-top:7px;padding-top:7px">'
+      f'{lt}div style="border-top:1px solid #bbf7d0;margin-top:7px;padding-top:6px">'
+      f'{lt}div style="font-size:8.5px;text-transform:uppercase;color:#16a34a;font-weight:700;margin-bottom:3px;letter-spacing:0.03em">Live Weather{lt}/div>'
       f'{lt}div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#14532d">'
       f'{lt}span style="display:flex;align-items:center;gap:5px">{lt}span style="font-size:15px;line-height:1">{w["icon"]}{lt}/span>{lt}b style="font-size:13px">{w["temp"]}°C{lt}/b> {lt}span style="font-size:11px;color:#166534">({w["desc"]}){lt}/span>{lt}/span>'
       f'{lt}span style="font-weight:800;font-size:12px">💨 {w["wind"]} km/h {w["dir"]}{lt}/span>{lt}/div>{fc_wrap}{lt}/div>'
