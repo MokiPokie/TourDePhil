@@ -472,10 +472,7 @@ is_live = FORCE_LIVE_TEST or (
     (not turned_off) and (mins_since_ping <= ACTIVE_TIMEOUT_MINS)
 )
 
-# Only fetch live weather when tracking is active
-live_weather = (
-    fetch_live_weather(latest["lat"], latest["lon"]) if is_live else None
-)
+live_weather = fetch_live_weather(latest["lat"], latest["lon"])
 
 transit_km = sum(mode_km.values())
 world_total_km = cycle_km + transit_km
@@ -700,7 +697,7 @@ def build_map_js(payload):
       if (!riderTz || riderTz === userTz) return userStr;
       return `Local: <b>${fmtTZ(dObj, riderTz)}</b><br>Your time: ${userStr}`;
     };
-    const latestMarker = L.marker([data.latest.lat,data.latest.lon],{icon:mkLatestIco(data.is_live),zIndexOffset:1000}).addTo(map).bindPopup('<b>🚴 Latest Position</b>'+(data.is_live?'<br>Cycle Distance: <b>'+sKm.toFixed(1)+' km</b>':'')+'<br>'+fmtDualTime(data.latest.time)+'<br>'+lnk(data.latest.lat,data.latest.lon));
+    const latestMarker = L.marker([data.latest.lat,data.latest.lon],{icon:mkLatestIco(data.is_live),zIndexOffset:1000}).addTo(map).bindPopup('<b>🚴 Latest Position</b><br>Cycle Distance: <b>'+sKm.toFixed(1)+' km</b><br>'+fmtDualTime(data.latest.time)+'<br>'+lnk(data.latest.lat,data.latest.lon));
     const liveTail = L.polyline([],{color:'#0284c7',weight:4}).addTo(map);
 
     async function checkLiveGarmin(){
