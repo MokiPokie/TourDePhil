@@ -675,27 +675,28 @@ def build_map_js(payload):
     data.cycle_segments.forEach(s=>{if(s.length){L.polyline(s,{color:'#0284c7',weight:4}).addTo(map);s.forEach(p=>b.push(p));}});
     data.transits.forEach(t=>{const cf=ms[t.mode]||ms.plane;L.polyline(t.coords,{color:cf.c,weight:3.5,dashArray:'8,8',opacity:.9}).addTo(trnGrp);L.marker(t.mid,{icon:ico(t.emoji,15,cf.b)}).addTo(trnPins).bindPopup('<b>'+t.emoji+' '+t.label+'</b><br>'+t.km.toLocaleString()+' km');});
     L.circleMarker([data.start.lat,data.start.lon],{radius:8,fillColor:'#16a34a',color:'#fff',weight:2.5,fillOpacity:1}).addTo(map).bindPopup('<b>🟢 Trip Start</b><br>'+new Date(data.start.time).toLocaleString()+'<br>'+lnk(data.start.lat,data.start.lon));
-    const fmtDur=h=>h>=24?Math.floor(h/24)+'d '+(h%24).toFixed(1)+'h':h+'h';
-    data.stops.forEach(s=>L.marker([s.lat,s.lon],{icon:ico('⛺',15,'#f3e8ff')}).addTo(stopPins).bindPopup('<b>⛺ Stop #'+s.num+' ('+fmtDur(s.hrs)+')</b><br>Cycle Distance: <b>'+s.session_km.toFixed(1)+' km</b><br>Arr: '+new Date(s.arr).toLocaleString()+'<br>Dep: '+new Date(s.dep).toLocaleString()+'<br>'+lnk(s.lat,s.lon)));
-    const mkLatestIco = live => L.divIcon({html:'<div style="font-size:20px;line-height:1;background:'+(live?'#dcfce7':'#fee2e2')+';border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.35);'+(live?'border:2.5px solid #16a34a;animation:tdpRadar 1.8s infinite;':'border:2px solid #fff;')+'">🚴</div>',className:'',iconSize:[32,32],iconAnchor:[16,16]});
-    const seg=data.cycle_segments[data.cycle_segments.length-1]||[];let sKm=0;for(let i=1;i<seg.length;i++){const R=6371,dLa=(seg[i][0]-seg[i-1][0])*Math.PI/180,dLo=(seg[i][1]-seg[i-1][1])*Math.PI/180,a=Math.sin(dLa/2)**2+Math.cos(seg[i-1][0]*Math.PI/180)*Math.cos(seg[i][0]*Math.PI/180)*Math.sin(dLo/2)**2;sKm+=R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));}
-    const fmtNZ = dObj => {
-      const p = new Intl.DateTimeFormat('en-NZ', {timeZone:'Pacific/Auckland',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true,timeZoneName:'short'}).formatToParts(dObj).reduce((a,x)=>(a[x.type]=x.value,a),{});
-      return `${p.day} ${p.month} ${p.year}, ${p.hour}:${p.minute} ${(p.dayPeriod||'').toUpperCase()} ${p.timeZoneName}`;
-    };
     const fmtTZ = (dObj, tz) => {
       const opts = {day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:true,timeZoneName:'short'};
       if (tz) opts.timeZone = tz;
       const p = new Intl.DateTimeFormat('en-GB', opts).formatToParts(dObj).reduce((a,x)=>(a[x.type]=x.value,a),{});
       return `${p.day} ${p.month}, ${p.hour}:${p.minute} ${(p.dayPeriod||'').toUpperCase()} ${p.timeZoneName}`;
     };
-    const fmtDualTime = iso => {
+    const fmtDualTime = (iso, lbl) => {
       const dObj = new Date(iso);
       const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
       const riderTz = data.weather && data.weather.tz;
       const userStr = fmtTZ(dObj, null);
-      if (!riderTz || riderTz === userTz) return userStr;
-      return `Local: <b>${fmtTZ(dObj, riderTz)}</b><br>Your time: ${userStr}`;
+      const prefix = lbl ? `<b>${lbl}:</b> ` : '';
+      if (!riderTz || riderTz === userTz) return `${prefix}${userStr}`;
+      return `${prefix}Local: <b>${fmtTZ(dObj, riderTz)}</b> | Your time: ${userStr}`;
+    };
+    const fmtDur=h=>h>=24?Math.floor(h/24)+'d '+(h%24).toFixed(1)+'h':h+'h';
+    data.stops.forEach(s=>L.marker([s.lat,s.lon],{icon:ico('⛺',15,'#f3e8ff')}).addTo(stopPins).bindPopup('<b>⛺ Stop #'+s.num+' ('+fmtDur(s.hrs)+')</b><br>Cycle Distance: <b>'+s.session_km.toFixed(1)+' km</b><br>'+fmtDualTime(s.arr,'Arr')+'<br>'+fmtDualTime(s.dep,'Dep')+'<br>'+lnk(s.lat,s.lon)));
+    const mkLatestIco = live => L.divIcon({html:'<div style="font-size:20px;line-height:1;background:'+(live?'#dcfce7':'#fee2e2')+';border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.35);'+(live?'border:2.5px solid #16a34a;animation:tdpRadar 1.8s infinite;':'border:2px solid #fff;')+'">🚴</div>',className:'',iconSize:[32,32],iconAnchor:[16,16]});
+    const seg=data.cycle_segments[data.cycle_segments.length-1]||[];let sKm=0;for(let i=1;i<seg.length;i++){const R=6371,dLa=(seg[i][0]-seg[i-1][0])*Math.PI/180,dLo=(seg[i][1]-seg[i-1][1])*Math.PI/180,a=Math.sin(dLa/2)**2+Math.cos(seg[i-1][0]*Math.PI/180)*Math.cos(seg[i][0]*Math.PI/180)*Math.sin(dLo/2)**2;sKm+=R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));}
+    const fmtNZ = dObj => {
+      const p = new Intl.DateTimeFormat('en-NZ', {timeZone:'Pacific/Auckland',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true,timeZoneName:'short'}).formatToParts(dObj).reduce((a,x)=>(a[x.type]=x.value,a),{});
+      return `${p.day} ${p.month} ${p.year}, ${p.hour}:${p.minute} ${(p.dayPeriod||'').toUpperCase()} ${p.timeZoneName}`;
     };
     const latestMarker = L.marker([data.latest.lat,data.latest.lon],{icon:mkLatestIco(data.is_live),zIndexOffset:1000}).addTo(map).bindPopup('<b>🚴 Latest Position</b><br>Cycle Distance: <b>'+sKm.toFixed(1)+' km</b><br>'+fmtDualTime(data.latest.time)+'<br>'+lnk(data.latest.lat,data.latest.lon));
     const liveTail = L.polyline([],{color:'#0284c7',weight:4}).addTo(map);
