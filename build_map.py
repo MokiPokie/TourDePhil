@@ -686,12 +686,12 @@ def build_map_js(payload):
       const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
       const riderTz = data.weather && data.weather.tz;
       const userStr = fmtTZ(dObj, null);
-      const prefix = lbl ? `<b>${lbl}:</b> ` : '';
+      const prefix = lbl ? `<b>${lbl}:</b><br>` : '';
       if (!riderTz || riderTz === userTz) return `${prefix}${userStr}`;
-      return `${prefix}Local: <b>${fmtTZ(dObj, riderTz)}</b> | Your time: ${userStr}`;
+      return `${prefix}Local time: <b>${fmtTZ(dObj, riderTz)}</b><br>Your time: ${userStr}`;
     };
     const fmtDur=h=>h>=24?Math.floor(h/24)+'d '+(h%24).toFixed(1)+'h':h+'h';
-    data.stops.forEach(s=>L.marker([s.lat,s.lon],{icon:ico('⛺',15,'#f3e8ff')}).addTo(stopPins).bindPopup('<b>⛺ Stop #'+s.num+' ('+fmtDur(s.hrs)+')</b><br>Cycle Distance: <b>'+s.session_km.toFixed(1)+' km</b><br>'+fmtDualTime(s.arr,'Arr')+'<br>'+fmtDualTime(s.dep,'Dep')+'<br>'+lnk(s.lat,s.lon)));
+    data.stops.forEach(s=>L.marker([s.lat,s.lon],{icon:ico('⛺',15,'#f3e8ff')}).addTo(stopPins).bindPopup('<b>⛺ Stop #'+s.num+' ('+fmtDur(s.hrs)+')</b><br>Cycle Distance: <b>'+s.session_km.toFixed(1)+' km</b><br>'+fmtDualTime(s.arr,'Arrival')+'<br>'+fmtDualTime(s.dep,'Departure')+'<br>'+lnk(s.lat,s.lon)));
     const mkLatestIco = live => L.divIcon({html:'<div style="font-size:20px;line-height:1;background:'+(live?'#dcfce7':'#fee2e2')+';border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.35);'+(live?'border:2.5px solid #16a34a;animation:tdpRadar 1.8s infinite;':'border:2px solid #fff;')+'">🚴</div>',className:'',iconSize:[32,32],iconAnchor:[16,16]});
     const seg=data.cycle_segments[data.cycle_segments.length-1]||[];let sKm=0;for(let i=1;i<seg.length;i++){const R=6371,dLa=(seg[i][0]-seg[i-1][0])*Math.PI/180,dLo=(seg[i][1]-seg[i-1][1])*Math.PI/180,a=Math.sin(dLa/2)**2+Math.cos(seg[i-1][0]*Math.PI/180)*Math.cos(seg[i][0]*Math.PI/180)*Math.sin(dLo/2)**2;sKm+=R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));}
     const fmtNZ = dObj => {
