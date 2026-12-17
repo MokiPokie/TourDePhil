@@ -5,7 +5,7 @@ from global_land_mask import globe
 import requests
 
 # --- CONFIGURATION ---
-MAPSHARE_ID = "REDACTED"
+MAPSHARE_ID = os.environ.get("MAPSHARE_ID", "")
 START_DATE = "2026-11-20T00:00z"
 PASSWORD = ""
 MIN_STOP_HOURS = 6.0
