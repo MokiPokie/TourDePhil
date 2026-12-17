@@ -6,7 +6,10 @@ from global_land_mask import globe
 import requests
 
 # --- CONFIGURATION ---
-MAPSHARE_ID = os.environ.get("MAPSHARE_ID", "")
+MAPSHARE_ID = os.environ.get("MAPSHARE_ID", "").strip()
+if not MAPSHARE_ID:
+    raise RuntimeError("MAPSHARE_ID environment variable is missing or empty.")
+
 START_DATE = "2026-11-20T00:00z"
 PASSWORD = ""
 MIN_STOP_HOURS = 6.0
