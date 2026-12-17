@@ -885,5 +885,5 @@ with open("index.html", "w", encoding="utf-8") as f:
   f.write(full_page)
 print("✅ Saved index.html")
 
-with open("status.json", "w", encoding="utf-8") as sf:
-  json.dump({"is_live": is_live}, sf)
+with open("status.json", "w", encoding="utf-8") as f:
+  json.dump({"is_live": is_live, "updated_at": now_nz}, f, indent=2)
