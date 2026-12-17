@@ -492,6 +492,7 @@ TRIP_DATA = {
     "is_live": is_live,
     "weather": live_weather,
     "last_event": latest.get("event", ""),
+    "checked_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     "cycle_km": round(cycle_km, 2),
     "transit_km": round(transit_km, 1),
     "world_total_km": round(world_total_km, 2),
@@ -772,8 +773,10 @@ html = f"""
       {lt}div style="border-top:1px solid #e2e8f0;margin-top:3px;padding-top:3px">{lt}span style="color:#0284c7;font-weight:700">━━{lt}/span> Bike &nbsp;{lt}span style="color:#8b5cf6;font-weight:700">┅┅{lt}/span> ✈️ &nbsp;{lt}span style="color:#0d9488;font-weight:700">┅┅{lt}/span> ⛴️ &nbsp;{lt}span style="color:#ec4899;font-weight:700">┅┅{lt}/span> 🚆 &nbsp;{lt}span style="color:#f97316;font-weight:700">┅┅{lt}/span> 🚗{lt}/div>
     {lt}/div>
     {lt}a id="gbtn" href="#" target="_blank" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:12px;padding:7px;border-radius:8px">Open Latest Pin in Google Maps ↗{lt}/a>
-    {lt}div style="font-size:10px;color:#94a3b8;text-align:center;margin-top:4px">Last: {d['latest']['time']}{lt}/div>
-  {lt}/div>
+    {lt}div style="font-size:10px;color:#94a3b8;text-align:center;margin-top:4px;line-height:1.35">
+      Last pin: {d['latest']['time']}{lt}br>
+      Last checked: {d['checked_at']}
+    {lt}/div>
 {lt}/div>
 {lt}script>{js_code}{lt}/script>"""
 full_page = (
