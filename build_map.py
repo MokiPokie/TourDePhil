@@ -260,6 +260,8 @@ def fetch_live_weather(lat, lon):
 
       return {
           "loc": loc_name,
+          "tz": data_w.get("timezone", ""),
+          "tz_abbr": data_w.get("timezone_abbreviation", ""),
           "temp": round(cur.get("temperature_2m", 0), 1),
           "wind": round(cur.get("wind_speed_10m", 0)),
           "dir": wdir,
@@ -561,6 +563,16 @@ def build_map_js(payload):
   const dot=String.fromCharCode(46),data=__PAY__,gm='https://www'+dot+'google'+dot+'com/maps?q=';
   const lnk=(la,lo)=>'<'+'a href="'+gm+la+','+lo+'" target="_blank">Open in Google Maps ↗<'+'/a>';
   document.getElementById('gbtn').href=gm+data.latest.lat+','+data.latest.lon;
+    const clkEl = document.getElementById('loc-clock');
+  if (clkEl && data.weather && data.weather.tz) {
+    const tzLabel = data.weather.tz_abbr || data.weather.tz;
+    const updClk = () => {
+      const tStr = new Date().toLocaleTimeString([], {timeZone: data.weather.tz, hour: '2-digit', minute: '2-digit'});
+      clkEl.textContent = '🕒 ' + tStr + ' ' + tzLabel;
+    };
+    updClk();
+    setInterval(updClk, 30000);
+  }
   const pf=data.elev_profile||[],svg=document.getElementById('esvg'),edot=document.getElementById('edot'),me={bike:'🚴',car:'🚗',train:'🚆',boat:'⛴️',plane:'✈️'};
   if(pf.length>1&&edot){
     const W=246,H=56,pd=4,mn=Math.min(...pf.map(p=>p.e)),mx=Math.max(...pf.map(p=>p.e)),sp=Math.max(10,mx-mn),md=Math.max(1,pf[pf.length-1].d);
@@ -664,9 +676,12 @@ if d['is_live'] and w:
       w.get('loc') or f"{d['latest']['lat']:.2f}, {d['latest']['lon']:.2f}"
   )
   loc_top = (
-      f'{lt}div style="display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:700;color:#15803d;margin-top:14px">'
+      f'{lt}div style="margin-top:12px;font-size:10.5px;font-weight:700;color:#15803d;line-height:1.45">'
+      f'{lt}div id="loc-clock" style="color:#166534">{lt}/div>'
+      f'{lt}div style="display:flex;justify-content:space-between;align-items:center">'
       f'{lt}span>📍 {loc_label}{lt}/span>'
       f'{lt}span style="font-size:8.5px;text-transform:uppercase;color:#16a34a;font-weight:700">Live Weather{lt}/span>'
+      f'{lt}/div>'
       f'{lt}/div>'
   )
   fc_rows = ''.join([
