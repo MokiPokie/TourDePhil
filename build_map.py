@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 import math
+import os
 import xml.etree.ElementTree as ET
 from global_land_mask import globe
 import requests
