@@ -479,6 +479,32 @@ live_weather = (
 transit_km = sum(mode_km.values())
 world_total_km = cycle_km + transit_km
 
+
+def smooth_elevation(log):
+  if len(log) < 3:
+    return log
+
+  # Step 1: 5-point median filter (kills sudden GPS spikes & dropouts)
+  med = []
+  for i in range(len(log)):
+    win = sorted(
+        log[j]["ele"] for j in range(max(0, i - 2), min(len(log), i + 3))
+    )
+    med.append(win[len(win) // 2])
+
+  # Step 2: 3-point weighted average [0.25, 0.5, 0.25] (smooths minor jitter)
+  smoothed = []
+  for i, pt in enumerate(log):
+    if i == 0 or i == len(log) - 1:
+      val = med[i]
+    else:
+      val = 0.25 * med[i - 1] + 0.50 * med[i] + 0.25 * med[i + 1]
+    smoothed.append({**pt, "ele": round(val, 1)})
+  return smoothed
+
+
+elev_log = smooth_elevation(elev_log)
+
 cutoff_km = max(0.0, world_total_km - 50.0)
 start_idx = 0
 for idx, pt in enumerate(elev_log):
