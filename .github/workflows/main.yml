@@ -13,16 +13,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - id: gate
+        run: |
+          MIN=$(date +%-M)
+          LIVE=$(python3 -c "import json; print(json.load(open('status.json')).get('is_live', True))" 2>/dev/null || echo "True")
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$LIVE" = "False" ] && [ "$MIN" -ge 15 ] && [ "$MIN" -lt 45 ]; then
+            echo "run=false" >> $GITHUB_OUTPUT
+          else
+            echo "run=true" >> $GITHUB_OUTPUT
+          fi
       - uses: actions/setup-python@v6
+        if: steps.gate.outputs.run == 'true'
         with:
           python-version: '3.12'
       - name: Install dependencies
+        if: steps.gate.outputs.run == 'true'
         run: pip install requests numpy global-land-mask
       - name: Build map
+        if: steps.gate.outputs.run == 'true'
         env:
           MAPSHARE_ID: ${{ secrets.MAPSHARE_ID }}
         run: python build_map.py
       - name: Publish updated index.html
+        if: steps.gate.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
