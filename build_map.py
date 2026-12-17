@@ -345,7 +345,9 @@ transits = []
 stops = []
 waypoints = []
 cycle_km = 0.0
+session_cycle_km = 0.0
 mode_km = {"plane": 0.0, "boat": 0.0, "train": 0.0, "car": 0.0}
+
 in_car = False
 
 elev_log = [{"km": 0.0, "ele": round(clean_points[0]["ele"], 1), "m": "bike"}]
@@ -393,6 +395,7 @@ for i in range(1, len(clean_points)):
   if not is_transit:
     in_car = False
     cycle_km += seg_km
+    session_cycle_km += seg_km
     cycle_segments[-1].append([curr["lat"], curr["lon"]])
     tot_so_far = cycle_km + sum(mode_km.values())
     elev_log.append(
@@ -407,8 +410,11 @@ for i in range(1, len(clean_points)):
           "arr": prev["time"],
           "dep": curr["time"],
           "hrs": round(hrs, 1),
+          "session_km": round(max(0.0, session_cycle_km - seg_km), 1),
       })
+      session_cycle_km = seg_km
   else:
+    session_cycle_km = 0.0
     if override:
       mode, emoji, label = override
     else:
@@ -635,7 +641,7 @@ def build_map_js(payload):
     data.transits.forEach(t=>{const cf=ms[t.mode]||ms.plane;L.polyline(t.coords,{color:cf.c,weight:3.5,dashArray:'8,8',opacity:.9}).addTo(trnGrp);L.marker(t.mid,{icon:ico(t.emoji,15,cf.b)}).addTo(trnPins).bindPopup('<b>'+t.emoji+' '+t.label+'</b><br>'+t.km.toLocaleString()+' km');});
     L.circleMarker([data.start.lat,data.start.lon],{radius:8,fillColor:'#16a34a',color:'#fff',weight:2.5,fillOpacity:1}).addTo(map).bindPopup('<b>🟢 Trip Start</b><br>'+new Date(data.start.time).toLocaleString()+'<br>'+lnk(data.start.lat,data.start.lon));
     const fmtDur=h=>h>=24?Math.floor(h/24)+'d '+(h%24).toFixed(1)+'h':h+'h';
-    data.stops.forEach(s=>L.marker([s.lat,s.lon],{icon:ico('⛺',15,'#f3e8ff')}).addTo(stopPins).bindPopup('<b>⛺ Stop #'+s.num+' ('+fmtDur(s.hrs)+')</b><br>Arr: '+new Date(s.arr).toLocaleString()+'<br>Dep: '+new Date(s.dep).toLocaleString()+'<br>'+lnk(s.lat,s.lon)));
+    data.stops.forEach(s=>L.marker([s.lat,s.lon],{icon:ico('⛺',15,'#f3e8ff')}).addTo(stopPins).bindPopup('<b>⛺ Stop #'+s.num+' ('+fmtDur(s.hrs)+')</b><br>Session: <b>'+s.session_km.toFixed(1)+' km</b><br>Arr: '+new Date(s.arr).toLocaleString()+'<br>Dep: '+new Date(s.dep).toLocaleString()+'<br>'+lnk(s.lat,s.lon)));
     const liveRing = data.is_live ? 'border:2.5px solid #16a34a;animation:tdpRadar 1.8s infinite;' : 'border:2px solid #fff;';
     const latestIco = L.divIcon({html:'<div style="font-size:20px;line-height:1;background:'+(data.is_live?'#dcfce7':'#fee2e2')+';border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.35);'+liveRing+'">🚴</div>',className:'',iconSize:[32,32],iconAnchor:[16,16]});
     const seg=data.cycle_segments[data.cycle_segments.length-1]||[];let sKm=0;for(let i=1;i<seg.length;i++){const R=6371,dLa=(seg[i][0]-seg[i-1][0])*Math.PI/180,dLo=(seg[i][1]-seg[i-1][1])*Math.PI/180,a=Math.sin(dLa/2)**2+Math.cos(seg[i-1][0]*Math.PI/180)*Math.cos(seg[i][0]*Math.PI/180)*Math.sin(dLo/2)**2;sKm+=R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));}
