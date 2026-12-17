@@ -625,8 +625,7 @@ def build_map_js(payload):
     data.stops.forEach(s=>L.marker([s.lat,s.lon],{icon:ico('⛺',15,'#f3e8ff')}).addTo(stopPins).bindPopup('<b>⛺ Stop #'+s.num+' ('+fmtDur(s.hrs)+')</b><br>Arr: '+new Date(s.arr).toLocaleString()+'<br>Dep: '+new Date(s.dep).toLocaleString()+'<br>'+lnk(s.lat,s.lon)));
     const liveRing = data.is_live ? 'border:2.5px solid #16a34a;animation:tdpRadar 1.8s infinite;' : 'border:2px solid #fff;';
     const latestIco = L.divIcon({html:'<div style="font-size:20px;line-height:1;background:'+(data.is_live?'#dcfce7':'#fee2e2')+';border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.35);'+liveRing+'">🚴</div>',className:'',iconSize:[32,32],iconAnchor:[16,16]});
-    const sessPopup = data.is_live ? '<br>Session: <b>' + data.session_km.toFixed(1) + ' km</b>' : '';
-    L.marker([data.latest.lat,data.latest.lon],{icon:latestIco,zIndexOffset:1000}).addTo(map).bindPopup('<b>🚴 Latest Position</b>' + sessPopup + '<br>'+new Date(data.latest.time).toLocaleString()+'<br>'+lnk(data.latest.lat,data.latest.lon));
+    L.marker([data.latest.lat,data.latest.lon],{icon:latestIco,zIndexOffset:1000}).addTo(map).bindPopup('<b>🚴 Latest Position</b><br>'+new Date(data.latest.time).toLocaleString()+'<br>'+lnk(data.latest.lat,data.latest.lon));
     function syncPins(){
       const zOk=map.getZoom()>=7;
       if(zOk&&map.hasLayer(stopGrp)){if(!map.hasLayer(stopPins))map.addLayer(stopPins);}else if(map.hasLayer(stopPins))map.removeLayer(stopPins);
@@ -772,9 +771,6 @@ html = f"""
   {lt}/div>
 {lt}/div>
 {lt}script>{js_code}{lt}/script>"""
-
-refresh_secs = 600 if is_live else 1800
-
 full_page = (
     '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport"'
     ' content="width=device-width, initial-scale=1"><meta name="robots"'
