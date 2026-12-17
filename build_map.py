@@ -686,7 +686,21 @@ def build_map_js(payload):
       const p = new Intl.DateTimeFormat('en-NZ', {timeZone:'Pacific/Auckland',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true,timeZoneName:'short'}).formatToParts(dObj).reduce((a,x)=>(a[x.type]=x.value,a),{});
       return `${p.day} ${p.month} ${p.year}, ${p.hour}:${p.minute} ${(p.dayPeriod||'').toUpperCase()} ${p.timeZoneName}`;
     };
-    const latestMarker = L.marker([data.latest.lat,data.latest.lon],{icon:mkLatestIco(data.is_live),zIndexOffset:1000}).addTo(map).bindPopup('<b>🚴 Latest Position</b>'+(data.is_live?'<br>Cycle Distance: <b>'+sKm.toFixed(1)+' km</b>':'')+'<br>'+data.latest_nz+'<br>'+lnk(data.latest.lat,data.latest.lon));
+    const fmtTZ = (dObj, tz) => {
+      const opts = {day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:true,timeZoneName:'short'};
+      if (tz) opts.timeZone = tz;
+      const p = new Intl.DateTimeFormat('en-GB', opts).formatToParts(dObj).reduce((a,x)=>(a[x.type]=x.value,a),{});
+      return `${p.day} ${p.month}, ${p.hour}:${p.minute} ${(p.dayPeriod||'').toUpperCase()} ${p.timeZoneName}`;
+    };
+    const fmtDualTime = iso => {
+      const dObj = new Date(iso);
+      const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const riderTz = data.weather && data.weather.tz;
+      const userStr = fmtTZ(dObj, null);
+      if (!riderTz || riderTz === userTz) return userStr;
+      return `Local: <b>${fmtTZ(dObj, riderTz)}</b><br>Your time: ${userStr}`;
+    };
+    const latestMarker = L.marker([data.latest.lat,data.latest.lon],{icon:mkLatestIco(data.is_live),zIndexOffset:1000}).addTo(map).bindPopup('<b>🚴 Latest Position</b>'+(data.is_live?'<br>Cycle Distance: <b>'+sKm.toFixed(1)+' km</b>':'')+'<br>'+fmtDualTime(data.latest.time)+'<br>'+lnk(data.latest.lat,data.latest.lon));
     const liveTail = L.polyline([],{color:'#0284c7',weight:4}).addTo(map);
 
     async function checkLiveGarmin(){
@@ -722,7 +736,7 @@ def build_map_js(payload):
           liveTail.setLatLngs(tailCoords);
           document.getElementById('gbtn').href = gm + newest.lat + ',' + newest.lon;
           pinNz = fmtNZ(new Date(newest.time));
-          latestMarker.setPopupContent('<b>🚴 Latest Position (Live)</b><br>Cycle Distance: <b>'+liveKm.toFixed(1)+' km</b><br>'+pinNz+'<br>'+lnk(newest.lat, newest.lon));
+          latestMarker.setPopupContent('<b>🚴 Latest Position (Live)</b><br>Cycle Distance: <b>'+liveKm.toFixed(1)+' km</b><br>'+fmtDualTime(newest.time)+'<br>'+lnk(newest.lat, newest.lon));
         }
         if(footEl) footEl.innerHTML = 'Last pin: ' + pinNz + '<br>Last checked: ' + fmtNZ(new Date());
       } catch(e) {}
