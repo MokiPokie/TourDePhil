@@ -782,7 +782,7 @@ html = f"""
     {lt}/div>
     {lt}a id="gbtn" href="#" target="_blank" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:12px;padding:7px;border-radius:8px">Open Latest Pin in Google Maps ↗{lt}/a>
     {lt}div style="font-size:10px;color:#94a3b8;text-align:center;margin-top:4px;line-height:1.35">
-      Last pin: {d['latest']['time']}{lt}br>
+      Last pin: {d['latest_nz']}{lt}br>
       Last checked: {d['checked_at']}
     {lt}/div>
 {lt}/div>
