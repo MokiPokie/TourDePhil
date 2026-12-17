@@ -632,7 +632,7 @@ def build_map_js(payload):
       const t=document.createElementNS(ns,'text');
       t.setAttribute('x','4');t.setAttribute('y',y);
       t.setAttribute('font-size','9');t.setAttribute('font-weight','600');
-      t.setAttribute('fill','#475569');t.setAttribute('stroke','#fff');
+      t.setAttribute('fill','#94a3b8');t.setAttribute('stroke','#fff');
       t.setAttribute('stroke-width','2.5');t.setAttribute('paint-order','stroke');
       t.textContent=txt;
       svg.insertBefore(t,edot);
@@ -816,7 +816,10 @@ html = f"""
     {lt}div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px;margin-bottom:8px">
       {lt}div style="display:flex;justify-content:space-between;font-size:9.5px;color:#475569;margin-bottom:3px">{lt}span style="font-weight:700;text-transform:uppercase">📈 Last 50 km Elevation{lt}/span>{lt}span id="ehov" style="font-weight:700;color:#0284c7">--{lt}/span>{lt}/div>
       {lt}svg id="esvg" viewBox="0 0 246 56" style="width:100%;height:56px;display:block;overflow:visible;cursor:crosshair">{svg_inner}{lt}/svg>
-      {lt}div style="display:flex;justify-content:space-between;font-size:9px;color:#94a3b8;margin-top:2px">{lt}span>-50 km{lt}/span>{lt}span>{elev_rng}{lt}/span>{lt}span>Now{lt}/span>{lt}/div>
+    {lt}div style="display:flex;justify-content:space-between;font-size:9px;font-weight:600;color:#94a3b8;margin-top:2px">
+      {lt}span>-50 km{lt}/span>
+      {lt}span>Now{lt}/span>
+    {lt}/div>
     {lt}/div>
     {lt}div style="font-size:10px;color:#475569;margin-bottom:8px;background:#f8fafc;padding:5px 8px;border-radius:6px;line-height:1.45">
       {lt}div>🟢 Start &nbsp; ⛺ Rest ({d['min_hrs']:.0f}h+) &nbsp; 🚴 Latest{lt}/div>
