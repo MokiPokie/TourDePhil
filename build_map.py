@@ -771,6 +771,9 @@ html = f"""
   {lt}/div>
 {lt}/div>
 {lt}script>{js_code}{lt}/script>"""
+
+refresh_secs = 600 if is_live else 1800
+
 full_page = (
     '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport"'
     ' content="width=device-width, initial-scale=1"><meta name="robots"'
