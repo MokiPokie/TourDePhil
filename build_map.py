@@ -183,9 +183,9 @@ def fetch_live_weather(lat, lon):
 
   # 1. Reverse-geocode exact GPS pin to town/city name (Nominatim + BigDataCloud backup)
   loc_name = ""
-  headers = {"User-Agent": "TourDePhilCycleTracker/1.0"}
+  headers = {"User-Agent": "TourDePhilCycleTracker/1.0", "Accept-Language": "en"}
   try:
-    n_url = f"https://nominatim{dot}openstreetmap{dot}org/reverse?format=jsonv2&lat={lat}&lon={lon}&zoom=10"
+    n_url = f"https://nominatim{dot}openstreetmap{dot}org/reverse?format=jsonv2&lat={lat}&lon={lon}&zoom=10&accept-language=en"
     nr = requests.get(n_url, headers=headers, timeout=5)
     if nr.status_code == 200:
       addr = nr.json().get("address", {})
