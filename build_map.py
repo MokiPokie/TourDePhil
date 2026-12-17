@@ -414,7 +414,7 @@ for i in range(1, len(clean_points)):
       })
       session_cycle_km = seg_km
   else:
-    session_cycle_km = 0.0
+    # Removed `session_cycle_km = 0.0` so cycling before a transit leg is preserved
     if override:
       mode, emoji, label = override
     else:
