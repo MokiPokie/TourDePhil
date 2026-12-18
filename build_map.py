@@ -697,7 +697,7 @@ def build_map_js(payload):
         L.DomEvent.on(fitBtn, 'click', function(e) {
           L.DomEvent.preventDefault(e);
           const allPts = [...b, ...liveTail.getLatLngs()];
-          if (allPts.length) map.fitBounds(allPts, { paddingTopLeft:, paddingBottomRight: [290, 40] });
+          if (allPts.length) map.fitBounds(allPts, { paddingTopLeft: [40, 40], paddingBottomRight: [290, 40] });
         });
         L.DomEvent.on(btn, 'click', function(e) {
           L.DomEvent.preventDefault(e);
