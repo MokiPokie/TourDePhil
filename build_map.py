@@ -694,7 +694,7 @@ def build_map_js(payload):
         const fitBtn = L.DomUtil.create('a', '', div);
         styleBtn(fitBtn, '🌐︎', 'Zoom to Full Trip', 15);
         const btn = L.DomUtil.create('a', '', div);
-        styleBtn(btn, '𖦏', 'Zoom to Latest Position', 18);
+        styleBtn(btn, '𖦏', 'Zoom to Latest Position', 22);
         L.DomEvent.disableClickPropagation(div);
         L.DomEvent.on(fitBtn, 'click', function(e) {
           L.DomEvent.preventDefault(e);
