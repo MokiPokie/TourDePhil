@@ -336,6 +336,9 @@ for elem in root.iter():
         })
 
 raw_points.extend(MANUAL_POINTS)
+START_UTC = "2026-11-21T15:00:00Z"  # 04:00 AM NZDT on 22 Nov 2026
+raw_points.extend(MANUAL_POINTS)
+raw_points = [p for p in raw_points if p["time"] >= START_UTC]
 raw_points.sort(key=lambda p: p["time"])
 clean_points, seen = [], set()
 for p in raw_points:
