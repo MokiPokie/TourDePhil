@@ -684,14 +684,24 @@ def build_map_js(payload):
       options: { position: 'topleft' },
       onAdd: function() {
         const div = L.DomUtil.create('div', 'leaflet-bar leaflet-control tdp-loc-ctrl');
+        const fitBtn = L.DomUtil.create('a', '', div);
+        fitBtn.href = '#';
+        fitBtn.title = 'Zoom to Full Trip';
+        fitBtn.innerHTML = '🌐︎';
+        fitBtn.style.fontSize = '15px';
         const btn = L.DomUtil.create('a', '', div);
         btn.href = '#';
         btn.title = 'Zoom to Latest Position';
         btn.innerHTML = '𖦏';
         L.DomEvent.disableClickPropagation(div);
+        L.DomEvent.on(fitBtn, 'click', function(e) {
+          L.DomEvent.preventDefault(e);
+          const allPts = [...b, ...liveTail.getLatLngs()];
+          if (allPts.length) map.fitBounds(allPts, { paddingTopLeft:, paddingBottomRight: [290, 40] });
+        });
         L.DomEvent.on(btn, 'click', function(e) {
           L.DomEvent.preventDefault(e);
-          map.flyTo([data.latest.lat, data.latest.lon], 13, { duration: 1.2 });
+          map.flyTo(latestMarker.getLatLng(), 13, { duration: 1.2 });
         });
         return div;
       }
@@ -719,6 +729,7 @@ def build_map_js(payload):
     data.transits.forEach(t=>{
       const cf=ms[t.mode]||ms.plane;
       L.polyline(t.coords,{color:cf.c,weight:3.5,dashArray:'8,8',opacity:.9}).addTo(trnGrp);
+      t.coords.forEach(p=>b.push(p));
       L.marker(t.mid,{icon:ico(t.emoji,15,cf.b)}).addTo(trnPins).bindPopup('<b>'+t.emoji+' '+t.label+'</b><br>'+t.km.toLocaleString()+' km');
       if(t.mode==='plane'&&t.coords.length>=2){
         const dep=t.coords[0],arr=t.coords[t.coords.length-1];
