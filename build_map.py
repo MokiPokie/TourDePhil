@@ -697,7 +697,16 @@ def build_map_js(payload):
     new LocateBtn().addTo(map);
     const b=[];
     data.cycle_segments.forEach(s=>{if(s.length){L.polyline(s,{color:'#0284c7',weight:4}).addTo(map);s.forEach(p=>b.push(p));}});
-    data.transits.forEach(t=>{const cf=ms[t.mode]||ms.plane;L.polyline(t.coords,{color:cf.c,weight:3.5,dashArray:'8,8',opacity:.9}).addTo(trnGrp);L.marker(t.mid,{icon:ico(t.emoji,15,cf.b)}).addTo(trnPins).bindPopup('<b>'+t.emoji+' '+t.label+'</b><br>'+t.km.toLocaleString()+' km');});
+    data.transits.forEach(t=>{
+      const cf=ms[t.mode]||ms.plane;
+      L.polyline(t.coords,{color:cf.c,weight:3.5,dashArray:'8,8',opacity:.9}).addTo(trnGrp);
+      L.marker(t.mid,{icon:ico(t.emoji,15,cf.b)}).addTo(trnPins).bindPopup('<b>'+t.emoji+' '+t.label+'</b><br>'+t.km.toLocaleString()+' km');
+      if(t.mode==='plane'&&t.coords.length>=2){
+        const dep=t.coords[0],arr=t.coords[t.coords.length-1];
+        L.marker(dep,{icon:ico('🛫',14,cf.b)}).addTo(trnPins).bindPopup('<b>🛫 Flight Departure</b><br>'+lnk(dep[0],dep[1]));
+        L.marker(arr,{icon:ico('🛬',14,cf.b)}).addTo(trnPins).bindPopup('<b>🛬 Flight Arrival</b><br>'+lnk(arr[0],arr[1]));
+      }
+    });
     L.circleMarker([data.start.lat,data.start.lon],{radius:8,fillColor:'#16a34a',color:'#fff',weight:2.5,fillOpacity:1}).addTo(map).bindPopup('<b>🟢 Trip Start — Wellington Airport</b><br>'+new Date(data.start.time).toLocaleString('en-GB',{timeZone:'Pacific/Auckland',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true,timeZoneName:'short'})+'<br>'+lnk(data.start.lat,data.start.lon));
     const fmtTZ = (dObj, tz) => {
       const opts = {day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:true,timeZoneName:'short'};
