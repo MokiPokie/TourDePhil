@@ -680,21 +680,25 @@ def build_map_js(payload):
     const stopGrp=L.layerGroup().addTo(map),trnGrp=L.layerGroup().addTo(map);
     const stopPins=L.layerGroup(),trnPins=L.layerGroup();
     const LocateBtn = L.Control.extend({
-      options: { position: 'topleft' },
+  options: { position: 'topleft' },
       onAdd: function() {
         const div = L.DomUtil.create('div', 'leaflet-bar leaflet-control tdp-loc-ctrl');
         div.style.display = 'flex';
         div.style.flexDirection = 'column';
-        const styleBtn = (el, txt, title, sz) => {
+        const globeSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
+        const targetSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>';
+        const styleBtn = (el, svg, title) => {
           el.href = '#';
           el.title = title;
-          el.innerHTML = txt;
-          el.style.fontSize = sz + 'px';
+          el.innerHTML = svg;
+          el.style.display = 'flex';
+          el.style.alignItems = 'center';
+          el.style.justifyContent = 'center';
         };
         const fitBtn = L.DomUtil.create('a', '', div);
-        styleBtn(fitBtn, '🌐︎', 'Zoom to Full Trip', 15);
+        styleBtn(fitBtn, globeSvg, 'Zoom to Full Trip');
         const btn = L.DomUtil.create('a', '', div);
-        styleBtn(btn, '𖦏', 'Zoom to Latest Position', 22);
+        styleBtn(btn, targetSvg, 'Zoom to Latest Position');
         L.DomEvent.disableClickPropagation(div);
         L.DomEvent.on(fitBtn, 'click', function(e) {
           L.DomEvent.preventDefault(e);
