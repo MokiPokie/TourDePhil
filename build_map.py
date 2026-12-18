@@ -703,7 +703,13 @@ def build_map_js(payload):
         L.DomEvent.on(fitBtn, 'click', function(e) {
           L.DomEvent.preventDefault(e);
           const allPts = [...b, ...liveTail.getLatLngs()];
-          if (allPts.length) map.fitBounds(allPts, { paddingTopLeft: L.point(40, 40), paddingBottomRight: L.point(290, 40) });
+          if (allPts.length) {
+            const isMobile = window.innerWidth <= 640;
+            map.fitBounds(allPts, isMobile
+              ? { padding: [35, 35] }
+              : { paddingTopLeft: L.point(40, 40), paddingBottomRight: L.point(360, 40) }
+            );
+          }
         });
         L.DomEvent.on(btn, 'click', function(e) {
           L.DomEvent.preventDefault(e);
@@ -811,7 +817,11 @@ def build_map_js(payload):
       const v = JSON.parse(savedView);
       map.setView([v.lat, v.lng], v.zoom);
     } else if (b.length) {
-      map.fitBounds(b, {padding: [35, 35]});
+      const isMobile = window.innerWidth <= 640;
+      map.fitBounds(b, isMobile
+        ? { padding: [35, 35] }
+        : { paddingTopLeft: L.point(40, 40), paddingBottomRight: L.point(360, 40) }
+      );
     }
     map.on('moveend zoomend', function() {
       const c = map.getCenter();
