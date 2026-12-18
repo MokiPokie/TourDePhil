@@ -679,11 +679,12 @@ def build_map_js(payload):
     const map=L.map('cmap',{center:[data.latest.lat,data.latest.lon],zoom:6,layers:[st]});
     const stopGrp=L.layerGroup().addTo(map),trnGrp=L.layerGroup().addTo(map);
     const stopPins=L.layerGroup(),trnPins=L.layerGroup();
-    L.control.layers({'Street':st,'Satellite':sat},{'⛺ Rest Stops':stopGrp,'✈️⛴️🚆🚗 Transit Legs':trnGrp},{position:'topleft',collapsed:false}).addTo(map);
     const LocateBtn = L.Control.extend({
       options: { position: 'topleft' },
       onAdd: function() {
         const div = L.DomUtil.create('div', 'leaflet-bar leaflet-control tdp-loc-ctrl');
+        div.style.display = 'flex';
+        div.style.flexDirection = 'column';
         const fitBtn = L.DomUtil.create('a', '', div);
         fitBtn.href = '#';
         fitBtn.title = 'Zoom to Full Trip';
@@ -697,7 +698,7 @@ def build_map_js(payload):
         L.DomEvent.on(fitBtn, 'click', function(e) {
           L.DomEvent.preventDefault(e);
           const allPts = [...b, ...liveTail.getLatLngs()];
-          if (allPts.length) map.fitBounds(allPts, { paddingTopLeft: [40, 40], paddingBottomRight: [290, 40] });
+          if (allPts.length) map.fitBounds(allPts, { paddingTopLeft: L.point(40, 40), paddingBottomRight: L.point(290, 40) });
         });
         L.DomEvent.on(btn, 'click', function(e) {
           L.DomEvent.preventDefault(e);
@@ -706,8 +707,8 @@ def build_map_js(payload):
         return div;
       }
     });
-    
     new LocateBtn().addTo(map);
+    L.control.layers({'Street':st,'Satellite':sat},{'⛺ Rest Stops':stopGrp,'✈️⛴️🚆🚗 Transit Legs':trnGrp},{position:'topleft',collapsed:false}).addTo(map);
     const b=[];
     data.cycle_segments.forEach(s=>{if(s.length){L.polyline(s,{color:'#0284c7',weight:4}).addTo(map);s.forEach(p=>b.push(p));}});
     const fmtTZ = (dObj, tz) => {
