@@ -685,15 +685,16 @@ def build_map_js(payload):
         const div = L.DomUtil.create('div', 'leaflet-bar leaflet-control tdp-loc-ctrl');
         div.style.display = 'flex';
         div.style.flexDirection = 'column';
+        const styleBtn = (el, txt, title, sz) => {
+          el.href = '#';
+          el.title = title;
+          el.innerHTML = txt;
+          el.style.cssText = 'width:30px;height:30px;line-height:30px;text-align:center;display:block;font-size:'+sz+'px;padding:0;';
+        };
         const fitBtn = L.DomUtil.create('a', '', div);
-        fitBtn.href = '#';
-        fitBtn.title = 'Zoom to Full Trip';
-        fitBtn.innerHTML = '🌐︎';
-        fitBtn.style.fontSize = '15px';
+        styleBtn(fitBtn, '🌐︎', 'Zoom to Full Trip', 16);
         const btn = L.DomUtil.create('a', '', div);
-        btn.href = '#';
-        btn.title = 'Zoom to Latest Position';
-        btn.innerHTML = '𖦏';
+        styleBtn(btn, '𖦏', 'Zoom to Latest Position', 18);
         L.DomEvent.disableClickPropagation(div);
         L.DomEvent.on(fitBtn, 'click', function(e) {
           L.DomEvent.preventDefault(e);
