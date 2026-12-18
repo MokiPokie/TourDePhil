@@ -459,6 +459,7 @@ for i in range(1, len(clean_points)):
     if can_merge:
       transits[-1]["coords"].append([curr["lat"], curr["lon"]])
       transits[-1]["km"] = round(transits[-1]["km"] + seg_km, 1)
+      transits[-1]["arr_time"] = curr["time"]
       mid_idx = len(transits[-1]["coords"]) // 2
       transits[-1]["mid"] = transits[-1]["coords"][mid_idx]
     else:
@@ -466,13 +467,14 @@ for i in range(1, len(clean_points)):
           "mode": mode,
           "emoji": emoji,
           "label": label,
-          "km": round(seg_km, 1),
-          "speed": round(speed, 1),
           "coords": [[prev["lat"], prev["lon"]], [curr["lat"], curr["lon"]]],
           "mid": [
-              (prev["lat"] + curr["lat"]) / 2,
-              (prev["lon"] + curr["lon"]) / 2,
+              (prev["lat"] + curr["lat"]) / 2.0,
+              (prev["lon"] + curr["lon"]) / 2.0,
           ],
+          "km": round(seg_km, 1),
+          "dep_time": prev["time"],
+          "arr_time": curr["time"],
       })
     cycle_segments.append([[curr["lat"], curr["lon"]]])
 
@@ -694,20 +696,10 @@ def build_map_js(payload):
         return div;
       }
     });
+    
     new LocateBtn().addTo(map);
     const b=[];
     data.cycle_segments.forEach(s=>{if(s.length){L.polyline(s,{color:'#0284c7',weight:4}).addTo(map);s.forEach(p=>b.push(p));}});
-    data.transits.forEach(t=>{
-      const cf=ms[t.mode]||ms.plane;
-      L.polyline(t.coords,{color:cf.c,weight:3.5,dashArray:'8,8',opacity:.9}).addTo(trnGrp);
-      L.marker(t.mid,{icon:ico(t.emoji,15,cf.b)}).addTo(trnPins).bindPopup('<b>'+t.emoji+' '+t.label+'</b><br>'+t.km.toLocaleString()+' km');
-      if(t.mode==='plane'&&t.coords.length>=2){
-        const dep=t.coords[0],arr=t.coords[t.coords.length-1];
-        L.marker(dep,{icon:ico('🛫',14,cf.b)}).addTo(trnPins).bindPopup('<b>🛫 Flight Departure</b><br>'+lnk(dep[0],dep[1]));
-        L.marker(arr,{icon:ico('🛬',14,cf.b)}).addTo(trnPins).bindPopup('<b>🛬 Flight Arrival</b><br>'+lnk(arr[0],arr[1]));
-      }
-    });
-    L.circleMarker([data.start.lat,data.start.lon],{radius:8,fillColor:'#16a34a',color:'#fff',weight:2.5,fillOpacity:1}).addTo(map).bindPopup('<b>🟢 Trip Start — Wellington Airport</b><br>'+new Date(data.start.time).toLocaleString('en-GB',{timeZone:'Pacific/Auckland',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true,timeZoneName:'short'})+'<br>'+lnk(data.start.lat,data.start.lon));
     const fmtTZ = (dObj, tz) => {
       const opts = {day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:true,timeZoneName:'short'};
       if (tz) opts.timeZone = tz;
@@ -724,6 +716,19 @@ def build_map_js(payload):
       return `${prefix}Local time: ${fmtTZ(dObj, riderTz)}<br>Your time: ${userStr}`;
     };
     const fmtDur=h=>{const m=Math.round((h||0)*60),d=Math.floor(m/1440),hr=Math.floor((m%1440)/60),mn=m%60;return (d?d+'d ':'')+hr+'h '+mn+'m';};
+    data.transits.forEach(t=>{
+      const cf=ms[t.mode]||ms.plane;
+      L.polyline(t.coords,{color:cf.c,weight:3.5,dashArray:'8,8',opacity:.9}).addTo(trnGrp);
+      L.marker(t.mid,{icon:ico(t.emoji,15,cf.b)}).addTo(trnPins).bindPopup('<b>'+t.emoji+' '+t.label+'</b><br>'+t.km.toLocaleString()+' km');
+      if(t.mode==='plane'&&t.coords.length>=2){
+        const dep=t.coords[0],arr=t.coords[t.coords.length-1];
+        const fltHrs=(t.dep_time&&t.arr_time)?Math.max(0,(new Date(t.arr_time)-new Date(t.dep_time))/3600000):0;
+        const durLine=fltHrs>0?'<br>Duration: <b>'+fmtDur(fltHrs)+'</b>':'';
+        L.marker(dep,{icon:ico('🛫',14,cf.b)}).addTo(trnPins).bindPopup('<b>🛫 Flight Departure</b>'+durLine+(t.dep_time?'<br>'+fmtDualTime(t.dep_time):'')+'<br>'+lnk(dep[0],dep[1]));
+        L.marker(arr,{icon:ico('🛬',14,cf.b)}).addTo(trnPins).bindPopup('<b>🛬 Flight Arrival</b>'+durLine+(t.arr_time?'<br>'+fmtDualTime(t.arr_time):'')+'<br>'+lnk(arr[0],arr[1]));
+      }
+    });
+    L.circleMarker([data.start.lat,data.start.lon],{radius:8,fillColor:'#16a34a',color:'#fff',weight:2.5,fillOpacity:1}).addTo(map).bindPopup('<b>🟢 Trip Start — Wellington Airport</b><br>'+new Date(data.start.time).toLocaleString('en-GB',{timeZone:'Pacific/Auckland',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true,timeZoneName:'short'})+'<br>'+lnk(data.start.lat,data.start.lon));
     data.stops.forEach(s=>L.marker([s.lat,s.lon],{icon:ico('⛺',15,'#f3e8ff')}).addTo(stopPins).bindPopup('<b>⛺ Stop #'+s.num+' ('+fmtDur(s.hrs)+')</b><br>Travel Time: <b>'+fmtDur(s.travel_hrs||0)+'</b><br>Travel Distance: <b>'+(s.travel_km??s.session_km).toFixed(1)+' km</b><br>Cycle Distance: <b>'+s.session_km.toFixed(1)+' km</b><br>'+fmtDualTime(s.arr,'Arrival')+'<br>'+fmtDualTime(s.dep,'Departure')+'<br>'+lnk(s.lat,s.lon)));
     const mkLatestIco = live => L.divIcon({html:'<div style="font-size:20px;line-height:1;background:'+(live?'#dcfce7':'#fee2e2')+';border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.35);'+(live?'border:2.5px solid #16a34a;animation:tdpRadar 1.8s infinite;':'border:2px solid #fff;')+'">'+(live?'🚴':'😴')+'</div>',className:'',iconSize:[32,32],iconAnchor:[16,16]});
     const sKm = data.current_session_km || 0, tKm = data.current_travel_km ?? sKm, tHrs = data.current_session_hrs || 0;
