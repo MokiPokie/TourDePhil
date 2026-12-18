@@ -696,7 +696,7 @@ def build_map_js(payload):
       if (!riderTz || riderTz === userTz) return `${prefix}${userStr}`;
       return `${prefix}Local time: ${fmtTZ(dObj, riderTz)}<br>Your time: ${userStr}`;
     };
-    const fmtDur=h=>h>=24?Math.floor(h/24)+'d '+(h%24).toFixed(1)+'h':h+'h';
+    const fmtDur=h=>{const m=Math.round((h||0)*60),d=Math.floor(m/1440),hr=Math.floor((m%1440)/60),mn=m%60;return (d?d+'d ':'')+hr+'h '+mn+'m';};
     data.stops.forEach(s=>L.marker([s.lat,s.lon],{icon:ico('⛺',15,'#f3e8ff')}).addTo(stopPins).bindPopup('<b>⛺ Stop #'+s.num+' ('+fmtDur(s.hrs)+')</b><br>Cycle Distance: <b>'+s.session_km.toFixed(1)+' km</b><br>Cycle Time: <b>'+fmtDur(s.session_hrs||0)+'</b><br>'+fmtDualTime(s.arr,'Arrival')+'<br>'+fmtDualTime(s.dep,'Departure')+'<br>'+lnk(s.lat,s.lon)));
     const mkLatestIco = live => L.divIcon({html:'<div style="font-size:20px;line-height:1;background:'+(live?'#dcfce7':'#fee2e2')+';border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.35);'+(live?'border:2.5px solid #16a34a;animation:tdpRadar 1.8s infinite;':'border:2px solid #fff;')+'">'+(live?'🚴':'😴')+'</div>',className:'',iconSize:[32,32],iconAnchor:[16,16]});
     const sKm = data.current_session_km || 0, sHrs = data.current_session_hrs || 0;
