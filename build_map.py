@@ -46,6 +46,15 @@ MANUAL_OVERRIDES = [
 ]
 
 MANUAL_POINTS = [
+    # 0. Trip Start at Wellington Airport (04:00 NZDT Nov 22 = 15:00 UTC Nov 21)
+    {
+        "time": "2026-11-21T15:00:00Z",
+        "lat": -41.3268,
+        "lon": 174.8069,
+        "ele": 13.0,
+        "text": "",
+        "event": "Trip Start - Wellington Airport",
+    },
     # 1. Left Adelaide accommodation (06:10 ACDT = 19:40 UTC Dec 14)
     {
         "time": "2026-12-14T19:40:00Z",
