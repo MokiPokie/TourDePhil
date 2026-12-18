@@ -347,6 +347,7 @@ stops = []
 waypoints = []
 cycle_km = 0.0
 session_cycle_km = 0.0
+session_hrs = 0.0
 mode_km = {"plane": 0.0, "boat": 0.0, "train": 0.0, "car": 0.0}
 
 in_car = False
@@ -397,6 +398,7 @@ for i in range(1, len(clean_points)):
     in_car = False
     cycle_km += seg_km
     session_cycle_km += seg_km
+    session_hrs += hrs
     cycle_segments[-1].append([curr["lat"], curr["lon"]])
     tot_so_far = cycle_km + sum(mode_km.values())
     elev_log.append(
@@ -412,8 +414,10 @@ for i in range(1, len(clean_points)):
           "dep": curr["time"],
           "hrs": round(hrs, 1),
           "session_km": round(max(0.0, session_cycle_km - seg_km), 1),
+          "session_hrs": round(max(0.0, session_hrs - hrs), 1),
       })
       session_cycle_km = seg_km
+      session_hrs = 0.0
   else:
     # Removed `session_cycle_km = 0.0` so cycling before a transit leg is preserved
     if override:
@@ -534,6 +538,7 @@ TRIP_DATA = {
     "latest_nz": latest_nz,
     "cycle_km": round(cycle_km, 2),
     "current_session_km": round(session_cycle_km, 2),
+    "current_session_hrs": round(session_hrs, 2),
     "transit_km": round(transit_km, 1),
     "world_total_km": round(world_total_km, 2),
     "mode_km": {k: round(v, 1) for k, v in mode_km.items()},
@@ -689,12 +694,12 @@ def build_map_js(payload):
       const userStr = fmtTZ(dObj, null);
       const prefix = lbl ? `<b>${lbl}:</b><br>` : '';
       if (!riderTz || riderTz === userTz) return `${prefix}${userStr}`;
-      return `${prefix}Local time: <b>${fmtTZ(dObj, riderTz)}</b><br>Your time: ${userStr}`;
+      return `${prefix}Local time: ${fmtTZ(dObj, riderTz)}<br>Your time: ${userStr}`;
     };
     const fmtDur=h=>h>=24?Math.floor(h/24)+'d '+(h%24).toFixed(1)+'h':h+'h';
     data.stops.forEach(s=>L.marker([s.lat,s.lon],{icon:ico('⛺',15,'#f3e8ff')}).addTo(stopPins).bindPopup('<b>⛺ Stop #'+s.num+' ('+fmtDur(s.hrs)+')</b><br>Cycle Distance: <b>'+s.session_km.toFixed(1)+' km</b><br>Cycle Time: <b>'+fmtDur(s.session_hrs||0)+'</b><br>'+fmtDualTime(s.arr,'Arrival')+'<br>'+fmtDualTime(s.dep,'Departure')+'<br>'+lnk(s.lat,s.lon)));
     const mkLatestIco = live => L.divIcon({html:'<div style="font-size:20px;line-height:1;background:'+(live?'#dcfce7':'#fee2e2')+';border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.35);'+(live?'border:2.5px solid #16a34a;animation:tdpRadar 1.8s infinite;':'border:2px solid #fff;')+'">'+(live?'🚴':'😴')+'</div>',className:'',iconSize:[32,32],iconAnchor:[16,16]});
-    const sKm = data.current_session_km || 0;
+    const sKm = data.current_session_km || 0, sHrs = data.current_session_hrs || 0;
     const fmtNZ = dObj => {
       const p = new Intl.DateTimeFormat('en-NZ', {timeZone:'Pacific/Auckland',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true,timeZoneName:'short'}).formatToParts(dObj).reduce((a,x)=>(a[x.type]=x.value,a),{});
       return `${p.day} ${p.month} ${p.year}, ${p.hour}:${p.minute} ${(p.dayPeriod||'').toUpperCase()} ${p.timeZoneName}`;
@@ -724,14 +729,14 @@ def build_map_js(payload):
         if(newPts.length){
           const newest = newPts[newPts.length - 1];
           const allPts = [{lat: data.latest.lat, lon: data.latest.lon, time: data.latest.time}, ...newPts];
-          let liveKm = sKm;
+          let liveKm = sKm, liveHrs = sHrs;
           for(let i=1; i<allPts.length; i++){
             const hrsGap = (new Date(allPts[i].time) - new Date(allPts[i-1].time)) / 3600000;
             const R=6371, dLa=(allPts[i].lat-allPts[i-1].lat)*Math.PI/180, dLo=(allPts[i].lon-allPts[i-1].lon)*Math.PI/180;
             const a=Math.sin(dLa/2)**2 + Math.cos(allPts[i-1].lat*Math.PI/180)*Math.cos(allPts[i].lat*Math.PI/180)*Math.sin(dLo/2)**2;
             const stepKm = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-            if (hrsGap >= data.min_hrs && stepKm < 5.0) liveKm = 0;
-            else liveKm += stepKm;
+            if (hrsGap >= data.min_hrs && stepKm < 5.0) { liveKm = 0; liveHrs = 0; }
+            else { liveKm += stepKm; liveHrs += hrsGap; }
           }
           latestMarker.setLatLng([newest.lat, newest.lon]);
           latestMarker.setIcon(mkLatestIco(true));
