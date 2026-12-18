@@ -399,17 +399,6 @@ for i in range(1, len(clean_points)):
     in_car = False
     cycle_km += seg_km
     session_cycle_km += seg_km
-    session_hrs += hrs
-    cycle_segments[-1].append([curr["lat"], curr["lon"]])
-    tot_so_far = cycle_km + sum(mode_km.values())
-    elev_log.append(
-        {"km": round(tot_so_far, 2), "ele": round(curr["ele"], 1), "m": "bike"}
-    )
-
-  if not is_transit:
-    in_car = False
-    cycle_km += seg_km
-    session_cycle_km += seg_km
     session_travel_km += seg_km
     session_hrs += hrs
     cycle_segments[-1].append([curr["lat"], curr["lon"]])
@@ -417,6 +406,31 @@ for i in range(1, len(clean_points)):
     elev_log.append(
         {"km": round(tot_so_far, 2), "ele": round(curr["ele"], 1), "m": "bike"}
     )
+
+    if hrs >= MIN_STOP_HOURS and seg_km < 5.0:
+      stops.append({
+          "num": len(stops) + 1,
+          "lat": prev["lat"],
+          "lon": prev["lon"],
+          "arr": prev["time"],
+          "dep": curr["time"],
+          "hrs": round(hrs, 1),
+          "session_km": round(max(0.0, session_cycle_km - seg_km), 1),
+          "travel_km": round(max(0.0, session_travel_km - seg_km), 1),
+          "travel_hrs": round(max(0.0, session_hrs - hrs), 1),
+      })
+      session_cycle_km = seg_km
+      session_travel_km = seg_km
+      session_hrs = 0.0
+  else:
+    session_travel_km += seg_km
+    session_hrs += hrs
+    if override:
+      mode, emoji, label = override
+    else:
+      mode, emoji, label = classify_transit(
+          seg_km, speed, over_water, is_train_leg
+      )
 
     if hrs >= MIN_STOP_HOURS and seg_km < 5.0:
       stops.append({
