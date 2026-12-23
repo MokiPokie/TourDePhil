@@ -887,6 +887,82 @@ now_nz = datetime.now(nz_tz).strftime("%d %b %Y, %I:%M %p %Z")
 latest_dt = datetime.fromisoformat(latest["time"].replace("Z", "+00:00")).astimezone(nz_tz)
 latest_nz = latest_dt.strftime("%d %b %Y, %I:%M %p %Z")
 
+COUNTRY_BOXES = [
+    # Microstates & Small Nations (checked first so larger neighbors don't swallow them)
+    ("Singapore", 1.15, 1.48, 103.6, 104.1),
+    ("Monaco", 43.72, 43.76, 7.40, 7.45),
+    ("San Marino", 43.89, 43.99, 12.40, 12.52),
+    ("Liechtenstein", 47.04, 47.27, 9.47, 9.64),
+    ("Andorra", 42.42, 42.66, 1.41, 1.79),
+    ("Luxembourg", 49.44, 50.18, 5.73, 6.53),
+    ("Montenegro", 41.85, 43.56, 18.43, 20.36),
+    ("Kosovo", 41.85, 43.27, 20.01, 21.79),
+    ("North Macedonia", 40.85, 42.38, 20.45, 23.04),
+    ("Albania", 39.64, 42.66, 19.26, 21.06),
+    ("Slovenia", 45.42, 46.88, 13.38, 16.61),
+    ("Belgium", 49.49, 51.51, 2.54, 6.41),
+    ("Netherlands", 50.75, 53.56, 3.35, 7.23),
+    ("Switzerland", 45.81, 47.81, 5.95, 10.50),
+    ("Moldova", 45.46, 48.49, 26.61, 30.16),
+    ("Armenia", 38.84, 41.30, 43.44, 46.63),
+    ("Azerbaijan", 38.39, 41.91, 44.76, 50.62),
+    ("Georgia", 41.05, 43.59, 40.00, 46.72),
+    ("Bosnia and Herzegovina", 42.55, 45.28, 15.72, 19.62),
+    ("Croatia", 42.39, 46.55, 13.49, 19.45),
+    ("Slovakia", 47.73, 49.61, 16.83, 22.57),
+    ("Denmark", 54.55, 57.76, 8.07, 15.20),
+    ("Czechia", 48.55, 51.06, 12.09, 18.86),
+    ("Austria", 46.37, 49.02, 9.53, 17.16),
+    ("Hungary", 45.73, 48.59, 16.11, 22.90),
+    ("Serbia", 42.23, 46.19, 18.81, 23.01),
+    ("Bulgaria", 41.23, 44.22, 22.35, 28.61),
+    ("Greece", 34.80, 41.75, 19.37, 29.65),
+    ("Nepal", 26.34, 30.45, 80.05, 88.20),
+    ("Kyrgyzstan", 39.17, 43.27, 69.25, 80.28),
+    ("Tajikistan", 36.67, 41.05, 67.38, 75.15),
+    ("Laos", 13.90, 22.51, 100.08, 107.64),
+    ("Cambodia", 10.35, 14.69, 102.33, 107.63),
+    ("Romania", 43.61, 48.27, 20.26, 29.72),
+    ("United Kingdom", 49.86, 60.86, -8.65, 1.77),
+    ("Ireland", 51.42, 55.44, -10.48, -5.99),
+    ("Poland", 49.00, 54.84, 14.12, 24.15),
+    ("Italy", 36.64, 47.10, 6.62, 18.52),
+    ("Germany", 47.27, 55.06, 5.86, 15.05),
+    ("Vietnam", 8.40, 23.39, 102.14, 109.47),
+    ("Malaysia", 0.85, 7.36, 99.64, 119.27),
+    ("Uzbekistan", 37.17, 45.59, 55.99, 73.15),
+    ("Turkmenistan", 35.13, 42.80, 52.44, 66.68),
+    ("Thailand", 5.61, 20.47, 97.34, 105.64),
+    ("France", 41.33, 51.09, -5.14, 9.56),
+    ("Spain", 36.00, 43.79, -9.30, 4.33),
+    ("Myanmar", 9.78, 28.55, 92.17, 101.17),
+    ("Pakistan", 23.69, 37.09, 60.87, 77.84),
+    ("Turkey", 35.81, 42.11, 25.66, 44.82),
+    ("Iran", 25.06, 39.78, 44.03, 63.33),
+    ("New Zealand", -47.30, -34.39, 166.40, 178.58),
+    ("Kazakhstan", 40.56, 55.45, 46.49, 87.32),
+    ("India", 6.75, 35.51, 68.11, 97.40),
+    ("Australia", -43.65, -10.68, 113.15, 153.64),
+    ("China", 18.16, 53.56, 73.50, 134.78),
+]
+
+visited_countries = []
+sample_pts = clean_points[::10] + [clean_points[0], latest]
+for p in sample_pts:
+  la, lo = p["lat"], p["lon"]
+  for cname, la1, la2, lo1, lo2 in COUNTRY_BOXES:
+    if la1 <= la <= la2 and lo1 <= lo <= lo2:
+      if cname not in visited_countries:
+        visited_countries.append(cname)
+      break
+if live_weather and live_weather.get("loc") and "," in live_weather["loc"]:
+  live_c = live_weather["loc"].split(",")[-1].strip()
+  if live_c and live_c not in visited_countries:
+    visited_countries.append(live_c)
+
+countries_count = max(1, len(visited_countries))
+countries_list_str = ", ".join(visited_countries) if visited_countries else "New Zealand"
+
 TRIP_DATA = {
     "is_live": is_live,
     "worker_url": WORKER_URL,
@@ -907,6 +983,8 @@ TRIP_DATA = {
     "cycle_segments": cycle_segments,
     "transits": transits,
     "stops": stops,
+    "countries": countries_count,
+    "countries_list": countries_list_str,
     "waypoints": waypoints,
     "min_hrs": MIN_STOP_HOURS,
     "elev_profile": elev_50,
@@ -1279,10 +1357,14 @@ html = f"""
     {lt}div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:6px 10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
       {lt}span style="font-size:10px;font-weight:700;color:#1e40af;text-transform:uppercase">🌍 World Total Travel{lt}/span>{lt}span style="font-size:13.5px;font-weight:800;color:#1e3a8a">{d['world_total_km']:,.2f} km{lt}/span>
     {lt}/div>
-    {lt}div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;border-top:1px solid #e2e8f0;padding-top:7px;margin-bottom:7px;font-size:12px;text-align:center">
-      {lt}div>{lt}b style="color:#0f172a">{round(d['latest']['ele'])} m{lt}/b>{lt}br>{lt}span style="font-size:9px;color:#64748b">LIVE ELEV{lt}/span>{lt}/div>
-      {lt}div>{lt}b style="color:#7c3aed">{len(d['stops'])}{lt}/b>{lt}br>{lt}span style="font-size:9px;color:#64748b">CAMPS{lt}/span>{lt}/div>
-      {lt}div>{lt}b style="color:#475569">{d['transit_km']:,.1f} km{lt}/b>{lt}br>{lt}span style="font-size:9px;color:#64748b">TRANSIT{lt}/span>{lt}/div>
+    {lt}div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px;border-top:1px solid #e2e8f0;padding-top:7px;margin-bottom:7px;font-size:11.5px;text-align:center">
+      {lt}div>{lt}b style="color:#0f172a">{round(d['latest']['ele'])} m{lt}/b>{lt}br>{lt}span style="font-size:8.5px;color:#64748b">LIVE ELEV{lt}/span>{lt}/div>
+      {lt}div>{lt}b style="color:#7c3aed">{len(d['stops'])}{lt}/b>{lt}br>{lt}span style="font-size:8.5px;color:#64748b">CAMPS{lt}/span>{lt}/div>
+      {lt}div onclick="var el=document.getElementById('tdp-cbanner');el.style.display=el.style.display==='none'?'block':'none';" title="Tap to view visited countries" style="cursor:pointer;border-radius:6px;padding:1px 0;transition:background .15s" onmouseover="this.style.background='#f0f9ff'" onmouseout="this.style.background='transparent'">{lt}b style="color:#0284c7;text-decoration:underline dotted">{d['countries']}{lt}/b>{lt}br>{lt}span style="font-size:8.5px;color:#64748b">COUNTRIES{lt}/span>{lt}/div>
+      {lt}div>{lt}b style="color:#475569">{d['transit_km']:,.1f} km{lt}/b>{lt}br>{lt}span style="font-size:8.5px;color:#64748b">TRANSIT{lt}/span>{lt}/div>
+    {lt}/div>
+    {lt}div id="tdp-cbanner" onclick="this.style.display='none'" style="display:none;background:#f0f9ff;border:1px solid #bae6fd;border-radius:7px;padding:5px 8px;margin-bottom:7px;font-size:10.5px;color:#0369a1;line-height:1.4;cursor:pointer">
+      {lt}b>🌍 Countries Visited ({d['countries']}):{lt}/b> {d['countries_list']}
     {lt}/div>
     {lt}div style="display:grid;grid-template-columns:1fr 1fr;gap:3px 8px;background:#f8fafc;padding:5px 8px;border-radius:6px;font-size:11px;color:#334155;margin-bottom:7px">
       {lt}div>🚗 Car: {lt}b>{mk['car']:,.1f} km{lt}/b>{lt}/div>{lt}div>🚆 Train: {lt}b>{mk['train']:,.1f} km{lt}/b>{lt}/div>
