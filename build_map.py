@@ -181,29 +181,92 @@ MANUAL_POINTS = [
         "text": "",
         "event": "Manual Point",
     },
-    # 6a. Motorway 7 near Si Racha / Laem Chabang (08:40 ICT = 01:40 UTC Dec 21)
+    # 6a. Motorway 7 Huai Yai / Jomtien Spur Entry (08:09 ICT = 01:09 UTC Dec 21)
     {
-        "time": "2026-12-21T01:40:00Z",
-        "lat": 13.1750,
-        "lon": 100.9450,
-        "ele": 15.0,
+        "time": "2026-12-21T01:09:00Z",
+        "lat": 12.9285,
+        "lon": 100.9225,
+        "ele": 25.0,
         "text": "",
         "event": "Manual Point",
     },
-    # 6b. Motorway 7 Chonburi Bypass (09:20 ICT = 02:20 UTC Dec 21)
+    # 6b. Motorway 7 Mab Prachan Interchange (08:22 ICT = 01:22 UTC Dec 21)
     {
-        "time": "2026-12-21T02:20:00Z",
-        "lat": 13.4100,
+        "time": "2026-12-21T01:22:00Z",
+        "lat": 12.9990,
+        "lon": 100.9850,
+        "ele": 45.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 6c. Motorway 7 Nong Kham / Laem Chabang Interchange (08:38 ICT = 01:38 UTC Dec 21)
+    {
+        "time": "2026-12-21T01:38:00Z",
+        "lat": 13.1280,
         "lon": 101.0050,
-        "ele": 10.0,
+        "ele": 35.0,
         "text": "",
         "event": "Manual Point",
     },
-    # 6c. Motorway 7 near Suvarnabhumi / Lat Krabang (09:55 ICT = 02:55 UTC Dec 21)
+    # 6d. Motorway 7 Bang Phra / Khao Khiao (08:55 ICT = 01:55 UTC Dec 21)
+    {
+        "time": "2026-12-21T01:55:00Z",
+        "lat": 13.2680,
+        "lon": 100.9920,
+        "ele": 22.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 6e. Motorway 7 Chonburi Bypass Interchange (09:10 ICT = 02:10 UTC Dec 21)
+    {
+        "time": "2026-12-21T02:10:00Z",
+        "lat": 13.3850,
+        "lon": 100.9950,
+        "ele": 12.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 6f. Motorway 7 Phan Thong / Bang Pakong River (09:25 ICT = 02:25 UTC Dec 21)
+    {
+        "time": "2026-12-21T02:25:00Z",
+        "lat": 13.4880,
+        "lon": 101.0010,
+        "ele": 8.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 6g. Motorway 7 Bang Wua / Chachoengsao Border (09:40 ICT = 02:40 UTC Dec 21)
+    {
+        "time": "2026-12-21T02:40:00Z",
+        "lat": 13.5750,
+        "lon": 100.9450,
+        "ele": 5.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 6h. Motorway 7 Bang Sao Thong / Suvarnabhumi East (09:55 ICT = 02:55 UTC Dec 21)
     {
         "time": "2026-12-21T02:55:00Z",
         "lat": 13.6850,
-        "lon": 100.8350,
+        "lon": 100.8400,
+        "ele": 4.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 6i. Motorway 7 Lat Krabang / Suvarnabhumi North (10:08 ICT = 03:08 UTC Dec 21)
+    {
+        "time": "2026-12-21T03:08:00Z",
+        "lat": 13.7320,
+        "lon": 100.7280,
+        "ele": 4.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 6j. Motorway 7 Srinakarin / Rama IX Junction (10:18 ICT = 03:18 UTC Dec 21)
+    {
+        "time": "2026-12-21T03:18:00Z",
+        "lat": 13.7435,
+        "lon": 100.6250,
         "ele": 5.0,
         "text": "",
         "event": "Manual Point",
