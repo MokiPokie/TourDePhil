@@ -132,11 +132,38 @@ MANUAL_POINTS = [
         "text": "",
         "event": "Manual Point",
     },
-        # 6. Departed Jomtien via taxi (08:00 ICT = 01:00 UTC Dec 21)
+    # 6. Departed Jomtien via taxi (08:00 ICT = 01:00 UTC Dec 21)
     {
         "time": "2026-12-21T01:00:00Z",
         "lat": 12.891722,
         "lon": 100.883833,
+        "ele": 5.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 6a. Motorway 7 near Si Racha / Laem Chabang (08:40 ICT = 01:40 UTC Dec 21)
+    {
+        "time": "2026-12-21T01:40:00Z",
+        "lat": 13.1750,
+        "lon": 100.9450,
+        "ele": 15.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 6b. Motorway 7 Chonburi Bypass (09:20 ICT = 02:20 UTC Dec 21)
+    {
+        "time": "2026-12-21T02:20:00Z",
+        "lat": 13.4100,
+        "lon": 101.0050,
+        "ele": 10.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 6c. Motorway 7 near Suvarnabhumi / Lat Krabang (09:55 ICT = 02:55 UTC Dec 21)
+    {
+        "time": "2026-12-21T02:55:00Z",
+        "lat": 13.6850,
+        "lon": 100.8350,
         "ele": 5.0,
         "text": "",
         "event": "Manual Point",
