@@ -946,6 +946,64 @@ COUNTRY_BOXES = [
     ("China", 18.16, 53.56, 73.50, 134.78),
 ]
 
+COUNTRY_FLAGS = {
+    "New Zealand": "🇳🇿",
+    "Australia": "🇦🇺",
+    "Malaysia": "🇲🇾",
+    "Thailand": "🇹🇭",
+    "Singapore": "🇸🇬",
+    "Laos": "🇱🇦",
+    "Cambodia": "🇰🇭",
+    "Vietnam": "🇻🇳",
+    "Myanmar": "🇲🇲",
+    "China": "🇨🇳",
+    "India": "🇮🇳",
+    "Nepal": "🇳🇵",
+    "Pakistan": "🇵🇰",
+    "Kazakhstan": "🇰🇿",
+    "Kyrgyzstan": "🇰🇬",
+    "Tajikistan": "🇹🇯",
+    "Uzbekistan": "🇺🇿",
+    "Turkmenistan": "🇹🇲",
+    "Iran": "🇮🇷",
+    "Azerbaijan": "🇦🇿",
+    "Armenia": "🇦🇲",
+    "Georgia": "🇬🇪",
+    "Turkey": "🇹🇷",
+    "Greece": "🇬🇷",
+    "Bulgaria": "🇧🇬",
+    "North Macedonia": "🇲🇰",
+    "Albania": "🇦🇱",
+    "Montenegro": "🇲🇪",
+    "Kosovo": "🇽🇰",
+    "Serbia": "🇷🇸",
+    "Bosnia and Herzegovina": "🇧🇦",
+    "Croatia": "🇭🇷",
+    "Slovenia": "🇸🇮",
+    "Romania": "🇷🇴",
+    "Moldova": "🇲🇩",
+    "Hungary": "🇭🇺",
+    "Slovakia": "🇸🇰",
+    "Czechia": "🇨🇿",
+    "Poland": "🇵🇱",
+    "Austria": "🇦🇹",
+    "Italy": "🇮🇹",
+    "San Marino": "🇸🇲",
+    "Switzerland": "🇨🇭",
+    "Liechtenstein": "🇱🇮",
+    "Germany": "🇩🇪",
+    "Denmark": "🇩🇰",
+    "Netherlands": "🇳🇱",
+    "Belgium": "🇧🇪",
+    "Luxembourg": "🇱🇺",
+    "France": "🇫🇷",
+    "Monaco": "🇲🇨",
+    "Andorra": "🇦🇩",
+    "Spain": "🇪🇸",
+    "Ireland": "🇮🇪",
+    "United Kingdom": "🇬🇧",
+}
+
 visited_countries = []
 sample_pts = clean_points[::10] + [clean_points[0], latest]
 for p in sample_pts:
@@ -961,7 +1019,11 @@ if live_weather and live_weather.get("loc") and "," in live_weather["loc"]:
     visited_countries.append(live_c)
 
 countries_count = max(1, len(visited_countries))
-countries_list_str = ", ".join(visited_countries) if visited_countries else "New Zealand"
+flagged_countries = [
+    f"{COUNTRY_FLAGS[c]} {c}" if c in COUNTRY_FLAGS else c
+    for c in (visited_countries or ["New Zealand"])
+]
+countries_list_str = ", ".join(flagged_countries)
 
 TRIP_DATA = {
     "is_live": is_live,
