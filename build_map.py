@@ -668,6 +668,40 @@ for i in range(1, len(clean_points)):
         "text": curr["text"],
     })
 
+MEL_GEELONG_VIA = [
+    [-37.7885, 144.8325],  # Sunshine
+    [-37.8342, 144.6950],  # Tarneit
+    [-37.8685, 144.6140],  # Wyndham Vale
+    [-37.9430, 144.5440],  # Little River
+    [-38.0235, 144.4150],  # Lara
+    [-38.1245, 144.3545],  # North Geelong
+]
+
+for t in transits:
+  if (
+      t["mode"] == "train"
+      and len(t["coords"]) >= 2
+      and haversine_km(t["coords"][0][0], t["coords"][0][1], -37.79, 144.95) < 15.0
+      and haversine_km(t["coords"][-1][0], t["coords"][-1][1], -38.14, 144.36) < 15.0
+  ):
+    old_km = t["km"]
+    shaped = [t["coords"][0]] + MEL_GEELONG_VIA + [t["coords"][-1]]
+    new_km = sum(
+        haversine_km(shaped[j][0], shaped[j][1], shaped[j + 1][0], shaped[j + 1][1])
+        for j in range(len(shaped) - 1)
+    )
+    t["coords"] = shaped
+    t["km"] = round(new_km, 1)
+    t["mid"] = shaped[len(shaped) // 2]
+    diff_km = new_km - old_km
+    mode_km["train"] = round(mode_km["train"] + diff_km, 1)
+    for s in stops:
+      if s["arr"] >= t["arr_time"]:
+        s["travel_km"] = round(s["travel_km"] + diff_km, 1)
+        break
+    else:
+      session_travel_km += diff_km
+
 latest = clean_points[-1]
 mins_since_ping = (
     datetime.now(timezone.utc) - parse_iso(latest["time"])
