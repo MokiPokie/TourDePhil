@@ -19,86 +19,25 @@ WORKER_URL = "https://tourdephil-garmin-proxy.mokipokie.workers.dev"
 FORCE_LIVE_TEST = False  # Set to True to preview live weather & pulsing dot; set to False for real live behavior
 
 MANUAL_OVERRIDES = [
-    {
-        "p1": (-37.79, 144.95),
-        "p2": (-38.14, 144.36),
-        "rad": 15.0,
-        "mode": "train",
-        "emoji": "🚆",
-        "label": "Train",
-    },
-    {
-        "p1": (-34.926288, 138.595276),
-        "p2": (-34.9450, 138.5306),
-        "rad": 0.8,
-        "mode": "car",
-        "emoji": "🚗",
-        "label": "Car",
-    },
-    {
-        "p1": (13.6900, 100.7501),
-        "p2": (13.7222, 100.7525),
-        "rad": 0.8,
-        "mode": "car",
-        "emoji": "🚗",
-        "label": "Car",
-    },
-    {
-        "p1": (12.891722, 100.883833),
-        "p2": (13.739446, 100.516775),
-        "rad": 2.0,
-        "mode": "car",
-        "emoji": "🚗",
-        "label": "Car",
-    },
-    {
-        "p1": (13.739446, 100.516775),
-        "p2": (14.3578, 100.5831),
-        "rad": 2.0,
-        "mode": "train",
-        "emoji": "🚆",
-        "label": "Train",
-    },
-    {
-        "p1": (14.3578, 100.5831),
-        "p2": (15.6897, 100.1367),
-        "rad": 2.0,
-        "mode": "train",
-        "emoji": "🚆",
-        "label": "Train",
-    },
-    {
-        "p1": (15.6897, 100.1367),
-        "p2": (16.8172, 100.2647),
-        "rad": 2.0,
-        "mode": "train",
-        "emoji": "🚆",
-        "label": "Train",
-    },
-    {
-        "p1": (16.8172, 100.2647),
-        "p2": (17.9781, 100.0558),
-        "rad": 2.0,
-        "mode": "train",
-        "emoji": "🚆",
-        "label": "Train",
-    },
-    {
-        "p1": (17.9781, 100.0558),
-        "p2": (18.2825, 99.4711),
-        "rad": 2.0,
-        "mode": "train",
-        "emoji": "🚆",
-        "label": "Train",
-    },
-    {
-        "p1": (18.2825, 99.4711),
-        "p2": (18.7836, 99.0169),
-        "rad": 2.0,
-        "mode": "train",
-        "emoji": "🚆",
-        "label": "Train",
-    },
+    {"p1": (-37.79, 144.95), "p2": (-38.14, 144.36), "rad": 15.0, "mode": "train", "emoji": "🚆", "label": "Train"},
+    {"p1": (-34.926288, 138.595276), "p2": (-34.9450, 138.5306), "rad": 0.8, "mode": "car", "emoji": "🚗", "label": "Car"},
+    {"p1": (13.6900, 100.7501), "p2": (13.7222, 100.7525), "rad": 0.8, "mode": "car", "emoji": "🚗", "label": "Car"},
+    {"p1": (13.739446, 100.516775), "p2": (13.936650, 100.608259), "rad": 2.0, "mode": "train", "emoji": "🚆", "label": "Train"},
+    {"p1": (13.936650, 100.608259), "p2": (14.376199, 100.587741), "rad": 2.0, "mode": "train", "emoji": "🚆", "label": "Train"},
+    {"p1": (14.376199, 100.587741), "p2": (14.636068, 100.727160), "rad": 2.0, "mode": "train", "emoji": "🚆", "label": "Train"},
+    {"p1": (14.636068, 100.727160), "p2": (15.467593, 100.173307), "rad": 2.0, "mode": "train", "emoji": "🚆", "label": "Train"},
+    {"p1": (15.467593, 100.173307), "p2": (16.263306, 100.429856), "rad": 2.0, "mode": "train", "emoji": "🚆", "label": "Train"},
+    {"p1": (16.263306, 100.429856), "p2": (16.818595, 100.264899), "rad": 2.0, "mode": "train", "emoji": "🚆", "label": "Train"},
+    {"p1": (16.818595, 100.264899), "p2": (17.205697, 100.075331), "rad": 2.0, "mode": "train", "emoji": "🚆", "label": "Train"},
+    {"p1": (17.205697, 100.075331), "p2": (17.747295, 100.127265), "rad": 2.0, "mode": "train", "emoji": "🚆", "label": "Train"},
+    {"p1": (17.747295, 100.127265), "p2": (17.977358, 100.054506), "rad": 2.0, "mode": "train", "emoji": "🚆", "label": "Train"},
+    {"p1": (17.977358, 100.054506), "p2": (18.127563, 99.846773), "rad": 2.0, "mode": "train", "emoji": "🚆", "label": "Train"},
+    {"p1": (18.127563, 99.846773), "p2": (18.299832, 99.857096), "rad": 2.0, "mode": "train", "emoji": "🚆", "label": "Train"},
+    {"p1": (18.299832, 99.857096), "p2": (18.193382, 99.534401), "rad": 2.0, "mode": "train", "emoji": "🚆", "label": "Train"},
+    {"p1": (18.193382, 99.534401), "p2": (18.370985, 99.274784), "rad": 2.0, "mode": "train", "emoji": "🚆", "label": "Train"},
+    {"p1": (18.370985, 99.274784), "p2": (18.521130, 99.257432), "rad": 2.0, "mode": "train", "emoji": "🚆", "label": "Train"},
+    {"p1": (18.521130, 99.257432), "p2": (18.445016, 99.052355), "rad": 2.0, "mode": "train", "emoji": "🚆", "label": "Train"},
+    {"p1": (18.445016, 99.052355), "p2": (18.783600, 99.016900), "rad": 2.0, "mode": "train", "emoji": "🚆", "label": "Train"},
 ]
 
 MANUAL_POINTS = [
@@ -280,56 +219,146 @@ MANUAL_POINTS = [
         "text": "",
         "event": "Manual Point",
     },
-    # 8a. Ayutthaya Railway Station (16:00 ICT = 09:00 UTC Dec 21)
+    # 8a. Train sub-point 1 (14:57 ICT = 07:57:46 UTC Dec 21)
     {
-        "time": "2026-12-21T09:00:00Z",
-        "lat": 14.3578,
-        "lon": 100.5831,
+        "time": "2026-12-21T07:57:46Z",
+        "lat": 13.936650,
+        "lon": 100.608259,
         "ele": 6.0,
         "text": "",
         "event": "Manual Point",
     },
-    # 8b. Nakhon Sawan Railway Station (18:45 ICT = 11:45 UTC Dec 21)
+    # 8b. Train sub-point 2 (15:54 ICT = 08:54:16 UTC Dec 21)
     {
-        "time": "2026-12-21T11:45:00Z",
-        "lat": 15.6897,
-        "lon": 100.1367,
-        "ele": 28.0,
+        "time": "2026-12-21T08:54:16Z",
+        "lat": 14.376199,
+        "lon": 100.587741,
+        "ele": 8.0,
         "text": "",
         "event": "Manual Point",
     },
-    # 8c. Phitsanulok Railway Station (21:00 ICT = 14:00 UTC Dec 21)
+    # 8c. Train sub-point 3 (16:31 ICT = 09:31:51 UTC Dec 21)
     {
-        "time": "2026-12-21T14:00:00Z",
-        "lat": 16.8172,
-        "lon": 100.2647,
+        "time": "2026-12-21T09:31:51Z",
+        "lat": 14.636068,
+        "lon": 100.727160,
+        "ele": 15.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 8d. Train sub-point 4 (18:38 ICT = 11:38:48 UTC Dec 21)
+    {
+        "time": "2026-12-21T11:38:48Z",
+        "lat": 15.467593,
+        "lon": 100.173307,
+        "ele": 25.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 8e. Train sub-point 5 (20:25 ICT = 13:25:45 UTC Dec 21)
+    {
+        "time": "2026-12-21T13:25:45Z",
+        "lat": 16.263306,
+        "lon": 100.429856,
+        "ele": 38.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 8f. Train sub-point 6 (21:39 ICT = 14:39:53 UTC Dec 21)
+    {
+        "time": "2026-12-21T14:39:53Z",
+        "lat": 16.818595,
+        "lon": 100.264899,
         "ele": 45.0,
         "text": "",
         "event": "Manual Point",
     },
-    # 8d. Den Chai Railway Station (00:15 ICT = 17:15 UTC Dec 21)
+    # 8g. Train sub-point 7 (22:34 ICT = 15:34:46 UTC Dec 21)
     {
-        "time": "2026-12-21T17:15:00Z",
-        "lat": 17.9781,
-        "lon": 100.0558,
+        "time": "2026-12-21T15:34:46Z",
+        "lat": 17.205697,
+        "lon": 100.075331,
+        "ele": 58.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 8h. Train sub-point 8 (23:44 ICT = 16:44:35 UTC Dec 21)
+    {
+        "time": "2026-12-21T16:44:35Z",
+        "lat": 17.747295,
+        "lon": 100.127265,
+        "ele": 95.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 8i. Train sub-point 9 (00:15 ICT = 17:15:26 UTC Dec 21)
+    {
+        "time": "2026-12-21T17:15:26Z",
+        "lat": 17.977358,
+        "lon": 100.054506,
         "ele": 165.0,
         "text": "",
         "event": "Manual Point",
     },
-    # 8e. Nakhon Lampang Railway Station (02:15 ICT = 19:15 UTC Dec 21)
+    # 8j. Train sub-point 10 (00:47 ICT = 17:47:18 UTC Dec 21)
     {
-        "time": "2026-12-21T19:15:00Z",
-        "lat": 18.2825,
-        "lon": 99.4711,
-        "ele": 242.0,
+        "time": "2026-12-21T17:47:18Z",
+        "lat": 18.127563,
+        "lon": 99.846773,
+        "ele": 210.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 8k. Train sub-point 11 (01:09 ICT = 18:09:27 UTC Dec 21)
+    {
+        "time": "2026-12-21T18:09:27Z",
+        "lat": 18.299832,
+        "lon": 99.857096,
+        "ele": 265.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 8l. Train sub-point 12 (01:51 ICT = 18:51:06 UTC Dec 21)
+    {
+        "time": "2026-12-21T18:51:06Z",
+        "lat": 18.193382,
+        "lon": 99.534401,
+        "ele": 240.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 8m. Train sub-point 13 (02:30 ICT = 19:30:06 UTC Dec 21)
+    {
+        "time": "2026-12-21T19:30:06Z",
+        "lat": 18.370985,
+        "lon": 99.274784,
+        "ele": 410.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 8n. Train sub-point 14 (02:49 ICT = 19:49:30 UTC Dec 21)
+    {
+        "time": "2026-12-21T19:49:30Z",
+        "lat": 18.521130,
+        "lon": 99.257432,
+        "ele": 575.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 8o. Train sub-point 15 (03:16 ICT = 20:16:19 UTC Dec 21)
+    {
+        "time": "2026-12-21T20:16:19Z",
+        "lat": 18.445016,
+        "lon": 99.052355,
+        "ele": 295.0,
         "text": "",
         "event": "Manual Point",
     },
     # 9. Arrived Chiang Mai Train Station (04:00 ICT = 21:00 UTC Dec 21)
     {
         "time": "2026-12-21T21:00:00Z",
-        "lat": 18.7836,
-        "lon": 99.0169,
+        "lat": 18.783600,
+        "lon": 99.016900,
         "ele": 308.0,
         "text": "",
         "event": "Manual Point",
@@ -723,12 +752,18 @@ for i in range(1, len(clean_points)):
     })
 
 MEL_GEELONG_VIA = [
-    [-37.7885, 144.8325],  # Sunshine
-    [-37.8342, 144.6950],  # Tarneit
-    [-37.8685, 144.6140],  # Wyndham Vale
-    [-37.9430, 144.5440],  # Little River
-    [-38.0235, 144.4150],  # Lara
-    [-38.1245, 144.3545],  # North Geelong
+    [-37.800384, 144.931516],
+    [-37.802538, 144.895909],
+    [-37.796769, 144.845517],
+    [-37.784960, 144.824699],
+    [-37.772858, 144.746202],
+    [-37.829479, 144.716695],
+    [-37.826370, 144.647659],
+    [-37.853509, 144.607591],
+    [-37.923277, 144.593718],
+    [-37.970779, 144.482156],
+    [-38.034663, 144.401865],
+    [-38.100553, 144.363188],
 ]
 
 for t in transits:
