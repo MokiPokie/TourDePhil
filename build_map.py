@@ -821,6 +821,14 @@ def build_map_js(payload):
         L.marker(dep,{icon:ico('🛫',14,cf.b)}).addTo(trnPins).bindPopup('<b>🛫 Flight Departure</b>'+distLine+durLine+(t.dep_time?'<br>'+fmtDualTime(t.dep_time):'')+'<br>'+lnk(dep[0],dep[1]));
         L.marker(arr,{icon:ico('🛬',14,cf.b)}).addTo(trnPins).bindPopup('<b>🛬 Flight Arrival</b>'+distLine+durLine+(t.arr_time?'<br>'+fmtDualTime(t.arr_time):'')+'<br>'+lnk(arr[0],arr[1]));
       }
+      if(t.mode==='train'&&t.coords.length>=2){
+        const dep=t.coords[0],arr=t.coords[t.coords.length-1];
+        const trnHrs=(t.dep_time&&t.arr_time)?Math.max(0,(new Date(t.arr_time)-new Date(t.dep_time))/3600000):0;
+        const distLine='<br>Distance: <b>'+t.km.toLocaleString()+' km</b>';
+        const durLine=trnHrs>0?'<br>Duration: <b>'+fmtDur(trnHrs)+'</b>':'';
+        L.marker(dep,{icon:ico('🚉',14,cf.b)}).addTo(trnPins).bindPopup('<b>🚉 Train Departure</b>'+distLine+durLine+(t.dep_time?'<br>'+fmtDualTime(t.dep_time):'')+'<br>'+lnk(dep[0],dep[1]));
+        L.marker(arr,{icon:ico('🚆',14,cf.b)}).addTo(trnPins).bindPopup('<b>🚆 Train Arrival</b>'+distLine+durLine+(t.arr_time?'<br>'+fmtDualTime(t.arr_time):'')+'<br>'+lnk(arr[0],arr[1]));
+      }
     });
     L.circleMarker([data.start.lat,data.start.lon],{radius:8,fillColor:'#16a34a',color:'#fff',weight:2.5,fillOpacity:1}).addTo(map).bindPopup('<b>🟢 Trip Start — Wellington Airport</b><br>'+new Date(data.start.time).toLocaleString('en-GB',{timeZone:'Pacific/Auckland',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true,timeZoneName:'short'})+'<br>'+lnk(data.start.lat,data.start.lon));
     data.stops.forEach(s=>L.marker([s.lat,s.lon],{icon:ico('⛺',15,'#f3e8ff')}).addTo(stopPins).bindPopup('<b>⛺ Stop #'+s.num+' ('+fmtDur(s.hrs)+')</b><br>Travel Time: <b>'+fmtDur(s.travel_hrs||0)+'</b><br>Travel Distance: <b>'+(s.travel_km??s.session_km).toFixed(1)+' km</b><br>Cycle Distance: <b>'+s.session_km.toFixed(1)+' km</b><br>'+fmtDualTime(s.arr,'Arrival')+'<br>'+fmtDualTime(s.dep,'Departure')+'<br>'+lnk(s.lat,s.lon)));
