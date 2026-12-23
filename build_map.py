@@ -181,92 +181,83 @@ MANUAL_POINTS = [
         "text": "",
         "event": "Manual Point",
     },
-    # 6a. Motorway 7 Huai Yai / Jomtien Spur Entry (08:09 ICT = 01:09 UTC Dec 21)
+    # 6a. Sub-point 1 (08:06 ICT = 01:06:40 UTC Dec 21)
     {
-        "time": "2026-12-21T01:09:00Z",
-        "lat": 12.9285,
-        "lon": 100.9225,
-        "ele": 25.0,
+        "time": "2026-12-21T01:06:40Z",
+        "lat": 12.945354,
+        "lon": 100.904629,
+        "ele": 15.0,
         "text": "",
         "event": "Manual Point",
     },
-    # 6b. Motorway 7 Mab Prachan Interchange (08:22 ICT = 01:22 UTC Dec 21)
+    # 6b. Sub-point 2 (08:15 ICT = 01:15:29 UTC Dec 21)
     {
-        "time": "2026-12-21T01:22:00Z",
-        "lat": 12.9990,
-        "lon": 100.9850,
-        "ele": 45.0,
+        "time": "2026-12-21T01:15:29Z",
+        "lat": 12.965752,
+        "lon": 100.979663,
+        "ele": 30.0,
         "text": "",
         "event": "Manual Point",
     },
-    # 6c. Motorway 7 Nong Kham / Laem Chabang Interchange (08:38 ICT = 01:38 UTC Dec 21)
+    # 6c. Sub-point 3 (08:33 ICT = 01:33:16 UTC Dec 21)
     {
-        "time": "2026-12-21T01:38:00Z",
-        "lat": 13.1280,
-        "lon": 101.0050,
+        "time": "2026-12-21T01:33:16Z",
+        "lat": 13.118858,
+        "lon": 100.984000,
         "ele": 35.0,
         "text": "",
         "event": "Manual Point",
     },
-    # 6d. Motorway 7 Bang Phra / Khao Khiao (08:55 ICT = 01:55 UTC Dec 21)
+    # 6d. Sub-point 4 (08:54 ICT = 01:54:27 UTC Dec 21)
     {
-        "time": "2026-12-21T01:55:00Z",
-        "lat": 13.2680,
-        "lon": 100.9920,
-        "ele": 22.0,
+        "time": "2026-12-21T01:54:27Z",
+        "lat": 13.300834,
+        "lon": 100.996624,
+        "ele": 20.0,
         "text": "",
         "event": "Manual Point",
     },
-    # 6e. Motorway 7 Chonburi Bypass Interchange (09:10 ICT = 02:10 UTC Dec 21)
+    # 6e. Sub-point 5 (09:17 ICT = 02:17:47 UTC Dec 21)
     {
-        "time": "2026-12-21T02:10:00Z",
-        "lat": 13.3850,
-        "lon": 100.9950,
-        "ele": 12.0,
+        "time": "2026-12-21T02:17:47Z",
+        "lat": 13.495732,
+        "lon": 101.046996,
+        "ele": 10.0,
         "text": "",
         "event": "Manual Point",
     },
-    # 6f. Motorway 7 Phan Thong / Bang Pakong River (09:25 ICT = 02:25 UTC Dec 21)
+    # 6f. Sub-point 6 (09:32 ICT = 02:32:47 UTC Dec 21)
     {
-        "time": "2026-12-21T02:25:00Z",
-        "lat": 13.4880,
-        "lon": 101.0010,
-        "ele": 8.0,
+        "time": "2026-12-21T02:32:47Z",
+        "lat": 13.595013,
+        "lon": 100.962036,
+        "ele": 6.0,
         "text": "",
         "event": "Manual Point",
     },
-    # 6g. Motorway 7 Bang Wua / Chachoengsao Border (09:40 ICT = 02:40 UTC Dec 21)
+    # 6g. Sub-point 7 (09:49 ICT = 02:49:44 UTC Dec 21)
     {
-        "time": "2026-12-21T02:40:00Z",
-        "lat": 13.5750,
-        "lon": 100.9450,
-        "ele": 5.0,
-        "text": "",
-        "event": "Manual Point",
-    },
-    # 6h. Motorway 7 Bang Sao Thong / Suvarnabhumi East (09:55 ICT = 02:55 UTC Dec 21)
-    {
-        "time": "2026-12-21T02:55:00Z",
-        "lat": 13.6850,
-        "lon": 100.8400,
+        "time": "2026-12-21T02:49:44Z",
+        "lat": 13.675484,
+        "lon": 100.836697,
         "ele": 4.0,
         "text": "",
         "event": "Manual Point",
     },
-    # 6i. Motorway 7 Lat Krabang / Suvarnabhumi North (10:08 ICT = 03:08 UTC Dec 21)
+    # 6h. Sub-point 8 (09:57 ICT = 02:57:22 UTC Dec 21)
     {
-        "time": "2026-12-21T03:08:00Z",
-        "lat": 13.7320,
-        "lon": 100.7280,
+        "time": "2026-12-21T02:57:22Z",
+        "lat": 13.733913,
+        "lon": 100.805716,
         "ele": 4.0,
         "text": "",
         "event": "Manual Point",
     },
-    # 6j. Motorway 7 Srinakarin / Rama IX Junction (10:18 ICT = 03:18 UTC Dec 21)
+    # 6i. Sub-point 9 (10:19 ICT = 03:19:08 UTC Dec 21)
     {
-        "time": "2026-12-21T03:18:00Z",
-        "lat": 13.7435,
-        "lon": 100.6250,
+        "time": "2026-12-21T03:19:08Z",
+        "lat": 13.742973,
+        "lon": 100.613085,
         "ele": 5.0,
         "text": "",
         "event": "Manual Point",
