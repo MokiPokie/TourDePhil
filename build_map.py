@@ -177,12 +177,57 @@ MANUAL_POINTS = [
         "text": "",
         "event": "Manual Point",
     },
-    # 8. Departed Bangkok Train Station on train (14:30 ICT = 07:30 UTC Dec 21)
+    # 8. Departed Bangkok Train Station (Hua Lamphong) on train (14:30 ICT = 07:30 UTC Dec 21)
     {
         "time": "2026-12-21T07:30:00Z",
         "lat": 13.739446,
         "lon": 100.516775,
         "ele": 4.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 8a. Ayutthaya Railway Station (16:00 ICT = 09:00 UTC Dec 21)
+    {
+        "time": "2026-12-21T09:00:00Z",
+        "lat": 14.3578,
+        "lon": 100.5831,
+        "ele": 6.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 8b. Nakhon Sawan Railway Station (18:45 ICT = 11:45 UTC Dec 21)
+    {
+        "time": "2026-12-21T11:45:00Z",
+        "lat": 15.6897,
+        "lon": 100.1367,
+        "ele": 28.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 8c. Phitsanulok Railway Station (21:00 ICT = 14:00 UTC Dec 21)
+    {
+        "time": "2026-12-21T14:00:00Z",
+        "lat": 16.8172,
+        "lon": 100.2647,
+        "ele": 45.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 8d. Den Chai Railway Station (00:15 ICT = 17:15 UTC Dec 21)
+    {
+        "time": "2026-12-21T17:15:00Z",
+        "lat": 17.9781,
+        "lon": 100.0558,
+        "ele": 165.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 8e. Nakhon Lampang Railway Station (02:15 ICT = 19:15 UTC Dec 21)
+    {
+        "time": "2026-12-21T19:15:00Z",
+        "lat": 18.2825,
+        "lon": 99.4711,
+        "ele": 242.0,
         "text": "",
         "event": "Manual Point",
     },
