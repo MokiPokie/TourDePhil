@@ -899,7 +899,7 @@ def build_map_js(payload):
         const distLine='<br>Distance: <b>'+t.km.toLocaleString()+' km</b>';
         const durLine=trnHrs>0?'<br>Duration: <b>'+fmtDur(trnHrs)+'</b>':'';
         L.marker(dep,{icon:ico('🚉',14,cf.b)}).addTo(trnPins).bindPopup('<b>🚉 Train Departure</b>'+distLine+durLine+(t.dep_time?'<br>'+fmtDualTime(t.dep_time):'')+'<br>'+lnk(dep[0],dep[1]));
-        L.marker(arr,{icon:ico('🚆',14,cf.b)}).addTo(trnPins).bindPopup('<b>🚆 Train Arrival</b>'+distLine+durLine+(t.arr_time?'<br>'+fmtDualTime(t.arr_time):'')+'<br>'+lnk(arr[0],arr[1]));
+        L.marker(arr,{icon:ico('🚉',14,cf.b)}).addTo(trnPins).bindPopup('<b>🚉 Train Arrival</b>'+distLine+durLine+(t.arr_time?'<br>'+fmtDualTime(t.arr_time):'')+'<br>'+lnk(arr[0],arr[1]));
       }
     });
     L.circleMarker([data.start.lat,data.start.lon],{radius:8,fillColor:'#16a34a',color:'#fff',weight:2.5,fillOpacity:1}).addTo(map).bindPopup('<b>🟢 Trip Start — Wellington Airport</b><br>'+new Date(data.start.time).toLocaleString('en-GB',{timeZone:'Pacific/Auckland',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true,timeZoneName:'short'})+'<br>'+lnk(data.start.lat,data.start.lon));
