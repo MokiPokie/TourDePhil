@@ -43,8 +43,16 @@ MANUAL_OVERRIDES = [
         "emoji": "🚗",
         "label": "Car",
     },
-        {
-        "p1": (13.8035, 100.5403),
+    {
+        "p1": (12.891722, 100.883833),
+        "p2": (13.739446, 100.516775),
+        "rad": 2.0,
+        "mode": "car",
+        "emoji": "🚗",
+        "label": "Car",
+    },
+    {
+        "p1": (13.739446, 100.516775),
         "p2": (18.7836, 99.0169),
         "rad": 2.0,
         "mode": "train",
@@ -133,11 +141,11 @@ MANUAL_POINTS = [
         "text": "",
         "event": "Manual Point",
     },
-    # 7. Arrived Bangkok Train Station (Krung Thep Aphiwat) (10:30 ICT = 03:30 UTC Dec 21)
+    # 7. Arrived Bangkok Train Station (Hua Lamphong) (10:30 ICT = 03:30 UTC Dec 21)
     {
         "time": "2026-12-21T03:30:00Z",
-        "lat": 13.8035,
-        "lon": 100.5403,
+        "lat": 13.739446,
+        "lon": 100.516775,
         "ele": 4.0,
         "text": "",
         "event": "Manual Point",
@@ -145,8 +153,8 @@ MANUAL_POINTS = [
     # 8. Departed Bangkok Train Station on train (14:30 ICT = 07:30 UTC Dec 21)
     {
         "time": "2026-12-21T07:30:00Z",
-        "lat": 13.8035,
-        "lon": 100.5403,
+        "lat": 13.739446,
+        "lon": 100.516775,
         "ele": 4.0,
         "text": "",
         "event": "Manual Point",
