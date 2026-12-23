@@ -43,6 +43,14 @@ MANUAL_OVERRIDES = [
         "emoji": "🚗",
         "label": "Car",
     },
+        {
+        "p1": (13.8035, 100.5403),
+        "p2": (18.7836, 99.0169),
+        "rad": 2.0,
+        "mode": "train",
+        "emoji": "🚆",
+        "label": "Train",
+    },
 ]
 
 MANUAL_POINTS = [
@@ -113,6 +121,60 @@ MANUAL_POINTS = [
         "lat": 13.7222,
         "lon": 100.7525,
         "ele": 3.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+        # 6. Departed Jomtien via taxi (08:00 ICT = 01:00 UTC Dec 21)
+    {
+        "time": "2026-12-21T01:00:00Z",
+        "lat": 12.891722,
+        "lon": 100.883833,
+        "ele": 5.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 7. Arrived Bangkok Train Station (Krung Thep Aphiwat) (10:30 ICT = 03:30 UTC Dec 21)
+    {
+        "time": "2026-12-21T03:30:00Z",
+        "lat": 13.8035,
+        "lon": 100.5403,
+        "ele": 4.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 8. Departed Bangkok Train Station on train (14:30 ICT = 07:30 UTC Dec 21)
+    {
+        "time": "2026-12-21T07:30:00Z",
+        "lat": 13.8035,
+        "lon": 100.5403,
+        "ele": 4.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 9. Arrived Chiang Mai Train Station (04:00 ICT = 21:00 UTC Dec 21)
+    {
+        "time": "2026-12-21T21:00:00Z",
+        "lat": 18.7836,
+        "lon": 99.0169,
+        "ele": 308.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 9b. Departed Chiang Mai Train Station by bike (13:45 ICT = 06:45 UTC Dec 22)
+    {
+        "time": "2026-12-22T06:45:00Z",
+        "lat": 18.7836,
+        "lon": 99.0169,
+        "ele": 308.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 10. Checked in at Chiang Mai accommodation (14:00 ICT = 07:00 UTC Dec 22)
+    {
+        "time": "2026-12-22T07:00:00Z",
+        "lat": 18.793861,
+        "lon": 98.993083,
+        "ele": 311.0,
         "text": "",
         "event": "Manual Point",
     },
