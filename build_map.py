@@ -888,7 +888,7 @@ latest_dt = datetime.fromisoformat(latest["time"].replace("Z", "+00:00")).astime
 latest_nz = latest_dt.strftime("%d %b %Y, %I:%M %p %Z")
 
 COUNTRY_BOXES = [
-    # Microstates & Small Nations (checked first so larger neighbors don't swallow them)
+    # Microstates & Small Nations (checked first)
     ("Singapore", 1.15, 1.48, 103.6, 104.1),
     ("Monaco", 43.72, 43.76, 7.40, 7.45),
     ("San Marino", 43.89, 43.99, 12.40, 12.52),
@@ -920,7 +920,8 @@ COUNTRY_BOXES = [
     ("Nepal", 26.34, 30.45, 80.05, 88.20),
     ("Kyrgyzstan", 39.17, 43.27, 69.25, 80.28),
     ("Tajikistan", 36.67, 41.05, 67.38, 75.15),
-    ("Laos", 13.90, 22.51, 100.08, 107.64),
+    ("Thailand", 5.61, 20.47, 97.34, 105.64),
+    ("Laos", 13.90, 22.51, 100.40, 107.64),
     ("Cambodia", 10.35, 14.69, 102.33, 107.63),
     ("Romania", 43.61, 48.27, 20.26, 29.72),
     ("United Kingdom", 49.86, 60.86, -8.65, 1.77),
@@ -932,7 +933,6 @@ COUNTRY_BOXES = [
     ("Malaysia", 0.85, 7.36, 99.64, 119.27),
     ("Uzbekistan", 37.17, 45.59, 55.99, 73.15),
     ("Turkmenistan", 35.13, 42.80, 52.44, 66.68),
-    ("Thailand", 5.61, 20.47, 97.34, 105.64),
     ("France", 41.33, 51.09, -5.14, 9.56),
     ("Spain", 36.00, 43.79, -9.30, 4.33),
     ("Myanmar", 9.78, 28.55, 92.17, 101.17),
@@ -1004,15 +1004,29 @@ COUNTRY_CODES = {
     "United Kingdom": "gb",
 }
 
+BOX_BY_NAME = {c[0]: c for c in COUNTRY_BOXES}
 visited_countries = []
+curr_country = None
 sample_pts = clean_points[::10] + [clean_points[0], latest]
+
 for p in sample_pts:
   la, lo = p["lat"], p["lon"]
+  # Stay sticky to the current country while coordinates remain inside its bounds
+  if curr_country and curr_country in BOX_BY_NAME:
+    _, la1, la2, lo1, lo2 = BOX_BY_NAME[curr_country]
+    if la1 <= la <= la2 and lo1 <= lo <= lo2:
+      continue
+
+  matched = None
   for cname, la1, la2, lo1, lo2 in COUNTRY_BOXES:
     if la1 <= la <= la2 and lo1 <= lo <= lo2:
-      if cname not in visited_countries:
-        visited_countries.append(cname)
+      matched = cname
       break
+  if matched:
+    curr_country = matched
+    if matched not in visited_countries:
+      visited_countries.append(matched)
+
 if live_weather and live_weather.get("loc") and "," in live_weather["loc"]:
   live_c = live_weather["loc"].split(",")[-1].strip()
   if live_c and live_c not in visited_countries:
