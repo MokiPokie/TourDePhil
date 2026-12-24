@@ -1063,6 +1063,8 @@ TRIP_DATA = {
     "stops": stops,
     "countries": countries_count,
     "countries_list": countries_list_str,
+    "visited_countries": visited_countries or ["New Zealand"],
+    "country_isos": [COUNTRY_CODES[c].upper() for c in (visited_countries or ["New Zealand"]) if c in COUNTRY_CODES],
     "waypoints": waypoints,
     "min_hrs": MIN_STOP_HOURS,
     "elev_profile": elev_50,
@@ -1309,6 +1311,55 @@ def build_map_js(payload):
     }
     checkLiveGarmin();
     setInterval(checkLiveGarmin, 120000);
+    
+        let countryLayer = null, countryLoading = false;
+    window.tdpToggleCountries = async function() {
+      const el = document.getElementById('tdp-cbanner');
+      if (!el) return;
+      const show = el.style.display === 'none';
+      el.style.display = show ? 'block' : 'none';
+      if (!show) {
+        if (countryLayer && map.hasLayer(countryLayer)) map.removeLayer(countryLayer);
+        return;
+      }
+      if (countryLayer) {
+        if (!map.hasLayer(countryLayer)) { countryLayer.addTo(map); countryLayer.bringToBack(); }
+        return;
+      }
+      if (countryLoading) return;
+      countryLoading = true;
+      try {
+        const url = 'https://cdn'+dot+'jsdelivr'+dot+'net/gh/nvkelso/natural-earth-vector@master/geojson/ne_50m_admin_0_countries'+dot+'geojson';
+        const res = await fetch(url);
+        if (res.ok) {
+          const geo = await res.json();
+          const isos = new Set((data.country_isos || []).map(x => x.toUpperCase()));
+          const names = new Set((data.visited_countries || []).map(x => x.toLowerCase()));
+          const matched = {
+            type: 'FeatureCollection',
+            features: (geo.features || []).filter(f => {
+              const p = f.properties || {};
+              const a2 = (p.ISO_A2 || p.ISO_A2_EH || '').toUpperCase();
+              const nm = (p.NAME || p.ADMIN || p.SOVEREIGNT || '').toLowerCase();
+              return (a2 && a2 !== '-99' && isos.has(a2)) || names.has(nm);
+            })
+          };
+          countryLayer = L.geoJSON(matched, {
+            style: { color: '#0284c7', weight: 2, opacity: 0.85, fillColor: '#0284c7', fillOpacity: 0.16 },
+            onEachFeature: (f, lyr) => {
+              const p = f.properties || {};
+              lyr.bindTooltip(p.NAME || p.ADMIN || '', { sticky: true });
+            }
+          });
+          if (el.style.display !== 'none') {
+            countryLayer.addTo(map);
+            countryLayer.bringToBack();
+          }
+        }
+      } catch (e) {}
+      countryLoading = false;
+    };
+
       function syncPins(){
       const zOk=map.getZoom()>=7;
       if(zOk&&map.hasLayer(stopGrp)){if(!map.hasLayer(stopPins))map.addLayer(stopPins);}else if(map.hasLayer(stopPins))map.removeLayer(stopPins);
@@ -1438,8 +1489,11 @@ html = f"""
     {lt}div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px;border-top:1px solid #e2e8f0;padding-top:7px;margin-bottom:7px;font-size:11.5px;text-align:center">
       {lt}div>{lt}b style="color:#0f172a">{round(d['latest']['ele'])} m{lt}/b>{lt}br>{lt}span style="font-size:8.5px;color:#64748b">LIVE ELEV{lt}/span>{lt}/div>
       {lt}div>{lt}b style="color:#7c3aed">{len(d['stops'])}{lt}/b>{lt}br>{lt}span style="font-size:8.5px;color:#64748b">CAMPS{lt}/span>{lt}/div>
-      {lt}div onclick="var el=document.getElementById('tdp-cbanner');el.style.display=el.style.display==='none'?'block':'none';" title="Tap to view visited countries" style="cursor:pointer;border-radius:6px;padding:1px 0;transition:background .15s" onmouseover="this.style.background='#f0f9ff'" onmouseout="this.style.background='transparent'">{lt}b style="color:#0284c7;text-decoration:underline dotted">{d['countries']}{lt}/b>{lt}br>{lt}span style="font-size:8.5px;color:#64748b">COUNTRIES{lt}/span>{lt}/div>
+      {lt}div onclick="if(window.tdpToggleCountries)window.tdpToggleCountries();" title="Tap to highlight visited countries" style="cursor:pointer;border-radius:6px;padding:1px 0;transition:background .15s" onmouseover="this.style.background='#f0f9ff'" onmouseout="this.style.background='transparent'">{lt}b style="color:#0284c7;text-decoration:underline dotted">{d['countries']}{lt}/b>{lt}br>{lt}span style="font-size:8.5px;color:#64748b">COUNTRIES{lt}/span>{lt}/div>
       {lt}div>{lt}b style="color:#475569">{d['transit_km']:,.1f} km{lt}/b>{lt}br>{lt}span style="font-size:8.5px;color:#64748b">TRANSIT{lt}/span>{lt}/div>
+    {lt}/div>
+    {lt}div id="tdp-cbanner" onclick="if(window.tdpToggleCountries)window.tdpToggleCountries();" style="display:none;background:#f0f9ff;border:1px solid #bae6fd;border-radius:7px;padding:5px 8px;margin-bottom:7px;font-size:10.5px;color:#0369a1;line-height:1.4;cursor:pointer">
+      {lt}b>🌍 Countries Visited ({d['countries']}):{lt}/b> {d['countries_list']}
     {lt}/div>
     {lt}div id="tdp-cbanner" onclick="this.style.display='none'" style="display:none;background:#f0f9ff;border:1px solid #bae6fd;border-radius:7px;padding:5px 8px;margin-bottom:7px;font-size:10.5px;color:#0369a1;line-height:1.4;cursor:pointer">
       {lt}b>🌍 Countries Visited ({d['countries']}):{lt}/b> {d['countries_list']}
