@@ -415,6 +415,17 @@ def check_override(lat1, lon1, lat2, lon2):
         and haversine_km(lat2, lon2, ov["p2"][0], ov["p2"][1]) < rad
     ):
       return ov["mode"], ov["emoji"], ov["label"]
+    # Also match multi-ping segments along the Kok River boat corridor (Tha Ton <-> Chiang Rai)
+    if ov["mode"] == "boat":
+      mid_lat, mid_lon = (lat1 + lat2) / 2.0, (lon1 + lon2) / 2.0
+      span_km = haversine_km(ov["p1"][0], ov["p1"][1], ov["p2"][0], ov["p2"][1])
+      if (
+          haversine_km(mid_lat, mid_lon, ov["p1"][0], ov["p1"][1]) <= span_km + rad
+          and haversine_km(mid_lat, mid_lon, ov["p2"][0], ov["p2"][1]) <= span_km + rad
+          and 19.95 <= mid_lat <= 20.12
+          and 99.35 <= mid_lon <= 99.63
+      ):
+        return ov["mode"], ov["emoji"], ov["label"]
   return None
 
 def is_open_water_crossing(lat1, lon1, lat2, lon2, seg_km, speed_kmh):
