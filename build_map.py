@@ -432,7 +432,7 @@ def classify_transit(km, speed_kmh, over_water, is_train_leg):
   if km > 300 or speed_kmh > 150:
     return "plane", "✈️", "Flight"
   elif over_water:
-    return "boat", "⛴️", "Boat / Ferry"
+    return "boat", "⛴️", "Boat"
   elif is_train_leg:
     return "train", "🚆", "Train"
   else:
@@ -1501,7 +1501,7 @@ html = f"""
     {lt}/div>
     {lt}div style="display:grid;grid-template-columns:1fr 1fr;gap:3px 8px;background:#f8fafc;padding:5px 8px;border-radius:6px;font-size:11px;color:#334155;margin-bottom:7px">
       {lt}div>🚗 Car: {lt}b>{mk['car']:,.1f} km{lt}/b>{lt}/div>{lt}div>🚆 Train: {lt}b>{mk['train']:,.1f} km{lt}/b>{lt}/div>
-      {lt}div>⛴️ Ferry: {lt}b>{mk['boat']:,.1f} km{lt}/b>{lt}/div>{lt}div>✈️ Plane: {lt}b>{mk['plane']:,.1f} km{lt}/b>{lt}/div>
+      {lt}div>⛴️ Boat: {lt}b>{mk['boat']:,.1f} km{lt}/b>{lt}/div>{lt}div>✈️ Plane: {lt}b>{mk['plane']:,.1f} km{lt}/b>{lt}/div>
     {lt}/div>
     {lt}div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px;margin-bottom:8px">
       {lt}div style="display:flex;justify-content:space-between;font-size:9.5px;color:#475569;margin-bottom:3px">{lt}span style="font-weight:700;text-transform:uppercase">📈 Last 50 km Elevation{lt}/span>{lt}span id="ehov" style="font-weight:700;color:#0284c7">--{lt}/span>{lt}/div>
