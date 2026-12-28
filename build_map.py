@@ -256,6 +256,9 @@ for p in raw_points:
     continue
   if p["time"]:
     seen.add(p["time"])
+    p["dt"] = parse_iso(p["time"])
+  else:
+    p["dt"] = None
   clean_points.append(p)
 
 cycle_segments = [[]]
@@ -277,10 +280,8 @@ for i in range(1, len(clean_points)):
   prev, curr = clean_points[i - 1], clean_points[i]
   seg_km = haversine_km(prev["lat"], prev["lon"], curr["lat"], curr["lon"])
   hrs = 0.0
-  if prev["time"] and curr["time"]:
-    hrs = (
-        parse_iso(curr["time"]) - parse_iso(prev["time"])
-    ).total_seconds() / 3600.0
+  if prev["dt"] and curr["dt"]:
+    hrs = (curr["dt"] - prev["dt"]).total_seconds() / 3600.0
   speed = (seg_km / hrs) if hrs > 0 else 0.0
 
   override = check_override(
@@ -394,7 +395,7 @@ for i in range(1, len(clean_points)):
 for t in transits:
   if (
       t["mode"] == "train"
-      and len(t["coords"]) >= 2
+      and len(t["coords"]) == 2
       and haversine_km(t["coords"][0][0], t["coords"][0][1], -37.79, 144.95) < 15.0
       and haversine_km(t["coords"][-1][0], t["coords"][-1][1], -38.14, 144.36) < 15.0
   ):
@@ -445,7 +446,7 @@ for seg in cycle_segments:
 
 latest = clean_points[-1]
 mins_since_ping = (
-    datetime.now(timezone.utc) - parse_iso(latest["time"])
+    datetime.now(timezone.utc) - (latest["dt"] or parse_iso(latest["time"]))
 ).total_seconds() / 60.0
 turned_off = "turned off" in latest.get("event", "").lower()
 is_live = FORCE_LIVE_TEST or (
@@ -625,9 +626,8 @@ COUNTRY_CODES = {
 BOX_BY_NAME = {c[0]: c for c in COUNTRY_BOXES}
 visited_countries = []
 curr_country = None
-sample_pts = clean_points[::10] + [clean_points[0], latest]
 
-for p in sample_pts:
+for p in clean_points:
   la, lo = p["lat"], p["lon"]
   # Stay sticky to the current country while coordinates remain inside its bounds
   if curr_country and curr_country in BOX_BY_NAME:
@@ -923,6 +923,8 @@ def build_map_js(payload):
           document.getElementById('gbtn').href = gm + newest.lat + ',' + newest.lon;
           pinNz = fmtNZ(new Date(newest.time));
           latestMarker.setPopupContent('<b>🚴 Latest Position (Live)</b><br>Travel Time: <b>'+fmtDur(liveHrs)+'</b><br>Travel Distance: <b>'+liveTravelKm.toFixed(1)+' km</b><br>Cycle Distance: <b>'+liveCycleKm.toFixed(1)+' km</b><br>'+fmtDualTime(newest.time)+'<br>'+lnk(newest.lat, newest.lon));
+          sessionStorage.removeItem('tdp_view');
+          map.panTo([newest.lat, newest.lon]);
         }
         if(footEl) footEl.innerHTML = 'Last pin: ' + pinNz + '<br>Last checked: ' + fmtNZ(new Date());
       } catch(e) {}
