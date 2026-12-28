@@ -55,21 +55,10 @@ def check_override(lat1, lon1, lat2, lon2):
         and haversine_km(lat2, lon2, ov["p2"][0], ov["p2"][1]) < rad
     ):
       return ov["mode"], ov["emoji"], ov["label"]
-    # Also match multi-ping segments along the Kok River boat corridor (Tha Ton <-> Chiang Rai)
-    if ov["mode"] == "boat":
-      mid_lat, mid_lon = (lat1 + lat2) / 2.0, (lon1 + lon2) / 2.0
-      span_km = haversine_km(ov["p1"][0], ov["p1"][1], ov["p2"][0], ov["p2"][1])
-      if (
-          haversine_km(mid_lat, mid_lon, ov["p1"][0], ov["p1"][1]) <= span_km + rad
-          and haversine_km(mid_lat, mid_lon, ov["p2"][0], ov["p2"][1]) <= span_km + rad
-          and 19.95 <= mid_lat <= 20.12
-          and 99.35 <= mid_lon <= 99.63
-      ):
-        return ov["mode"], ov["emoji"], ov["label"]
   return None
 
 def is_open_water_crossing(lat1, lon1, lat2, lon2, seg_km, speed_kmh):
-  if seg_km < 15.0 or speed_kmh < 18.0:
+  if seg_km < 3.0 or speed_kmh < 12.0:
     return False
   water_hits = 0
   for frac in (0.2, 0.35, 0.5, 0.65, 0.8):
@@ -252,7 +241,6 @@ for elem in root.iter():
             "event": evt,
         })
 
-raw_points.extend(MANUAL_POINTS)
 START_UTC = "2026-11-21T15:00:00Z"  # 04:00 AM NZDT on 22 Nov 2026
 raw_points.extend(MANUAL_POINTS)
 raw_points = [p for p in raw_points if p["time"] >= START_UTC]
@@ -1123,9 +1111,6 @@ html = f"""
       {lt}div>{lt}b style="color:#475569">{d['transit_km']:,.1f} km{lt}/b>{lt}br>{lt}span style="font-size:8.5px;color:#64748b">TRANSIT{lt}/span>{lt}/div>
     {lt}/div>
     {lt}div id="tdp-cbanner" onclick="if(window.tdpToggleCountries)window.tdpToggleCountries();" style="display:none;background:#f0f9ff;border:1px solid #bae6fd;border-radius:7px;padding:5px 8px;margin-bottom:7px;font-size:10.5px;color:#0369a1;line-height:1.4;cursor:pointer">
-      {lt}b>🌍 Countries Visited ({d['countries']}):{lt}/b> {d['countries_list']}
-    {lt}/div>
-    {lt}div id="tdp-cbanner" onclick="this.style.display='none'" style="display:none;background:#f0f9ff;border:1px solid #bae6fd;border-radius:7px;padding:5px 8px;margin-bottom:7px;font-size:10.5px;color:#0369a1;line-height:1.4;cursor:pointer">
       {lt}b>🌍 Countries Visited ({d['countries']}):{lt}/b> {d['countries_list']}
     {lt}/div>
     {lt}div style="display:grid;grid-template-columns:1fr 1fr;gap:3px 8px;background:#f8fafc;padding:5px 8px;border-radius:6px;font-size:11px;color:#334155;margin-bottom:7px">
