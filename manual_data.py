@@ -385,4 +385,13 @@ MANUAL_POINTS = [
         "text": "",
         "event": "Manual Point",
     },
+        # 11. Departed Tha Ton pier on Kok River boat (26 Dec 13:43:45 NZDT = 00:43:45 UTC)
+    {
+        "time": "2026-12-26T00:43:45Z",
+        "lat": 20.061131,
+        "lon": 99.362883,
+        "ele": 455.0,
+        "text": "",
+        "event": "Manual Point",
+    },
 ]
