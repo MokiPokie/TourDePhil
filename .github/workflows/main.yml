@@ -39,6 +39,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "actions@noreply.local"
-          git add index.html status.json
+          git add index.html status.json garmin_backup.kml
           git diff --staged --quiet || git commit -m "Auto-update map"
           git push
