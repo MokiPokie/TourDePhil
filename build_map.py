@@ -931,14 +931,17 @@ def build_map_js(payload):
             if (hrsGap >= data.min_hrs && stepKm < 5.0) { liveCycleKm = 0; liveTravelKm = 0; liveHrs = 0; }
             else { liveCycleKm += stepKm; liveTravelKm += stepKm; liveHrs += hrsGap; }
           }
+          const oldLatestLatLng = latestMarker.getLatLng();
           latestMarker.setLatLng([newest.lat, newest.lon]);
           latestMarker.setIcon(mkLatestIco(true));
           liveTail.setLatLngs(allPts.map(p => [p.lat, p.lon]));
           document.getElementById('gbtn').href = gm + newest.lat + ',' + newest.lon;
           pinNz = fmtNZ(new Date(newest.time));
           latestMarker.setPopupContent('<b>🚴 Latest Position (Live)</b><br>Travel Time: <b>'+fmtDur(liveHrs)+'</b><br>Travel Distance: <b>'+liveTravelKm.toFixed(1)+' km</b><br>Cycle Distance: <b>'+liveCycleKm.toFixed(1)+' km</b><br>'+fmtDualTime(newest.time)+'<br>'+lnk(newest.lat, newest.lon));
-          sessionStorage.removeItem('tdp_view');
-          map.panTo([newest.lat, newest.lon]);
+          if (!sessionStorage.getItem('tdp_view') || map.getCenter().distanceTo(oldLatestLatLng) < 500) {
+            sessionStorage.removeItem('tdp_view');
+            map.panTo([newest.lat, newest.lon]);
+          }
         }
         if(footEl) footEl.innerHTML = 'Last pin: ' + pinNz + '<br>Last checked: ' + fmtNZ(new Date());
       } catch(e) {}
