@@ -385,22 +385,4 @@ MANUAL_POINTS = [
         "text": "",
         "event": "Manual Point",
     },
-        # 11. Departed Tha Ton pier on Kok River boat (26 Dec 13:43:45 ICT = 06:43:45 UTC)
-    {
-        "time": "2026-12-26T06:43:45Z",
-        "lat": 20.061131,
-        "lon": 99.362883,
-        "ele": 455.0,
-        "text": "",
-        "event": "Manual Point",
-    },
-    # 12. Arrived Chiang Rai pier on Kok River boat (26 Dec 14:43:45 ICT = 07:43:45 UTC)
-    {
-        "time": "2026-12-26T07:43:45Z",
-        "lat": 20.018613,
-        "lon": 99.607178,
-        "ele": 395.0,
-        "text": "",
-        "event": "Manual Point",
-    },
 ]
