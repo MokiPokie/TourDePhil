@@ -18,7 +18,7 @@ MANUAL_OVERRIDES = [
     {"p1": (18.370985, 99.274784), "p2": (18.521130, 99.257432), "rad": 2.0, "mode": "train", "emoji": "🚆", "label": "Train"},
     {"p1": (18.521130, 99.257432), "p2": (18.445016, 99.052355), "rad": 2.0, "mode": "train", "emoji": "🚆", "label": "Train"},
     {"p1": (18.445016, 99.052355), "p2": (18.783600, 99.016900), "rad": 2.0, "mode": "train", "emoji": "🚆", "label": "Train"},
-    {"p1": (20.061131, 99.362883), "p2": (20.018613, 99.607178), "rad": 0.25, "mode": "boat", "emoji": "⛴️", "label": "Boat"},
+    {"p1": (20.061131, 99.362883), "p2": (20.018613, 99.607178), "rad": 0.05, "mode": "boat", "emoji": "⛴️", "label": "Boat"},
 ]
 
 # Sub-points helper for manual transit lines
