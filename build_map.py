@@ -47,10 +47,11 @@ def haversine_km(lat1, lon1, lat2, lon2):
 def parse_iso(ts):
   return datetime.fromisoformat(ts.replace("Z", "+00:00"))
 
-def check_override(lat1, lon1, lat2, lon2):
-  # Match any single-step or multi-ping segment strictly between Tha Ton pier and Chiang Rai pier
+def check_override(lat1, lon1, lat2, lon2, hrs=0.0):
+  # Match any daytime single-step or multi-ping segment strictly between Tha Ton pier and Chiang Rai pier
   if (
-      19.98 <= lat1 <= 20.06125
+      hrs < MIN_STOP_HOURS
+      and 19.98 <= lat1 <= 20.06125
       and 19.98 <= lat2 <= 20.06125
       and 99.36275 <= lon1 <= 99.60730
       and 99.36275 <= lon2 <= 99.60730
@@ -295,7 +296,7 @@ for i in range(1, len(clean_points)):
   speed = (seg_km / hrs) if hrs > 0 else 0.0
 
   override = check_override(
-      prev["lat"], prev["lon"], curr["lat"], curr["lon"]
+      prev["lat"], prev["lon"], curr["lat"], curr["lon"], hrs
   )
   over_water = is_open_water_crossing(
       prev["lat"], prev["lon"], curr["lat"], curr["lon"], seg_km, speed
