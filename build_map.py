@@ -58,7 +58,7 @@ def check_override(lat1, lon1, lat2, lon2):
   return None
 
 def is_open_water_crossing(lat1, lon1, lat2, lon2, seg_km, speed_kmh):
-  if seg_km < 3.0 or speed_kmh < 12.0:
+  if seg_km < 15.0 or speed_kmh < 18.0:
     return False
   water_hits = 0
   for frac in (0.2, 0.35, 0.5, 0.65, 0.8):
