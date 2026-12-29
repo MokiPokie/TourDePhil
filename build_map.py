@@ -48,6 +48,16 @@ def parse_iso(ts):
   return datetime.fromisoformat(ts.replace("Z", "+00:00"))
 
 def check_override(lat1, lon1, lat2, lon2):
+  # Match any single-step or multi-ping segment strictly between Tha Ton pier and Chiang Rai pier
+  if (
+      19.98 <= lat1 <= 20.06125
+      and 19.98 <= lat2 <= 20.06125
+      and 99.36275 <= lon1 <= 99.60730
+      and 99.36275 <= lon2 <= 99.60730
+      and haversine_km(lat1, lon1, lat2, lon2) > 0.1
+  ):
+    return "boat", "⛴️", "Boat"
+
   for ov in MANUAL_OVERRIDES:
     rad = ov.get("rad", 15.0)
     if (
