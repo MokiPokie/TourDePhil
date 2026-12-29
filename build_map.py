@@ -14,8 +14,6 @@ from manual_data import (
 
 # --- CONFIGURATION ---
 MAPSHARE_ID = os.environ.get("MAPSHARE_ID", "").strip()
-if not MAPSHARE_ID:
-    raise RuntimeError("MAPSHARE_ID environment variable is missing or empty.")
 
 START_DATE = "2026-11-20T00:00z"
 PASSWORD = ""
@@ -30,7 +28,11 @@ hosts = [
     f"share{dot}garmin{dot}com",
     f"au-inreach{dot}garmin{dot}com",
 ]
-URLS = [f"https://{h}/Feed/Share/{MAPSHARE_ID}?d1={START_DATE}" for h in hosts]
+URLS = (
+    [f"https://{h}/Feed/Share/{MAPSHARE_ID}?d1={START_DATE}" for h in hosts]
+    if MAPSHARE_ID
+    else []
+)
 
 def haversine_km(lat1, lon1, lat2, lon2):
   R = 6371.0
