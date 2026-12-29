@@ -48,13 +48,13 @@ def parse_iso(ts):
   return datetime.fromisoformat(ts.replace("Z", "+00:00"))
 
 def check_override(lat1, lon1, lat2, lon2, hrs=0.0):
-  # Match any daytime river segment from Tha Ton pier (20.061131, 99.362883) to Chiang Rai pier (20.018613, 99.607178)
+  # Match any daytime river segment from Tha Ton pier (lon >= 99.36287) to Chiang Rai pier (lon <= 99.60720)
   if (
       hrs < MIN_STOP_HOURS
-      and 19.98 <= lat1 <= 20.06125
-      and 19.98 <= lat2 <= 20.06125
-      and 99.36275 <= lon1 <= 99.60730
-      and 99.36275 <= lon2 <= 99.60730
+      and 19.98 <= lat1 <= 20.065
+      and 19.98 <= lat2 <= 20.065
+      and 99.36287 <= lon1 <= 99.60720
+      and 99.36287 <= lon2 <= 99.60720
   ):
     return "boat", "⛴️", "Boat"
 
