@@ -206,6 +206,7 @@ def fetch_live_weather(lat, lon):
     pass
   return None
 
+BACKUP_KML = "garmin_backup.kml"
 auth = ("", PASSWORD) if PASSWORD else None
 xml_data = None
 for u in URLS:
@@ -213,12 +214,20 @@ for u in URLS:
     r = requests.get(u, auth=auth, timeout=30)
     if r.status_code == 200 and "<kml" in r.text.lower():
       xml_data = r.text
+      with open(BACKUP_KML, "w", encoding="utf-8") as bf:
+        bf.write(xml_data)
+      print(f"💾 Updated {BACKUP_KML}")
       break
   except Exception as e:
     print(f"Skipping {u}: {e}")
 
+if not xml_data and os.path.exists(BACKUP_KML):
+  print(f"⚠️ Garmin feed unreachable; building from offline {BACKUP_KML}.")
+  with open(BACKUP_KML, "r", encoding="utf-8") as bf:
+    xml_data = bf.read()
+
 if not xml_data:
-  print("⚠️ Garmin feed temporarily unreachable; keeping existing index.html.")
+  print("⚠️ Garmin feed unreachable and no local backup found; keeping existing index.html.")
   raise SystemExit(0)
 
 root = ET.fromstring(xml_data)
