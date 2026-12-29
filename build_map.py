@@ -326,17 +326,31 @@ for i in range(1, len(clean_points)):
     )
 
     if hrs >= MIN_STOP_HOURS and seg_km < 5.0:
-      stops.append({
-          "num": len(stops) + 1,
-          "lat": prev["lat"],
-          "lon": prev["lon"],
-          "arr": prev["time"],
-          "dep": curr["time"],
-          "hrs": round(hrs, 1),
-          "session_km": round(max(0.0, session_cycle_km - seg_km), 1),
-          "travel_km": round(max(0.0, session_travel_km - seg_km), 1),
-          "travel_hrs": round(max(0.0, session_hrs - hrs), 1),
-      })
+      cycled_since = max(0.0, session_cycle_km - seg_km)
+      traveled_since = max(0.0, session_travel_km - seg_km)
+      hrs_since = max(0.0, session_hrs - hrs)
+      if (
+          stops
+          and haversine_km(stops[-1]["lat"], stops[-1]["lon"], prev["lat"], prev["lon"]) < 1.0
+          and traveled_since < 15.0
+      ):
+        stops[-1]["dep"] = curr["time"]
+        stops[-1]["hrs"] = round(stops[-1]["hrs"] + hrs, 1)
+        stops[-1]["session_km"] = round(stops[-1]["session_km"] + cycled_since, 1)
+        stops[-1]["travel_km"] = round(stops[-1]["travel_km"] + traveled_since, 1)
+        stops[-1]["travel_hrs"] = round(stops[-1]["travel_hrs"] + hrs_since, 1)
+      else:
+        stops.append({
+            "num": len(stops) + 1,
+            "lat": prev["lat"],
+            "lon": prev["lon"],
+            "arr": prev["time"],
+            "dep": curr["time"],
+            "hrs": round(hrs, 1),
+            "session_km": round(cycled_since, 1),
+            "travel_km": round(traveled_since, 1),
+            "travel_hrs": round(hrs_since, 1),
+        })
       session_cycle_km = seg_km
       session_travel_km = seg_km
       session_hrs = 0.0
