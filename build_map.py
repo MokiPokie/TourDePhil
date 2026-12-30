@@ -664,17 +664,24 @@ curr_country = None
 
 for p in clean_points:
   la, lo = p["lat"], p["lon"]
-  # Stay sticky to the current country while coordinates remain inside its bounds
-  if curr_country and curr_country in BOX_BY_NAME:
-    _, la1, la2, lo1, lo2 = BOX_BY_NAME[curr_country]
-    if la1 <= la <= la2 and lo1 <= lo <= lo2:
-      continue
 
-  matched = None
-  for cname, la1, la2, lo1, lo2 in COUNTRY_BOXES:
-    if la1 <= la <= la2 and lo1 <= lo <= lo2:
-      matched = cname
-      break
+  # Mekong border override at Chiang Khong / Huay Xai (east of river = Laos)
+  if 20.22 <= la <= 20.47 and 100.43 <= lo <= 105.64:
+    matched = "Laos"
+  else:
+    matched = None
+    # Stay sticky to the current country while coordinates remain inside its bounds
+    if curr_country and curr_country in BOX_BY_NAME:
+      _, la1, la2, lo1, lo2 = BOX_BY_NAME[curr_country]
+      if la1 <= la <= la2 and lo1 <= lo <= lo2:
+        matched = curr_country
+
+    if not matched:
+      for cname, la1, la2, lo1, lo2 in COUNTRY_BOXES:
+        if la1 <= la <= la2 and lo1 <= lo <= lo2:
+          matched = cname
+          break
+
   if matched:
     curr_country = matched
     if matched not in visited_countries:
@@ -682,7 +689,7 @@ for p in clean_points:
 
 if live_weather and live_weather.get("loc") and "," in live_weather["loc"]:
   live_c = live_weather["loc"].split(",")[-1].strip()
-  if live_c and live_c not in visited_countries:
+  if live_c in COUNTRY_CODES and live_c not in visited_countries:
     visited_countries.append(live_c)
 
 countries_count = max(1, len(visited_countries))
