@@ -346,7 +346,7 @@ for i in range(1, len(clean_points)):
         {"km": round(tot_so_far, 2), "ele": round(curr["ele"], 1), "m": "bike"}
     )
 
-    if hrs >= MIN_STOP_HOURS and seg_km < 5.0:
+    if hrs >= MIN_STOP_HOURS and seg_km < 15.0:
       cycled_since = max(0.0, session_cycle_km - seg_km)
       traveled_since = max(0.0, session_travel_km - seg_km)
       hrs_since = max(0.0, session_hrs - hrs)
@@ -949,7 +949,7 @@ def build_map_js(payload):
             const R=6371, dLa=(allPts[i].lat-allPts[i-1].lat)*Math.PI/180, dLo=(allPts[i].lon-allPts[i-1].lon)*Math.PI/180;
             const a=Math.sin(dLa/2)**2 + Math.cos(allPts[i-1].lat*Math.PI/180)*Math.cos(allPts[i].lat*Math.PI/180)*Math.sin(dLo/2)**2;
             const stepKm = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-            if (hrsGap >= data.min_hrs && stepKm < 5.0) { liveCycleKm = 0; liveTravelKm = 0; liveHrs = 0; }
+            if (hrsGap >= data.min_hrs && stepKm < 15.0) { liveCycleKm = 0; liveTravelKm = 0; liveHrs = 0; }
             else { liveCycleKm += stepKm; liveTravelKm += stepKm; liveHrs += hrsGap; }
           }
           const oldLatestLatLng = latestMarker.getLatLng();
