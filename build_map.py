@@ -458,6 +458,33 @@ for seg in cycle_segments:
     p1, p2 = seg[idx], seg[idx + 1]
     if (
         haversine_km(p1[0], p1[1], p2[0], p2[1]) > 10.0
+        and haversine_km(p1[0], p1[1], -38.38, 142.48) < 12.0
+        and haversine_km(p2[0], p2[1], -38.38, 142.24) < 12.0
+    ):
+      old_km = haversine_km(p1[0], p1[1], p2[0], p2[1])
+      shaped = [p1] + WARRNAMBOOL_PF_VIA + [p2]
+      new_km = sum(
+          haversine_km(shaped[j][0], shaped[j][1], shaped[j + 1][0], shaped[j + 1][1])
+          for j in range(len(shaped) - 1)
+      )
+      seg[idx : idx + 2] = shaped
+      diff_km = new_km - old_km
+      cycle_km += diff_km
+      for s in stops:
+        if haversine_km(s["lat"], s["lon"], p2[0], p2[1]) < 15.0:
+          s["session_km"] = round(s["session_km"] + diff_km, 1)
+          s["travel_km"] = round(s["travel_km"] + diff_km, 1)
+          break
+      else:
+        session_cycle_km += diff_km
+        session_travel_km += diff_km
+      break
+
+for seg in cycle_segments:
+  for idx in range(len(seg) - 1):
+    p1, p2 = seg[idx], seg[idx + 1]
+    if (
+        haversine_km(p1[0], p1[1], p2[0], p2[1]) > 10.0
         and haversine_km(p1[0], p1[1], 20.543020, 100.975306) < 5.0
         and haversine_km(p2[0], p2[1], 20.672522, 101.064309) < 5.0
     ):
