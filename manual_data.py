@@ -394,4 +394,238 @@ MANUAL_POINTS = [
         "text": "",
         "event": "Manual Point",
     },
+        # 12a. Laos Guide 1 (14:48 ICT = 07:48:26 UTC Dec 31)
+    {
+        "time": "2026-12-31T07:48:26Z",
+        "lat": 20.373245,
+        "lon": 100.782331,
+        "ele": 664.1,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12b. Laos Guide 2 (15:01 ICT = 08:01:07 UTC Dec 31)
+    {
+        "time": "2026-12-31T08:01:07Z",
+        "lat": 20.382249,
+        "lon": 100.809042,
+        "ele": 699.3,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12c. Laos Guide 3 (15:04 ICT = 08:04:16 UTC Dec 31)
+    {
+        "time": "2026-12-31T08:04:16Z",
+        "lat": 20.387778,
+        "lon": 100.812857,
+        "ele": 708.1,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12d. Laos Guide 4 (15:11 ICT = 08:11:21 UTC Dec 31)
+    {
+        "time": "2026-12-31T08:11:21Z",
+        "lat": 20.392658,
+        "lon": 100.827775,
+        "ele": 727.7,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12e. Laos Guide 5 (15:16 ICT = 08:16:59 UTC Dec 31)
+    {
+        "time": "2026-12-31T08:16:59Z",
+        "lat": 20.401221,
+        "lon": 100.836795,
+        "ele": 743.4,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12f. Laos Guide 6 (15:24 ICT = 08:24:03 UTC Dec 31)
+    {
+        "time": "2026-12-31T08:24:03Z",
+        "lat": 20.406965,
+        "lon": 100.851484,
+        "ele": 763.1,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12g. Laos Guide 7 (15:27 ICT = 08:27:59 UTC Dec 31)
+    {
+        "time": "2026-12-31T08:27:59Z",
+        "lat": 20.415203,
+        "lon": 100.851947,
+        "ele": 774.0,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12h. Laos Guide 8 (15:32 ICT = 08:32:00 UTC Dec 31)
+    {
+        "time": "2026-12-31T08:32:00Z",
+        "lat": 20.418345,
+        "lon": 100.860275,
+        "ele": 785.1,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12i. Laos Guide 9 (15:33 ICT = 08:33:39 UTC Dec 31)
+    {
+        "time": "2026-12-31T08:33:39Z",
+        "lat": 20.417044,
+        "lon": 100.863745,
+        "ele": 789.8,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12j. Laos Guide 10 (15:38 ICT = 08:38:51 UTC Dec 31)
+    {
+        "time": "2026-12-31T08:38:51Z",
+        "lat": 20.427015,
+        "lon": 100.868489,
+        "ele": 804.2,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12k. Laos Guide 11 (15:42 ICT = 08:42:49 UTC Dec 31)
+    {
+        "time": "2026-12-31T08:42:49Z",
+        "lat": 20.432976,
+        "lon": 100.874622,
+        "ele": 815.2,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12l. Laos Guide 12 (15:47 ICT = 08:47:43 UTC Dec 31)
+    {
+        "time": "2026-12-31T08:47:43Z",
+        "lat": 20.433081,
+        "lon": 100.885611,
+        "ele": 828.8,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12m. Laos Guide 13 (15:53 ICT = 08:53:12 UTC Dec 31)
+    {
+        "time": "2026-12-31T08:53:12Z",
+        "lat": 20.441533,
+        "lon": 100.894059,
+        "ele": 844.1,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12n. Laos Guide 14 (15:58 ICT = 08:58:45 UTC Dec 31)
+    {
+        "time": "2026-12-31T08:58:45Z",
+        "lat": 20.450527,
+        "lon": 100.901930,
+        "ele": 859.5,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12o. Laos Guide 15 (16:03 ICT = 09:03:05 UTC Dec 31)
+    {
+        "time": "2026-12-31T09:03:05Z",
+        "lat": 20.459308,
+        "lon": 100.899389,
+        "ele": 871.6,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12p. Laos Guide 16 (16:07 ICT = 09:07:13 UTC Dec 31)
+    {
+        "time": "2026-12-31T09:07:13Z",
+        "lat": 20.466352,
+        "lon": 100.904946,
+        "ele": 883.1,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12q. Laos Guide 17 (16:11 ICT = 09:11:30 UTC Dec 31)
+    {
+        "time": "2026-12-31T09:11:30Z",
+        "lat": 20.475241,
+        "lon": 100.904025,
+        "ele": 894.9,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12r. Laos Guide 18 (16:21 ICT = 09:21:11 UTC Dec 31)
+    {
+        "time": "2026-12-31T09:21:11Z",
+        "lat": 20.489327,
+        "lon": 100.919888,
+        "ele": 921.8,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12s. Laos Guide 19 (16:29 ICT = 09:29:59 UTC Dec 31)
+    {
+        "time": "2026-12-31T09:29:59Z",
+        "lat": 20.496148,
+        "lon": 100.938412,
+        "ele": 946.4,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12t. Laos Guide 20 (16:38 ICT = 09:38:44 UTC Dec 31)
+    {
+        "time": "2026-12-31T09:38:44Z",
+        "lat": 20.507306,
+        "lon": 100.953934,
+        "ele": 970.8,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12u. Laos Guide 21 (16:44 ICT = 09:44:22 UTC Dec 31)
+    {
+        "time": "2026-12-31T09:44:22Z",
+        "lat": 20.519124,
+        "lon": 100.954177,
+        "ele": 986.5,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12v. Laos Guide 22 (16:47 ICT = 09:47:31 UTC Dec 31)
+    {
+        "time": "2026-12-31T09:47:31Z",
+        "lat": 20.524977,
+        "lon": 100.957309,
+        "ele": 995.2,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12w. Laos Guide 23 (16:54 ICT = 09:54:21 UTC Dec 31)
+    {
+        "time": "2026-12-31T09:54:21Z",
+        "lat": 20.531150,
+        "lon": 100.970980,
+        "ele": 1014.3,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12x. Laos Guide 24 (16:56 ICT = 09:56:55 UTC Dec 31)
+    {
+        "time": "2026-12-31T09:56:55Z",
+        "lat": 20.535810,
+        "lon": 100.974692,
+        "ele": 1021.4,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 12y. Laos Guide 25 (16:59 ICT = 09:59:06 UTC Dec 31)
+    {
+        "time": "2026-12-31T09:59:06Z",
+        "lat": 20.540257,
+        "lon": 100.973423,
+        "ele": 1027.5,
+        "text": "",
+        "event": "Manual Point",
+    },
+    # 13. Arrived Laos camp (17:00 ICT = 10:00 UTC Dec 31)
+    {
+        "time": "2026-12-31T10:00:00Z",
+        "lat": 20.543111,
+        "lon": 100.975306,
+        "ele": 1038.0,
+        "text": "",
+        "event": "Manual Point",
+    },
 ]
