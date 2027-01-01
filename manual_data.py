@@ -172,5 +172,5 @@ MANUAL_POINTS = [
     # 12y. Laos Guide 25 (16:56 ICT = 2026-12-31T09:56:19Z Dec 31)
     {"time": "2026-12-31T09:56:19Z", "lat": 20.540257, "lon": 100.973423, "ele": 1027.5, "text": "", "event": "Manual Point"},
     # 13. Arrived Laos camp 1 (17:00 ICT = 10:00 UTC Dec 31)
-    {"time": "2026-12-31T10:00:00Z", "lat": 20.543111, "lon": 100.975306, "ele": 1038.0, "text": "", "event": "Manual Point"},
+    {"time": "2026-12-31T10:00:00Z", "lat": 20.543020, "lon": 100.975306, "ele": 1038.0, "text": "", "event": "Manual Point"},
 ]
