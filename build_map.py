@@ -9,6 +9,7 @@ from manual_data import (
     MANUAL_OVERRIDES,
     MANUAL_POINTS,
     MEL_GEELONG_VIA,
+    NAMPHE_VIENGPHOUKHA_VIA,
     WARRNAMBOOL_PF_VIA,
 )
 
@@ -456,12 +457,12 @@ for seg in cycle_segments:
   for idx in range(len(seg) - 1):
     p1, p2 = seg[idx], seg[idx + 1]
     if (
-        haversine_km(p1[0], p1[1], p2[0], p2[1]) > 15.0
-        and haversine_km(p1[0], p1[1], -38.38, 142.48) < 10.0
-        and haversine_km(p2[0], p2[1], -38.38, 142.24) < 10.0
+        haversine_km(p1[0], p1[1], p2[0], p2[1]) > 10.0
+        and haversine_km(p1[0], p1[1], 20.543020, 100.975306) < 5.0
+        and haversine_km(p2[0], p2[1], 20.672522, 101.064309) < 5.0
     ):
       old_km = haversine_km(p1[0], p1[1], p2[0], p2[1])
-      shaped = [p1] + WARRNAMBOOL_PF_VIA + [p2]
+      shaped = [p1] + NAMPHE_VIENGPHOUKHA_VIA + [p2]
       new_km = sum(
           haversine_km(shaped[j][0], shaped[j][1], shaped[j + 1][0], shaped[j + 1][1])
           for j in range(len(shaped) - 1)
