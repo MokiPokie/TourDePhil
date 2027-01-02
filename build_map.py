@@ -742,7 +742,7 @@ for t in transits:
         plat, plon = -dlon / span, dlat / span
         if plat < 0 or (abs(plat) < 0.2 and plon < 0):
           plat, plon = -plat, -plon
-        bow = span * 0.14
+        bow = span * 0.07
         ctrl_lat = (lat1 + lat2) / 2.0 + plat * bow
         ctrl_lon = (lon1 + lon2) / 2.0 + plon * bow
         steps = max(24, min(64, int(haversine_km(lat1, lon1, lat2, lon2) // 50)))
