@@ -146,122 +146,211 @@ MANUAL_POINTS = [
     # 8. Departed Bangkok Train Station (Hua Lamphong) on train (14:30 ICT = 07:30 UTC Dec 21)
     {"time": "2026-12-21T07:30:00Z", "lat": 13.739446, "lon": 100.516775, "ele": 4.0, "text": "", "event": "Manual Point"},
     # 8a. Train sub-point 1 (14:57 ICT = 07:57:46 UTC Dec 21)
-    {"time": "2026-12-21T07:57:46Z", "lat": 13.936650, "lon": 100.608259, "ele": 6.0, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T08:16:36Z", "lat": 14.173925, "lon": 100.576992, "ele": 6.7, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T08:35:26Z", "lat": 14.277414, "lon": 100.589073, "ele": 7.3, "text": "", "event": "Manual Point"},
+    {"time": "2026-12-21T07:56:23Z", "lat": 13.936650, "lon": 100.608259, "ele": 6.0, "text": "", "event": "Manual Point"},
+    # Train extra (15:25 ICT = 08:25:33 UTC Dec 21)
+    {"time": "2026-12-21T08:25:33Z", "lat": 14.173925, "lon": 100.576992, "ele": 7.1, "text": "", "event": "Manual Point"},
+    # Train extra (15:38 ICT = 08:38:15 UTC Dec 21)
+    {"time": "2026-12-21T08:38:15Z", "lat": 14.277414, "lon": 100.589073, "ele": 7.6, "text": "", "event": "Manual Point"},
+    # Train extra (15:45 ICT = 08:45:10 UTC Dec 21)
+    {"time": "2026-12-21T08:45:10Z", "lat": 14.333660, "lon": 100.582448, "ele": 7.8, "text": "", "event": "Manual Point"},
     # 8b. Train sub-point 2 (15:54 ICT = 08:54:16 UTC Dec 21)
-    {"time": "2026-12-21T08:54:16Z", "lat": 14.376199, "lon": 100.587741, "ele": 8.0, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T09:06:47Z", "lat": 14.333660, "lon": 100.582448, "ele": 10.3, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T09:19:19Z", "lat": 14.456197, "lon": 100.728380, "ele": 12.7, "text": "", "event": "Manual Point"},
+    {"time": "2026-12-21T08:50:23Z", "lat": 14.376199, "lon": 100.587741, "ele": 8.0, "text": "", "event": "Manual Point"},
+    # Train extra (16:09 ICT = 09:09:39 UTC Dec 21)
+    {"time": "2026-12-21T09:09:39Z", "lat": 14.456197, "lon": 100.728380, "ele": 11.3, "text": "", "event": "Manual Point"},
     # 8c. Train sub-point 3 (16:31 ICT = 09:31:51 UTC Dec 21)
-    {"time": "2026-12-21T09:31:51Z", "lat": 14.636068, "lon": 100.727160, "ele": 15.0, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T10:03:35Z", "lat": 14.695974, "lon": 100.700881, "ele": 17.5, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T10:35:20Z", "lat": 14.790109, "lon": 100.617271, "ele": 20.0, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T11:07:04Z", "lat": 15.009908, "lon": 100.568962, "ele": 22.5, "text": "", "event": "Manual Point"},
+    {"time": "2026-12-21T09:31:36Z", "lat": 14.636068, "lon": 100.727160, "ele": 15.0, "text": "", "event": "Manual Point"},
+    # Train extra (16:39 ICT = 09:39:32 UTC Dec 21)
+    {"time": "2026-12-21T09:39:32Z", "lat": 14.695974, "lon": 100.700881, "ele": 15.6, "text": "", "event": "Manual Point"},
+    # Train extra (16:54 ICT = 09:54:40 UTC Dec 21)
+    {"time": "2026-12-21T09:54:40Z", "lat": 14.790109, "lon": 100.617271, "ele": 16.9, "text": "", "event": "Manual Point"},
+    # Train extra (17:22 ICT = 10:22:04 UTC Dec 21)
+    {"time": "2026-12-21T10:22:04Z", "lat": 15.009908, "lon": 100.568962, "ele": 19.1, "text": "", "event": "Manual Point"},
+    # Train extra (17:57 ICT = 10:57:50 UTC Dec 21)
+    {"time": "2026-12-21T10:57:50Z", "lat": 15.225000, "lon": 100.362445, "ele": 21.9, "text": "", "event": "Manual Point"},
+    # Train extra (18:13 ICT = 11:13:39 UTC Dec 21)
+    {"time": "2026-12-21T11:13:39Z", "lat": 15.346504, "lon": 100.315427, "ele": 23.2, "text": "", "event": "Manual Point"},
     # 8d. Train sub-point 4 (18:38 ICT = 11:38:48 UTC Dec 21)
-    {"time": "2026-12-21T11:38:48Z", "lat": 15.467593, "lon": 100.173307, "ele": 25.0, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T11:53:42Z", "lat": 15.225000, "lon": 100.362445, "ele": 26.9, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T12:08:36Z", "lat": 15.346504, "lon": 100.315427, "ele": 28.7, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T12:23:30Z", "lat": 15.588293, "lon": 100.176787, "ele": 30.6, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T12:38:24Z", "lat": 15.698756, "lon": 100.150143, "ele": 32.4, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T12:53:18Z", "lat": 15.724192, "lon": 100.205421, "ele": 34.3, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T13:08:12Z", "lat": 15.739137, "lon": 100.249875, "ele": 36.1, "text": "", "event": "Manual Point"},
+    {"time": "2026-12-21T11:35:58Z", "lat": 15.467593, "lon": 100.173307, "ele": 25.0, "text": "", "event": "Manual Point"},
+    # Train extra (18:50 ICT = 11:50:41 UTC Dec 21)
+    {"time": "2026-12-21T11:50:41Z", "lat": 15.588293, "lon": 100.176787, "ele": 26.8, "text": "", "event": "Manual Point"},
+    # Train extra (19:04 ICT = 12:04:31 UTC Dec 21)
+    {"time": "2026-12-21T12:04:31Z", "lat": 15.698756, "lon": 100.150143, "ele": 28.4, "text": "", "event": "Manual Point"},
+    # Train extra (19:11 ICT = 12:11:43 UTC Dec 21)
+    {"time": "2026-12-21T12:11:43Z", "lat": 15.724192, "lon": 100.205421, "ele": 29.3, "text": "", "event": "Manual Point"},
+    # Train extra (19:17 ICT = 12:17:14 UTC Dec 21)
+    {"time": "2026-12-21T12:17:14Z", "lat": 15.739137, "lon": 100.249875, "ele": 29.9, "text": "", "event": "Manual Point"},
+    # Train extra (19:49 ICT = 12:49:22 UTC Dec 21)
+    {"time": "2026-12-21T12:49:22Z", "lat": 15.983798, "lon": 100.351276, "ele": 33.7, "text": "", "event": "Manual Point"},
+    # Train extra (20:04 ICT = 13:04:03 UTC Dec 21)
+    {"time": "2026-12-21T13:04:03Z", "lat": 16.090479, "lon": 100.409451, "ele": 35.5, "text": "", "event": "Manual Point"},
     # 8e. Train sub-point 5 (20:25 ICT = 13:25:45 UTC Dec 21)
-    {"time": "2026-12-21T13:25:45Z", "lat": 16.263306, "lon": 100.429856, "ele": 38.0, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T13:50:27Z", "lat": 15.983798, "lon": 100.351276, "ele": 40.3, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T14:15:10Z", "lat": 16.090479, "lon": 100.409451, "ele": 42.7, "text": "", "event": "Manual Point"},
+    {"time": "2026-12-21T13:25:16Z", "lat": 16.263306, "lon": 100.429856, "ele": 38.0, "text": "", "event": "Manual Point"},
+    # Train extra (20:58 ICT = 13:58:37 UTC Dec 21)
+    {"time": "2026-12-21T13:58:37Z", "lat": 16.518808, "lon": 100.328205, "ele": 41.3, "text": "", "event": "Manual Point"},
+    # Train extra (21:11 ICT = 14:11:26 UTC Dec 21)
+    {"time": "2026-12-21T14:11:26Z", "lat": 16.614357, "lon": 100.282513, "ele": 42.5, "text": "", "event": "Manual Point"},
+    # Train extra (21:24 ICT = 14:24:25 UTC Dec 21)
+    {"time": "2026-12-21T14:24:25Z", "lat": 16.719177, "lon": 100.263392, "ele": 43.8, "text": "", "event": "Manual Point"},
     # 8f. Train sub-point 6 (21:39 ICT = 14:39:53 UTC Dec 21)
-    {"time": "2026-12-21T14:39:53Z", "lat": 16.818595, "lon": 100.264899, "ele": 45.0, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T14:53:36Z", "lat": 16.518808, "lon": 100.328205, "ele": 48.3, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T15:07:19Z", "lat": 16.614357, "lon": 100.282513, "ele": 51.5, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T15:21:02Z", "lat": 16.719177, "lon": 100.263392, "ele": 54.8, "text": "", "event": "Manual Point"},
+    {"time": "2026-12-21T14:36:33Z", "lat": 16.818595, "lon": 100.264899, "ele": 45.0, "text": "", "event": "Manual Point"},
+    # Train extra (21:42 ICT = 14:42:39 UTC Dec 21)
+    {"time": "2026-12-21T14:42:39Z", "lat": 16.868595, "lon": 100.266664, "ele": 46.5, "text": "", "event": "Manual Point"},
+    # Train extra (22:10 ICT = 15:10:47 UTC Dec 21)
+    {"time": "2026-12-21T15:10:47Z", "lat": 17.082599, "lon": 100.176773, "ele": 53.3, "text": "", "event": "Manual Point"},
     # 8g. Train sub-point 7 (22:34 ICT = 15:34:46 UTC Dec 21)
-    {"time": "2026-12-21T15:34:46Z", "lat": 17.205697, "lon": 100.075331, "ele": 58.0, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T15:58:02Z", "lat": 16.868595, "lon": 100.266664, "ele": 70.3, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T16:21:18Z", "lat": 17.082599, "lon": 100.176773, "ele": 82.7, "text": "", "event": "Manual Point"},
+    {"time": "2026-12-21T15:29:53Z", "lat": 17.205697, "lon": 100.075331, "ele": 58.0, "text": "", "event": "Manual Point"},
+    # Train extra (22:36 ICT = 15:36:53 UTC Dec 21)
+    {"time": "2026-12-21T15:36:53Z", "lat": 17.260684, "lon": 100.092375, "ele": 61.8, "text": "", "event": "Manual Point"},
+    # Train extra (22:50 ICT = 15:50:15 UTC Dec 21)
+    {"time": "2026-12-21T15:50:15Z", "lat": 17.369116, "lon": 100.075125, "ele": 69.0, "text": "", "event": "Manual Point"},
+    # Train extra (22:56 ICT = 15:56:16 UTC Dec 21)
+    {"time": "2026-12-21T15:56:16Z", "lat": 17.413251, "lon": 100.098103, "ele": 72.2, "text": "", "event": "Manual Point"},
+    # Train extra (23:04 ICT = 16:04:18 UTC Dec 21)
+    {"time": "2026-12-21T16:04:18Z", "lat": 17.478256, "lon": 100.109425, "ele": 76.5, "text": "", "event": "Manual Point"},
+    # Train extra (23:11 ICT = 16:11:41 UTC Dec 21)
+    {"time": "2026-12-21T16:11:41Z", "lat": 17.538053, "lon": 100.099728, "ele": 80.5, "text": "", "event": "Manual Point"},
+    # Train extra (23:23 ICT = 16:23:36 UTC Dec 21)
+    {"time": "2026-12-21T16:23:36Z", "lat": 17.635685, "lon": 100.099230, "ele": 86.9, "text": "", "event": "Manual Point"},
+    # Train extra (23:26 ICT = 16:26:32 UTC Dec 21)
+    {"time": "2026-12-21T16:26:32Z", "lat": 17.648021, "lon": 100.120931, "ele": 88.5, "text": "", "event": "Manual Point"},
     # 8h. Train sub-point 8 (23:44 ICT = 16:44:35 UTC Dec 21)
-    {"time": "2026-12-21T16:44:35Z", "lat": 17.747295, "lon": 100.127265, "ele": 95.0, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T16:54:52Z", "lat": 17.260684, "lon": 100.092375, "ele": 118.3, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T17:05:09Z", "lat": 17.369116, "lon": 100.075125, "ele": 141.7, "text": "", "event": "Manual Point"},
+    {"time": "2026-12-21T16:38:40Z", "lat": 17.747295, "lon": 100.127265, "ele": 95.0, "text": "", "event": "Manual Point"},
+    # Train extra (23:42 ICT = 16:42:34 UTC Dec 21)
+    {"time": "2026-12-21T16:42:34Z", "lat": 17.772931, "lon": 100.107192, "ele": 103.2, "text": "", "event": "Manual Point"},
+    # Train extra (23:49 ICT = 16:49:59 UTC Dec 21)
+    {"time": "2026-12-21T16:49:59Z", "lat": 17.817766, "lon": 100.063994, "ele": 118.9, "text": "", "event": "Manual Point"},
+    # Train extra (23:52 ICT = 16:52:48 UTC Dec 21)
+    {"time": "2026-12-21T16:52:48Z", "lat": 17.831344, "lon": 100.044291, "ele": 124.8, "text": "", "event": "Manual Point"},
+    # Train extra (23:56 ICT = 16:56:09 UTC Dec 21)
+    {"time": "2026-12-21T16:56:09Z", "lat": 17.858722, "lon": 100.044983, "ele": 131.9, "text": "", "event": "Manual Point"},
+    # Train extra (23:58 ICT = 16:58:11 UTC Dec 21)
+    {"time": "2026-12-21T16:58:11Z", "lat": 17.874149, "lon": 100.038130, "ele": 136.2, "text": "", "event": "Manual Point"},
+    # Train extra (00:03 ICT = 17:03:10 UTC Dec 21)
+    {"time": "2026-12-21T17:03:10Z", "lat": 17.907782, "lon": 100.062358, "ele": 146.7, "text": "", "event": "Manual Point"},
+    # Train extra (00:05 ICT = 17:05:24 UTC Dec 21)
+    {"time": "2026-12-21T17:05:24Z", "lat": 17.925858, "lon": 100.059380, "ele": 151.4, "text": "", "event": "Manual Point"},
+    # Train extra (00:07 ICT = 17:07:35 UTC Dec 21)
+    {"time": "2026-12-21T17:07:35Z", "lat": 17.943247, "lon": 100.054602, "ele": 156.0, "text": "", "event": "Manual Point"},
+    # Train extra (00:09 ICT = 17:09:16 UTC Dec 21)
+    {"time": "2026-12-21T17:09:16Z", "lat": 17.956517, "lon": 100.058450, "ele": 159.6, "text": "", "event": "Manual Point"},
     # 8i. Train sub-point 9 (00:15 ICT = 17:15:26 UTC Dec 21)
-    {"time": "2026-12-21T17:15:26Z", "lat": 17.977358, "lon": 100.054506, "ele": 165.0, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T17:19:57Z", "lat": 17.413251, "lon": 100.098103, "ele": 171.4, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T17:24:29Z", "lat": 17.478256, "lon": 100.109425, "ele": 177.9, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T17:29:00Z", "lat": 17.538053, "lon": 100.099728, "ele": 184.3, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T17:33:42Z", "lat": 17.635685, "lon": 100.099230, "ele": 190.7, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T17:38:14Z", "lat": 17.648021, "lon": 100.120931, "ele": 197.1, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T17:42:46Z", "lat": 17.772931, "lon": 100.107192, "ele": 203.6, "text": "", "event": "Manual Point"},
+    {"time": "2026-12-21T17:11:51Z", "lat": 17.977358, "lon": 100.054506, "ele": 165.0, "text": "", "event": "Manual Point"},
+    # Train extra (00:20 ICT = 17:20:32 UTC Dec 21)
+    {"time": "2026-12-21T17:20:32Z", "lat": 17.999541, "lon": 99.983289, "ele": 176.5, "text": "", "event": "Manual Point"},
+    # Train extra (00:24 ICT = 17:24:37 UTC Dec 21)
+    {"time": "2026-12-21T17:24:37Z", "lat": 18.015536, "lon": 99.952427, "ele": 181.9, "text": "", "event": "Manual Point"},
+    # Train extra (00:27 ICT = 17:27:07 UTC Dec 21)
+    {"time": "2026-12-21T17:27:07Z", "lat": 18.033008, "lon": 99.941269, "ele": 185.2, "text": "", "event": "Manual Point"},
+    # Train extra (00:29 ICT = 17:29:29 UTC Dec 21)
+    {"time": "2026-12-21T17:29:29Z", "lat": 18.036279, "lon": 99.921118, "ele": 188.3, "text": "", "event": "Manual Point"},
+    # Train extra (00:32 ICT = 17:32:20 UTC Dec 21)
+    {"time": "2026-12-21T17:32:20Z", "lat": 18.059468, "lon": 99.918436, "ele": 192.1, "text": "", "event": "Manual Point"},
+    # Train extra (00:35 ICT = 17:35:39 UTC Dec 21)
+    {"time": "2026-12-21T17:35:39Z", "lat": 18.086477, "lon": 99.922675, "ele": 196.5, "text": "", "event": "Manual Point"},
+    # Train extra (00:45 ICT = 17:45:06 UTC Dec 21)
+    {"time": "2026-12-21T17:45:06Z", "lat": 18.122353, "lon": 99.850463, "ele": 209.0, "text": "", "event": "Manual Point"},
     # 8j. Train sub-point 10 (00:47 ICT = 17:47:18 UTC Dec 21)
-    {"time": "2026-12-21T17:47:18Z", "lat": 18.127563, "lon": 99.846773, "ele": 210.0, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T17:50:59Z", "lat": 17.817766, "lon": 100.063994, "ele": 219.2, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T17:54:41Z", "lat": 17.831344, "lon": 100.044291, "ele": 228.3, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T17:58:22Z", "lat": 17.858722, "lon": 100.044983, "ele": 237.5, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T18:02:04Z", "lat": 17.874149, "lon": 100.038130, "ele": 246.7, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T18:05:45Z", "lat": 17.907782, "lon": 100.062358, "ele": 255.8, "text": "", "event": "Manual Point"},
+    {"time": "2026-12-21T17:45:52Z", "lat": 18.127563, "lon": 99.846773, "ele": 210.0, "text": "", "event": "Manual Point"},
+    # Train extra (00:48 ICT = 17:48:45 UTC Dec 21)
+    {"time": "2026-12-21T17:48:45Z", "lat": 18.148106, "lon": 99.859011, "ele": 216.7, "text": "", "event": "Manual Point"},
+    # Train extra (00:51 ICT = 17:51:07 UTC Dec 21)
+    {"time": "2026-12-21T17:51:07Z", "lat": 18.164821, "lon": 99.869309, "ele": 222.3, "text": "", "event": "Manual Point"},
+    # Train extra (00:56 ICT = 17:56:34 UTC Dec 21)
+    {"time": "2026-12-21T17:56:34Z", "lat": 18.209515, "lon": 99.869715, "ele": 235.0, "text": "", "event": "Manual Point"},
+    # Train extra (00:58 ICT = 17:58:05 UTC Dec 21)
+    {"time": "2026-12-21T17:58:05Z", "lat": 18.219318, "lon": 99.877867, "ele": 238.6, "text": "", "event": "Manual Point"},
+    # Train extra (01:01 ICT = 18:01:22 UTC Dec 21)
+    {"time": "2026-12-21T18:01:22Z", "lat": 18.246069, "lon": 99.875507, "ele": 246.3, "text": "", "event": "Manual Point"},
+    # Train extra (01:03 ICT = 18:03:32 UTC Dec 21)
+    {"time": "2026-12-21T18:03:32Z", "lat": 18.263518, "lon": 99.879366, "ele": 251.4, "text": "", "event": "Manual Point"},
+    # Train extra (01:04 ICT = 18:04:42 UTC Dec 21)
+    {"time": "2026-12-21T18:04:42Z", "lat": 18.268309, "lon": 99.870720, "ele": 254.1, "text": "", "event": "Manual Point"},
+    # Train extra (01:06 ICT = 18:06:15 UTC Dec 21)
+    {"time": "2026-12-21T18:06:15Z", "lat": 18.278967, "lon": 99.863284, "ele": 257.7, "text": "", "event": "Manual Point"},
+    # Train extra (01:07 ICT = 18:07:44 UTC Dec 21)
+    {"time": "2026-12-21T18:07:44Z", "lat": 18.290505, "lon": 99.867145, "ele": 261.2, "text": "", "event": "Manual Point"},
     # 8k. Train sub-point 11 (01:09 ICT = 18:09:27 UTC Dec 21)
-    {"time": "2026-12-21T18:09:27Z", "lat": 18.299832, "lon": 99.857096, "ele": 265.0, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T18:13:02Z", "lat": 17.925858, "lon": 100.059380, "ele": 262.9, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T18:16:37Z", "lat": 17.943247, "lon": 100.054602, "ele": 260.8, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T18:20:12Z", "lat": 17.956517, "lon": 100.058450, "ele": 258.8, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T18:23:47Z", "lat": 17.999541, "lon": 99.983289, "ele": 256.7, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T18:27:22Z", "lat": 18.015536, "lon": 99.952427, "ele": 254.6, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T18:30:57Z", "lat": 18.033008, "lon": 99.941269, "ele": 252.5, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T18:34:32Z", "lat": 18.036279, "lon": 99.921118, "ele": 250.4, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T18:38:07Z", "lat": 18.059468, "lon": 99.918436, "ele": 248.3, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T18:41:42Z", "lat": 18.086477, "lon": 99.922675, "ele": 246.3, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T18:45:17Z", "lat": 18.122353, "lon": 99.850463, "ele": 244.2, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T18:48:51Z", "lat": 18.148106, "lon": 99.859011, "ele": 242.1, "text": "", "event": "Manual Point"},
+    {"time": "2026-12-21T18:09:21Z", "lat": 18.299832, "lon": 99.857096, "ele": 265.0, "text": "", "event": "Manual Point"},
+    # Train extra (01:11 ICT = 18:11:17 UTC Dec 21)
+    {"time": "2026-12-21T18:11:17Z", "lat": 18.303332, "lon": 99.840910, "ele": 263.8, "text": "", "event": "Manual Point"},
+    # Train extra (01:13 ICT = 18:13:23 UTC Dec 21)
+    {"time": "2026-12-21T18:13:23Z", "lat": 18.296814, "lon": 99.824039, "ele": 262.6, "text": "", "event": "Manual Point"},
+    # Train extra (01:16 ICT = 18:16:29 UTC Dec 21)
+    {"time": "2026-12-21T18:16:29Z", "lat": 18.277539, "lon": 99.806744, "ele": 260.7, "text": "", "event": "Manual Point"},
+    # Train extra (01:21 ICT = 18:21:26 UTC Dec 21)
+    {"time": "2026-12-21T18:21:26Z", "lat": 18.267088, "lon": 99.765428, "ele": 257.7, "text": "", "event": "Manual Point"},
+    # Train extra (01:27 ICT = 18:27:02 UTC Dec 21)
+    {"time": "2026-12-21T18:27:02Z", "lat": 18.266076, "lon": 99.717013, "ele": 254.3, "text": "", "event": "Manual Point"},
+    # Train extra (01:29 ICT = 18:29:29 UTC Dec 21)
+    {"time": "2026-12-21T18:29:29Z", "lat": 18.253980, "lon": 99.700166, "ele": 252.8, "text": "", "event": "Manual Point"},
+    # Train extra (01:30 ICT = 18:30:16 UTC Dec 21)
+    {"time": "2026-12-21T18:30:16Z", "lat": 18.253074, "lon": 99.693439, "ele": 252.3, "text": "", "event": "Manual Point"},
+    # Train extra (01:32 ICT = 18:32:48 UTC Dec 21)
+    {"time": "2026-12-21T18:32:48Z", "lat": 18.253584, "lon": 99.671649, "ele": 250.8, "text": "", "event": "Manual Point"},
+    # Train extra (01:42 ICT = 18:42:04 UTC Dec 21)
+    {"time": "2026-12-21T18:42:04Z", "lat": 18.235243, "lon": 99.594022, "ele": 245.2, "text": "", "event": "Manual Point"},
     # 8l. Train sub-point 12 (01:51 ICT = 18:51:06 UTC Dec 21)
-    {"time": "2026-12-21T18:51:06Z", "lat": 18.193382, "lon": 99.534401, "ele": 240.0, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T18:53:46Z", "lat": 18.164821, "lon": 99.869309, "ele": 251.3, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T18:56:26Z", "lat": 18.209515, "lon": 99.869715, "ele": 262.7, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T18:59:06Z", "lat": 18.219318, "lon": 99.877867, "ele": 274.0, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T19:01:46Z", "lat": 18.246069, "lon": 99.875507, "ele": 285.3, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T19:04:26Z", "lat": 18.263518, "lon": 99.879366, "ele": 296.7, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T19:07:06Z", "lat": 18.268309, "lon": 99.870720, "ele": 308.0, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T19:09:46Z", "lat": 18.278967, "lon": 99.863284, "ele": 319.3, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T19:12:26Z", "lat": 18.290505, "lon": 99.867145, "ele": 330.7, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T19:15:06Z", "lat": 18.303332, "lon": 99.840910, "ele": 342.0, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T19:17:46Z", "lat": 18.296814, "lon": 99.824039, "ele": 353.3, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T19:20:26Z", "lat": 18.277539, "lon": 99.806744, "ele": 364.7, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T19:23:06Z", "lat": 18.267088, "lon": 99.765428, "ele": 376.0, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T19:25:46Z", "lat": 18.266076, "lon": 99.717013, "ele": 387.3, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T19:28:26Z", "lat": 18.253980, "lon": 99.700166, "ele": 398.7, "text": "", "event": "Manual Point"},
+    {"time": "2026-12-21T18:50:39Z", "lat": 18.193382, "lon": 99.534401, "ele": 240.0, "text": "", "event": "Manual Point"},
+    # Train extra (02:03 ICT = 19:03:00 UTC Dec 21)
+    {"time": "2026-12-21T19:03:00Z", "lat": 18.277969, "lon": 99.475762, "ele": 292.3, "text": "", "event": "Manual Point"},
+    # Train extra (02:19 ICT = 19:19:02 UTC Dec 21)
+    {"time": "2026-12-21T19:19:02Z", "lat": 18.344095, "lon": 99.356113, "ele": 360.2, "text": "", "event": "Manual Point"},
+    # Train extra (02:23 ICT = 19:23:00 UTC Dec 21)
+    {"time": "2026-12-21T19:23:00Z", "lat": 18.367499, "lon": 99.332349, "ele": 377.0, "text": "", "event": "Manual Point"},
+    # Train extra (02:26 ICT = 19:26:11 UTC Dec 21)
+    {"time": "2026-12-21T19:26:11Z", "lat": 18.379610, "lon": 99.308007, "ele": 390.5, "text": "", "event": "Manual Point"},
+    # Train extra (02:29 ICT = 19:29:11 UTC Dec 21)
+    {"time": "2026-12-21T19:29:11Z", "lat": 18.364965, "lon": 99.287142, "ele": 403.2, "text": "", "event": "Manual Point"},
     # 8m. Train sub-point 13 (02:30 ICT = 19:30:06 UTC Dec 21)
-    {"time": "2026-12-21T19:30:06Z", "lat": 18.370985, "lon": 99.274784, "ele": 410.0, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T19:34:57Z", "lat": 18.253074, "lon": 99.693439, "ele": 451.3, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T19:39:48Z", "lat": 18.253584, "lon": 99.671649, "ele": 492.5, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T19:44:39Z", "lat": 18.235243, "lon": 99.594022, "ele": 533.8, "text": "", "event": "Manual Point"},
+    {"time": "2026-12-21T19:30:47Z", "lat": 18.370985, "lon": 99.274784, "ele": 410.0, "text": "", "event": "Manual Point"},
+    # Train extra (02:35 ICT = 19:35:12 UTC Dec 21)
+    {"time": "2026-12-21T19:35:12Z", "lat": 18.405090, "lon": 99.261940, "ele": 448.6, "text": "", "event": "Manual Point"},
+    # Train extra (02:38 ICT = 19:38:20 UTC Dec 21)
+    {"time": "2026-12-21T19:38:20Z", "lat": 18.430254, "lon": 99.267184, "ele": 476.0, "text": "", "event": "Manual Point"},
+    # Train extra (02:43 ICT = 19:43:28 UTC Dec 21)
+    {"time": "2026-12-21T19:43:28Z", "lat": 18.472226, "lon": 99.264499, "ele": 520.9, "text": "", "event": "Manual Point"},
+    # Train extra (02:47 ICT = 19:47:27 UTC Dec 21)
+    {"time": "2026-12-21T19:47:27Z", "lat": 18.504863, "lon": 99.265688, "ele": 555.7, "text": "", "event": "Manual Point"},
     # 8n. Train sub-point 14 (02:49 ICT = 19:49:30 UTC Dec 21)
-    {"time": "2026-12-21T19:49:30Z", "lat": 18.521130, "lon": 99.257432, "ele": 575.0, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T19:51:53Z", "lat": 18.277969, "lon": 99.475762, "ele": 549.5, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T19:54:16Z", "lat": 18.344095, "lon": 99.356113, "ele": 524.1, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T19:56:40Z", "lat": 18.367499, "lon": 99.332349, "ele": 498.6, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T19:59:03Z", "lat": 18.379610, "lon": 99.308007, "ele": 473.2, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T20:01:26Z", "lat": 18.364965, "lon": 99.287142, "ele": 447.7, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T20:03:49Z", "lat": 18.405090, "lon": 99.261940, "ele": 422.3, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T20:06:13Z", "lat": 18.430254, "lon": 99.267184, "ele": 396.8, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T20:08:36Z", "lat": 18.472226, "lon": 99.264499, "ele": 371.4, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T20:10:59Z", "lat": 18.504863, "lon": 99.265688, "ele": 345.9, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T20:13:22Z", "lat": 18.513200, "lon": 99.242205, "ele": 320.5, "text": "", "event": "Manual Point"},
+    {"time": "2026-12-21T19:49:39Z", "lat": 18.521130, "lon": 99.257432, "ele": 575.0, "text": "", "event": "Manual Point"},
+    # Train extra (02:51 ICT = 19:51:40 UTC Dec 21)
+    {"time": "2026-12-21T19:51:40Z", "lat": 18.513200, "lon": 99.242205, "ele": 553.7, "text": "", "event": "Manual Point"},
+    # Train extra (02:53 ICT = 19:53:50 UTC Dec 21)
+    {"time": "2026-12-21T19:53:50Z", "lat": 18.513444, "lon": 99.223411, "ele": 530.7, "text": "", "event": "Manual Point"},
+    # Train extra (02:55 ICT = 19:55:50 UTC Dec 21)
+    {"time": "2026-12-21T19:55:50Z", "lat": 18.508305, "lon": 99.206961, "ele": 509.5, "text": "", "event": "Manual Point"},
+    # Train extra (03:00 ICT = 20:00:35 UTC Dec 21)
+    {"time": "2026-12-21T20:00:35Z", "lat": 18.479764, "lon": 99.178998, "ele": 459.1, "text": "", "event": "Manual Point"},
+    # Train extra (03:07 ICT = 20:07:06 UTC Dec 21)
+    {"time": "2026-12-21T20:07:06Z", "lat": 18.456681, "lon": 99.128203, "ele": 390.1, "text": "", "event": "Manual Point"},
+    # Train extra (03:12 ICT = 20:12:00 UTC Dec 21)
+    {"time": "2026-12-21T20:12:00Z", "lat": 18.455433, "lon": 99.085909, "ele": 338.3, "text": "", "event": "Manual Point"},
     # 8o. Train sub-point 15 (03:16 ICT = 20:16:19 UTC Dec 21)
-    {"time": "2026-12-21T20:16:19Z", "lat": 18.445016, "lon": 99.052355, "ele": 295.0, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T20:19:01Z", "lat": 18.513444, "lon": 99.223411, "ele": 295.8, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T20:21:44Z", "lat": 18.508305, "lon": 99.206961, "ele": 296.6, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T20:24:26Z", "lat": 18.479764, "lon": 99.178998, "ele": 297.4, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T20:27:09Z", "lat": 18.456681, "lon": 99.128203, "ele": 298.3, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T20:29:51Z", "lat": 18.455433, "lon": 99.085909, "ele": 299.1, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T20:32:34Z", "lat": 18.476898, "lon": 99.059108, "ele": 299.9, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T20:35:16Z", "lat": 18.501428, "lon": 99.059388, "ele": 300.7, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T20:37:59Z", "lat": 18.517319, "lon": 99.052147, "ele": 301.5, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T20:40:41Z", "lat": 18.532111, "lon": 99.051593, "ele": 302.3, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T20:43:24Z", "lat": 18.556415, "lon": 99.045046, "ele": 303.1, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T20:46:06Z", "lat": 18.581231, "lon": 99.022165, "ele": 303.9, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T20:48:49Z", "lat": 18.599419, "lon": 99.021271, "ele": 304.8, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T20:51:31Z", "lat": 18.630502, "lon": 99.040317, "ele": 305.6, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T20:54:14Z", "lat": 18.648659, "lon": 99.044586, "ele": 306.4, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T20:56:56Z", "lat": 18.701213, "lon": 99.045454, "ele": 307.2, "text": "", "event": "Manual Point"},
-    {"time": "2026-12-21T20:58:28Z", "lat": 18.767879, "lon": 99.017209, "ele": 307.6, "text": "", "event": "Manual Point"},
+    {"time": "2026-12-21T20:16:05Z", "lat": 18.445016, "lon": 99.052355, "ele": 295.0, "text": "", "event": "Manual Point"},
+    # Train extra (03:20 ICT = 20:20:03 UTC Dec 21)
+    {"time": "2026-12-21T20:20:03Z", "lat": 18.476898, "lon": 99.059108, "ele": 296.2, "text": "", "event": "Manual Point"},
+    # Train extra (03:23 ICT = 20:23:02 UTC Dec 21)
+    {"time": "2026-12-21T20:23:02Z", "lat": 18.501428, "lon": 99.059388, "ele": 297.1, "text": "", "event": "Manual Point"},
+    # Train extra (03:25 ICT = 20:25:09 UTC Dec 21)
+    {"time": "2026-12-21T20:25:09Z", "lat": 18.517319, "lon": 99.052147, "ele": 297.7, "text": "", "event": "Manual Point"},
+    # Train extra (03:26 ICT = 20:26:57 UTC Dec 21)
+    {"time": "2026-12-21T20:26:57Z", "lat": 18.532111, "lon": 99.051593, "ele": 298.2, "text": "", "event": "Manual Point"},
+    # Train extra (03:30 ICT = 20:30:01 UTC Dec 21)
+    {"time": "2026-12-21T20:30:01Z", "lat": 18.556415, "lon": 99.045046, "ele": 299.1, "text": "", "event": "Manual Point"},
+    # Train extra (03:34 ICT = 20:34:02 UTC Dec 21)
+    {"time": "2026-12-21T20:34:02Z", "lat": 18.581231, "lon": 99.022165, "ele": 300.3, "text": "", "event": "Manual Point"},
+    # Train extra (03:36 ICT = 20:36:15 UTC Dec 21)
+    {"time": "2026-12-21T20:36:15Z", "lat": 18.599419, "lon": 99.021271, "ele": 301.0, "text": "", "event": "Manual Point"},
+    # Train extra (03:40 ICT = 20:40:39 UTC Dec 21)
+    {"time": "2026-12-21T20:40:39Z", "lat": 18.630502, "lon": 99.040317, "ele": 302.3, "text": "", "event": "Manual Point"},
+    # Train extra (03:42 ICT = 20:42:55 UTC Dec 21)
+    {"time": "2026-12-21T20:42:55Z", "lat": 18.648659, "lon": 99.044586, "ele": 302.9, "text": "", "event": "Manual Point"},
+    # Train extra (03:49 ICT = 20:49:19 UTC Dec 21)
+    {"time": "2026-12-21T20:49:19Z", "lat": 18.701213, "lon": 99.045454, "ele": 304.8, "text": "", "event": "Manual Point"},
+    # Train extra (03:58 ICT = 20:58:05 UTC Dec 21)
+    {"time": "2026-12-21T20:58:05Z", "lat": 18.767879, "lon": 99.017209, "ele": 307.4, "text": "", "event": "Manual Point"},
+    # 9. Arrived Chiang Mai Train Station (04:00 ICT = 21:00 UTC Dec 21)
+    {"time": "2026-12-21T21:00:00Z", "lat": 18.783600, "lon": 99.016900, "ele": 308.0, "text": "", "event": "Manual Point"},
     
     # 9. Arrived Chiang Mai Train Station (04:00 ICT = 21:00 UTC Dec 21)
     {"time": "2026-12-21T21:00:00Z", "lat": 18.783600, "lon": 99.016900, "ele": 308.0, "text": "", "event": "Manual Point"},
