@@ -93,41 +93,45 @@ MANUAL_POINTS = [
     {"time": "2026-12-21T01:06:40Z", "lat": 12.945354, "lon": 100.904629, "ele": 15.0, "text": "", "event": "Manual Point"},
     # 6b. Sub-point 2 (08:11 ICT = 01:11:04 UTC Dec 21)
     {"time": "2026-12-21T01:11:04Z", "lat": 12.949729, "lon": 100.936595, "ele": 22.5, "text": "", "event": "Manual Point"},
-    # 6c. Sub-point 3 (08:15 ICT = 01:15:29 UTC Dec 21)
+    # 6c. Sub-point 3 (08:13 ICT = 01:13:16 UTC Dec 21)
+    {"time": "2026-12-21T01:13:16Z", "lat": 12.952209, "lon": 100.967990, "ele": 26.3, "text": "", "event": "Manual Point"},
+    # 6d. Sub-point 4 (08:15 ICT = 01:15:29 UTC Dec 21)
     {"time": "2026-12-21T01:15:29Z", "lat": 12.965752, "lon": 100.979663, "ele": 30.0, "text": "", "event": "Manual Point"},
-    # 6d. Sub-point 4 (08:27 ICT = 01:27:40 UTC Dec 21)
+    # 6e. Sub-point 5 (08:21 ICT = 01:21:34 UTC Dec 21)
+    {"time": "2026-12-21T01:21:34Z", "lat": 13.010550, "lon": 100.996010, "ele": 31.7, "text": "", "event": "Manual Point"},
+    # 6f. Sub-point 6 (08:27 ICT = 01:27:40 UTC Dec 21)
     {"time": "2026-12-21T01:27:40Z", "lat": 13.071236, "lon": 100.994345, "ele": 33.4, "text": "", "event": "Manual Point"},
-    # 6e. Sub-point 5 (08:33 ICT = 01:33:16 UTC Dec 21)
+    # 6g. Sub-point 7 (08:33 ICT = 01:33:16 UTC Dec 21)
     {"time": "2026-12-21T01:33:16Z", "lat": 13.118858, "lon": 100.984000, "ele": 35.0, "text": "", "event": "Manual Point"},
-    # 6f. Sub-point 6 (08:37 ICT = 01:37:12 UTC Dec 21)
+    # 6h. Sub-point 8 (08:37 ICT = 01:37:12 UTC Dec 21)
     {"time": "2026-12-21T01:37:12Z", "lat": 13.152776, "lon": 100.985671, "ele": 32.2, "text": "", "event": "Manual Point"},
-    # 6g. Sub-point 7 (08:44 ICT = 01:44:31 UTC Dec 21)
+    # 6i. Sub-point 9 (08:44 ICT = 01:44:31 UTC Dec 21)
     {"time": "2026-12-21T01:44:31Z", "lat": 13.215741, "lon": 101.005888, "ele": 27.0, "text": "", "event": "Manual Point"},
-    # 6h. Sub-point 8 (08:49 ICT = 01:49:44 UTC Dec 21)
+    # 6j. Sub-point 10 (08:49 ICT = 01:49:44 UTC Dec 21)
     {"time": "2026-12-21T01:49:44Z", "lat": 13.260708, "lon": 100.989719, "ele": 23.3, "text": "", "event": "Manual Point"},
-    # 6i. Sub-point 9 (08:54 ICT = 01:54:27 UTC Dec 21)
+    # 6k. Sub-point 11 (08:54 ICT = 01:54:27 UTC Dec 21)
     {"time": "2026-12-21T01:54:27Z", "lat": 13.300834, "lon": 100.996624, "ele": 20.0, "text": "", "event": "Manual Point"},
-    # 6j. Sub-point 10 (09:00 ICT = 02:00:05 UTC Dec 21)
+    # 6l. Sub-point 12 (09:00 ICT = 02:00:05 UTC Dec 21)
     {"time": "2026-12-21T02:00:05Z", "lat": 13.347802, "lon": 101.030132, "ele": 17.6, "text": "", "event": "Manual Point"},
-    # 6k. Sub-point 11 (09:06 ICT = 02:06:06 UTC Dec 21)
+    # 6m. Sub-point 13 (09:06 ICT = 02:06:06 UTC Dec 21)
     {"time": "2026-12-21T02:06:06Z", "lat": 13.398636, "lon": 101.047166, "ele": 15.0, "text": "", "event": "Manual Point"},
-    # 6l. Sub-point 12 (09:17 ICT = 02:17:47 UTC Dec 21)
+    # 6n. Sub-point 14 (09:17 ICT = 02:17:47 UTC Dec 21)
     {"time": "2026-12-21T02:17:47Z", "lat": 13.495732, "lon": 101.046996, "ele": 10.0, "text": "", "event": "Manual Point"},
-    # 6m. Sub-point 13 (09:32 ICT = 02:32:47 UTC Dec 21)
+    # 6o. Sub-point 15 (09:32 ICT = 02:32:47 UTC Dec 21)
     {"time": "2026-12-21T02:32:47Z", "lat": 13.595013, "lon": 100.962036, "ele": 6.0, "text": "", "event": "Manual Point"},
-    # 6n. Sub-point 14 (09:49 ICT = 02:49:44 UTC Dec 21)
+    # 6p. Sub-point 16 (09:49 ICT = 02:49:44 UTC Dec 21)
     {"time": "2026-12-21T02:49:44Z", "lat": 13.675484, "lon": 100.836697, "ele": 4.0, "text": "", "event": "Manual Point"},
-    # 6o. Sub-point 15 (09:57 ICT = 02:57:22 UTC Dec 21)
+    # 6q. Sub-point 17 (09:57 ICT = 02:57:22 UTC Dec 21)
     {"time": "2026-12-21T02:57:22Z", "lat": 13.733913, "lon": 100.805716, "ele": 4.0, "text": "", "event": "Manual Point"},
-    # 6p. Sub-point 16 (10:05 ICT = 03:05:25 UTC Dec 21)
+    # 6r. Sub-point 18 (10:05 ICT = 03:05:25 UTC Dec 21)
     {"time": "2026-12-21T03:05:25Z", "lat": 13.729782, "lon": 100.734289, "ele": 4.4, "text": "", "event": "Manual Point"},
-    # 6q. Sub-point 17 (10:22 ICT = 03:22:45 UTC Dec 21)
+    # 6s. Sub-point 19 (10:22 ICT = 03:22:45 UTC Dec 21)
     {"time": "2026-12-21T03:22:45Z", "lat": 13.742973, "lon": 100.613085, "ele": 5.0, "text": "", "event": "Manual Point"},
-    # 6r. Sub-point 18 (10:24 ICT = 03:24:35 UTC Dec 21)
+    # 6t. Sub-point 20 (10:24 ICT = 03:24:35 UTC Dec 21)
     {"time": "2026-12-21T03:24:35Z", "lat": 13.754843, "lon": 100.580762, "ele": 4.7, "text": "", "event": "Manual Point"},
-    # 6s. Sub-point 19 (10:26 ICT = 03:26:25 UTC Dec 21)
+    # 6u. Sub-point 21 (10:26 ICT = 03:26:25 UTC Dec 21)
     {"time": "2026-12-21T03:26:25Z", "lat": 13.757744, "lon": 100.548776, "ele": 4.4, "text": "", "event": "Manual Point"},
-    # 6t. Sub-point 20 (10:28 ICT = 03:28:15 UTC Dec 21)
+    # 6v. Sub-point 22 (10:28 ICT = 03:28:15 UTC Dec 21)
     {"time": "2026-12-21T03:28:15Z", "lat": 13.756337, "lon": 100.523437, "ele": 4.1, "text": "", "event": "Manual Point"},
     # 7. Arrived Bangkok Train Station (Hua Lamphong) (10:30 ICT = 03:30 UTC Dec 21)
     {"time": "2026-12-21T03:30:00Z", "lat": 13.739446, "lon": 100.516775, "ele": 4.0, "text": "", "event": "Manual Point"},
