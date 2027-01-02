@@ -325,30 +325,30 @@ MANUAL_POINTS = [
     {"time": "2026-12-21T20:16:07Z", "lat": 18.456681, "lon": 99.128203, "ele": 422.4, "text": "", "event": "Manual Point"},
     # 8.90 Train sub-point 90 (03:21 ICT = 20:21:02 UTC Dec 21)
     {"time": "2026-12-21T20:21:02Z", "lat": 18.455433, "lon": 99.085909, "ele": 379.2, "text": "", "event": "Manual Point"},
-    # 8.91 Train sub-point 91 (03:25 ICT = 20:25:05 UTC Dec 21)
+    # 8.91 Train sub-point 91 (03:23 ICT = 20:23:10 UTC Dec 21)
+    {"time": "2026-12-21T20:23:10Z", "lat": 18.445016, "lon": 99.052355, "ele": 295.0, "text": "", "event": "Manual Point"},
+    # 8.92 Train sub-point 92 (03:25 ICT = 20:25:05 UTC Dec 21)
     {"time": "2026-12-21T20:25:05Z", "lat": 18.476898, "lon": 99.059108, "ele": 343.7, "text": "", "event": "Manual Point"},
-    # 8.92 Train sub-point 92 (03:28 ICT = 20:28:06 UTC Dec 21)
+    # 8.93 Train sub-point 93 (03:28 ICT = 20:28:06 UTC Dec 21)
     {"time": "2026-12-21T20:28:06Z", "lat": 18.501428, "lon": 99.059388, "ele": 317.4, "text": "", "event": "Manual Point"},
-    # 8.93 Train sub-point 93 (03:30 ICT = 20:30:13 UTC Dec 21)
+    # 8.94 Train sub-point 94 (03:30 ICT = 20:30:13 UTC Dec 21)
     {"time": "2026-12-21T20:30:13Z", "lat": 18.517319, "lon": 99.052147, "ele": 298.7, "text": "", "event": "Manual Point"},
-    # 8.94 Train sub-point 94 (03:31 ICT = 20:31:59 UTC Dec 21)
+    # 8.95 Train sub-point 95 (03:31 ICT = 20:31:59 UTC Dec 21)
     {"time": "2026-12-21T20:31:59Z", "lat": 18.532111, "lon": 99.051593, "ele": 295.3, "text": "", "event": "Manual Point"},
-    # 8.95 Train sub-point 95 (03:35 ICT = 20:35:04 UTC Dec 21)
+    # 8.96 Train sub-point 96 (03:35 ICT = 20:35:04 UTC Dec 21)
     {"time": "2026-12-21T20:35:04Z", "lat": 18.556415, "lon": 99.045046, "ele": 296.5, "text": "", "event": "Manual Point"},
-    # 8.96 Train sub-point 96 (03:39 ICT = 20:39:05 UTC Dec 21)
+    # 8.97 Train sub-point 97 (03:39 ICT = 20:39:05 UTC Dec 21)
     {"time": "2026-12-21T20:39:05Z", "lat": 18.581231, "lon": 99.022165, "ele": 298.1, "text": "", "event": "Manual Point"},
-    # 8.97 Train sub-point 97 (03:41 ICT = 20:41:17 UTC Dec 21)
+    # 8.98 Train sub-point 98 (03:41 ICT = 20:41:17 UTC Dec 21)
     {"time": "2026-12-21T20:41:17Z", "lat": 18.599419, "lon": 99.021271, "ele": 298.9, "text": "", "event": "Manual Point"},
-    # 8.98 Train sub-point 98 (03:45 ICT = 20:45:43 UTC Dec 21)
+    # 8.99 Train sub-point 99 (03:45 ICT = 20:45:43 UTC Dec 21)
     {"time": "2026-12-21T20:45:43Z", "lat": 18.630502, "lon": 99.040317, "ele": 300.7, "text": "", "event": "Manual Point"},
-    # 8.99 Train sub-point 99 (03:47 ICT = 20:47:59 UTC Dec 21)
+    # 8.100 Train sub-point 100 (03:47 ICT = 20:47:59 UTC Dec 21)
     {"time": "2026-12-21T20:47:59Z", "lat": 18.648659, "lon": 99.044586, "ele": 301.5, "text": "", "event": "Manual Point"},
-    # 8.100 Train sub-point 100 (03:54 ICT = 20:54:24 UTC Dec 21)
+    # 8.101 Train sub-point 101 (03:54 ICT = 20:54:24 UTC Dec 21)
     {"time": "2026-12-21T20:54:24Z", "lat": 18.701213, "lon": 99.045454, "ele": 304.1, "text": "", "event": "Manual Point"},
-    # 8.101 Train sub-point 101 (04:03 ICT = 21:03:20 UTC Dec 21)
-    {"time": "2026-12-21T21:03:20Z", "lat": 18.767879, "lon": 99.017209, "ele": 307.6, "text": "", "event": "Manual Point"},
-    # 8.102 Train sub-point 102 (04:04 ICT = 21:04:41 UTC Dec 21)
-    {"time": "2026-12-21T21:04:41Z", "lat": 18.445016, "lon": 99.052355, "ele": 295.0, "text": "", "event": "Manual Point"},
+    # 8.102 Train sub-point 102 (03:58 ICT = 20:58:40 UTC Dec 21)
+    {"time": "2026-12-21T20:58:40Z", "lat": 18.767879, "lon": 99.017209, "ele": 307.6, "text": "", "event": "Manual Point"},
 
     # 9. Arrived Chiang Mai Train Station (04:00 ICT = 21:00 UTC Dec 21)
     {"time": "2026-12-21T21:00:00Z", "lat": 18.783600, "lon": 99.016900, "ele": 308.0, "text": "", "event": "Manual Point"},
