@@ -50,7 +50,7 @@ def haversine_km(lat1, lon1, lat2, lon2):
 def parse_iso(ts):
   return datetime.fromisoformat(ts.replace("Z", "+00:00"))
 
-def check_override(lat1, lon1, lat2, lon2, hrs=0.0):
+def check_override(lat1, lon1, lat2, lon2, hrs=0.0, t1="", t2=""):
   # Match any daytime river segment from Tha Ton pier (lon >= 99.36287) to Chiang Rai pier (lon <= 99.60720)
   if (
       hrs < MIN_STOP_HOURS
@@ -62,6 +62,10 @@ def check_override(lat1, lon1, lat2, lon2, hrs=0.0):
     return "boat", "⛴️", "Boat"
 
   for ov in MANUAL_OVERRIDES:
+    if "t1" in ov and "t2" in ov:
+      if t1 and t2 and ov["t1"] <= t1 and t2 <= ov["t2"]:
+        return ov["mode"], ov["emoji"], ov["label"]
+      continue
     rad = ov.get("rad", 15.0)
     if (
         haversine_km(lat1, lon1, ov["p1"][0], ov["p1"][1]) < rad
@@ -306,12 +310,9 @@ for i in range(1, len(clean_points)):
     hrs = (curr["dt"] - prev["dt"]).total_seconds() / 3600.0
   speed = (seg_km / hrs) if hrs > 0 else 0.0
 
-  override = check_override(
-      prev["lat"], prev["lon"], curr["lat"], curr["lon"], hrs
-  )
-  over_water = is_open_water_crossing(
-      prev["lat"], prev["lon"], curr["lat"], curr["lon"], seg_km, speed
-  )
+  override = check_override(prev["lat"], prev["lon"], curr["lat"], curr["lon"], hrs, prev["time"], curr["time"])
+    
+  over_water = is_open_water_crossing(prev["lat"], prev["lon"], curr["lat"], curr["lon"], seg_km, speed)
 
   is_train_leg = (not over_water) and (seg_km > 15.0 and speed > 115.0)
   is_car_leg = (not is_train_leg) and (
