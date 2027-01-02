@@ -75,18 +75,24 @@ NAMPHE_VIENGPHOUKHA_VIA = [
 MANUAL_POINTS = [
     # 0. Trip Start at Wellington Airport (04:00 NZDT Nov 22 = 15:00 UTC Nov 21)
     {"time": "2026-11-21T15:00:00Z", "lat": -41.3268, "lon": 174.8069, "ele": 13.0, "text": "", "event": "Trip Start - Wellington Airport"},
+    
     # 1. Left Adelaide accommodation (06:10 ACDT = 19:40 UTC Dec 14)
     {"time": "2026-12-14T19:40:00Z", "lat": -34.926288, "lon": 138.595276, "ele": 40.0, "text": "", "event": "Manual Point"},
+    
     # 2. Arrived Adelaide Airport (06:30 ACDT = 20:00 UTC Dec 14) & Departed 4h later (10:30 ACDT = 00:00 UTC Dec 15)
     {"time": "2026-12-14T20:00:00Z", "lat": -34.9450, "lon": 138.5306, "ele": 6.0, "text": "", "event": "Manual Point"},
     {"time": "2026-12-15T00:00:00Z", "lat": -34.9450, "lon": 138.5306, "ele": 6.0, "text": "", "event": "Manual Point"},
+    
     # 3. Layover at Kuala Lumpur International Airport (17:30 MYT = 09:30 UTC Dec 15, depart 12:30 UTC)
     {"time": "2026-12-15T09:30:00Z", "lat": 2.7456, "lon": 101.7099, "ele": 21.0, "text": "", "event": "Manual Point"},
     {"time": "2026-12-15T12:30:00Z", "lat": 2.7456, "lon": 101.7099, "ele": 21.0, "text": "", "event": "Manual Point"},
+    
     # 4. Arrived Suvarnabhumi Airport Bangkok (21:30 ICT = 14:30 UTC Dec 15)
     {"time": "2026-12-15T14:30:00Z", "lat": 13.6900, "lon": 100.7501, "ele": 2.0, "text": "", "event": "Manual Point"},
+    
     # 5. Arrived Grand BS Airport Hotel Suvarnabhumi via taxi (22:30 ICT = 15:30 UTC Dec 15)
     {"time": "2026-12-15T15:30:00Z", "lat": 13.7222, "lon": 100.7525, "ele": 3.0, "text": "", "event": "Manual Point"},
+    
     # 6. Departed Jomtien via taxi (08:00 ICT = 01:00 UTC Dec 21)
     {"time": "2026-12-21T01:00:00Z", "lat": 12.891722, "lon": 100.883833, "ele": 5.0, "text": "", "event": "Manual Point"},
     # 6a. Sub-point 1 (08:06 ICT = 01:06:40 UTC Dec 21)
@@ -133,8 +139,10 @@ MANUAL_POINTS = [
     {"time": "2026-12-21T03:26:25Z", "lat": 13.757744, "lon": 100.548776, "ele": 4.4, "text": "", "event": "Manual Point"},
     # 6v. Sub-point 22 (10:28 ICT = 03:28:15 UTC Dec 21)
     {"time": "2026-12-21T03:28:15Z", "lat": 13.756337, "lon": 100.523437, "ele": 4.1, "text": "", "event": "Manual Point"},
+    
     # 7. Arrived Bangkok Train Station (Hua Lamphong) (10:30 ICT = 03:30 UTC Dec 21)
     {"time": "2026-12-21T03:30:00Z", "lat": 13.739446, "lon": 100.516775, "ele": 4.0, "text": "", "event": "Manual Point"},
+    
     # 8. Departed Bangkok Train Station (Hua Lamphong) on train (14:30 ICT = 07:30 UTC Dec 21)
     {"time": "2026-12-21T07:30:00Z", "lat": 13.739446, "lon": 100.516775, "ele": 4.0, "text": "", "event": "Manual Point"},
     # 8a. Train sub-point 1 (14:57 ICT = 07:57:46 UTC Dec 21)
@@ -254,66 +262,72 @@ MANUAL_POINTS = [
     {"time": "2026-12-21T20:54:14Z", "lat": 18.648659, "lon": 99.044586, "ele": 306.4, "text": "", "event": "Manual Point"},
     {"time": "2026-12-21T20:56:56Z", "lat": 18.701213, "lon": 99.045454, "ele": 307.2, "text": "", "event": "Manual Point"},
     {"time": "2026-12-21T20:58:28Z", "lat": 18.767879, "lon": 99.017209, "ele": 307.6, "text": "", "event": "Manual Point"},
+    
     # 9. Arrived Chiang Mai Train Station (04:00 ICT = 21:00 UTC Dec 21)
     {"time": "2026-12-21T21:00:00Z", "lat": 18.783600, "lon": 99.016900, "ele": 308.0, "text": "", "event": "Manual Point"},
     # 9b. Departed Chiang Mai Train Station by bike (13:45 ICT = 06:45 UTC Dec 22)
     {"time": "2026-12-22T06:45:00Z", "lat": 18.7836, "lon": 99.0169, "ele": 308.0, "text": "", "event": "Manual Point"},
+    
     # 10. Checked in at Chiang Mai accommodation (14:00 ICT = 07:00 UTC Dec 22)
     {"time": "2026-12-22T07:00:00Z", "lat": 18.793861, "lon": 98.993083, "ele": 311.0, "text": "", "event": "Manual Point"},
+    
     # 11. Departed Tha Ton pier on Kok River boat (26 Dec 13:43:45 NZDT = 00:43:45 UTC)
     {"time": "2026-12-26T00:43:45Z", "lat": 20.061131, "lon": 99.362883, "ele": 455.0, "text": "", "event": "Manual Point"},
-    # 12a. Laos Guide 1 (11:37 ICT = 2026-12-31T04:37:28Z Dec 31)
+    
+    # 12. Laos Guide 1 (11:37 ICT = 2026-12-31T04:37:28Z Dec 31)
     {"time": "2026-12-31T04:37:28Z", "lat": 20.373245, "lon": 100.782331, "ele": 664.1, "text": "", "event": "Manual Point"},
-    # 12b. Laos Guide 1 (12:08 ICT = 2026-12-31T05:08:23Z Dec 31)
+    # 12a. Laos Guide 1 (12:08 ICT = 2026-12-31T05:08:23Z Dec 31)
     {"time": "2026-12-31T05:08:23Z", "lat": 20.382249, "lon": 100.809042, "ele": 699.3, "text": "", "event": "Manual Point"},
-    # 12c. Laos Guide 1 (12:16 ICT = 2026-12-31T05:16:04Z Dec 31)
+    # 12b. Laos Guide 1 (12:16 ICT = 2026-12-31T05:16:04Z Dec 31)
     {"time": "2026-12-31T05:16:04Z", "lat": 20.387778, "lon": 100.812857, "ele": 708.1, "text": "", "event": "Manual Point"},
-    # 12d. Laos Guide 1 (12:33 ICT = 2026-12-31T05:33:22Z Dec 31)
+    # 12c. Laos Guide 1 (12:33 ICT = 2026-12-31T05:33:22Z Dec 31)
     {"time": "2026-12-31T05:33:22Z", "lat": 20.392658, "lon": 100.827775, "ele": 727.7, "text": "", "event": "Manual Point"},
-    # 12e. Laos Guide 1 (12:47 ICT = 2026-12-31T05:47:06Z Dec 31)
+    # 12d. Laos Guide 1 (12:47 ICT = 2026-12-31T05:47:06Z Dec 31)
     {"time": "2026-12-31T05:47:06Z", "lat": 20.401221, "lon": 100.836795, "ele": 743.4, "text": "", "event": "Manual Point"},
-    # 12f. Laos Guide 1 (13:04 ICT = 2026-12-31T06:04:22Z Dec 31)
+    # 12e. Laos Guide 1 (13:04 ICT = 2026-12-31T06:04:22Z Dec 31)
     {"time": "2026-12-31T06:04:22Z", "lat": 20.406965, "lon": 100.851484, "ele": 763.1, "text": "", "event": "Manual Point"},
-    # 12g. Laos Guide 1 (13:13 ICT = 2026-12-31T06:13:58Z Dec 31)
+    # 12f. Laos Guide 1 (13:13 ICT = 2026-12-31T06:13:58Z Dec 31)
     {"time": "2026-12-31T06:13:58Z", "lat": 20.415203, "lon": 100.851947, "ele": 774.0, "text": "", "event": "Manual Point"},
-    # 12h. Laos Guide 1 (13:23 ICT = 2026-12-31T06:23:46Z Dec 31)
+    # 12g. Laos Guide 1 (13:23 ICT = 2026-12-31T06:23:46Z Dec 31)
     {"time": "2026-12-31T06:23:46Z", "lat": 20.418345, "lon": 100.860275, "ele": 785.1, "text": "", "event": "Manual Point"},
-    # 12i. Laos Guide 1 (13:27 ICT = 2026-12-31T06:27:49Z Dec 31)
+    # 12h. Laos Guide 1 (13:27 ICT = 2026-12-31T06:27:49Z Dec 31)
     {"time": "2026-12-31T06:27:49Z", "lat": 20.417044, "lon": 100.863745, "ele": 789.8, "text": "", "event": "Manual Point"},
-    # 12j. Laos Guide 1 (13:40 ICT = 2026-12-31T06:40:28Z Dec 31)
+    # 12i. Laos Guide 1 (13:40 ICT = 2026-12-31T06:40:28Z Dec 31)
     {"time": "2026-12-31T06:40:28Z", "lat": 20.427015, "lon": 100.868489, "ele": 804.2, "text": "", "event": "Manual Point"},
-    # 12k. Laos Guide 1 (13:50 ICT = 2026-12-31T06:50:11Z Dec 31)
+    # 12j. Laos Guide 1 (13:50 ICT = 2026-12-31T06:50:11Z Dec 31)
     {"time": "2026-12-31T06:50:11Z", "lat": 20.432976, "lon": 100.874622, "ele": 815.2, "text": "", "event": "Manual Point"},
-    # 12l. Laos Guide 1 (14:02 ICT = 2026-12-31T07:02:06Z Dec 31)
+    # 12k. Laos Guide 1 (14:02 ICT = 2026-12-31T07:02:06Z Dec 31)
     {"time": "2026-12-31T07:02:06Z", "lat": 20.433081, "lon": 100.885611, "ele": 828.8, "text": "", "event": "Manual Point"},
-    # 12m. Laos Guide 1 (14:15 ICT = 2026-12-31T07:15:30Z Dec 31)
+    # 12l. Laos Guide 1 (14:15 ICT = 2026-12-31T07:15:30Z Dec 31)
     {"time": "2026-12-31T07:15:30Z", "lat": 20.441533, "lon": 100.894059, "ele": 844.1, "text": "", "event": "Manual Point"},
-    # 12n. Laos Guide 1 (14:29 ICT = 2026-12-31T07:29:03Z Dec 31)
+    # 12m. Laos Guide 1 (14:29 ICT = 2026-12-31T07:29:03Z Dec 31)
     {"time": "2026-12-31T07:29:03Z", "lat": 20.450527, "lon": 100.901930, "ele": 859.5, "text": "", "event": "Manual Point"},
-    # 12o. Laos Guide 1 (14:39 ICT = 2026-12-31T07:39:37Z Dec 31)
+    # 12n. Laos Guide 1 (14:39 ICT = 2026-12-31T07:39:37Z Dec 31)
     {"time": "2026-12-31T07:39:37Z", "lat": 20.459308, "lon": 100.899389, "ele": 871.6, "text": "", "event": "Manual Point"},
-    # 12p. Laos Guide 1 (14:49 ICT = 2026-12-31T07:49:44Z Dec 31)
+    # 12o. Laos Guide 1 (14:49 ICT = 2026-12-31T07:49:44Z Dec 31)
     {"time": "2026-12-31T07:49:44Z", "lat": 20.466352, "lon": 100.904946, "ele": 883.1, "text": "", "event": "Manual Point"},
-    # 12q. Laos Guide 1 (15:00 ICT = 2026-12-31T08:00:11Z Dec 31)
+    # 12p. Laos Guide 1 (15:00 ICT = 2026-12-31T08:00:11Z Dec 31)
     {"time": "2026-12-31T08:00:11Z", "lat": 20.475241, "lon": 100.904025, "ele": 894.9, "text": "", "event": "Manual Point"},
-    # 12r. Laos Guide 1 (15:23 ICT = 2026-12-31T08:23:49Z Dec 31)
+    # 12q. Laos Guide 1 (15:23 ICT = 2026-12-31T08:23:49Z Dec 31)
     {"time": "2026-12-31T08:23:49Z", "lat": 20.489327, "lon": 100.919888, "ele": 921.8, "text": "", "event": "Manual Point"},
-    # 12s. Laos Guide 1 (15:45 ICT = 2026-12-31T08:45:17Z Dec 31)
+    # 12r. Laos Guide 1 (15:45 ICT = 2026-12-31T08:45:17Z Dec 31)
     {"time": "2026-12-31T08:45:17Z", "lat": 20.496148, "lon": 100.938412, "ele": 946.4, "text": "", "event": "Manual Point"},
-    # 12t. Laos Guide 1 (16:06 ICT = 2026-12-31T09:06:37Z Dec 31)
+    # 12s. Laos Guide 1 (16:06 ICT = 2026-12-31T09:06:37Z Dec 31)
     {"time": "2026-12-31T09:06:37Z", "lat": 20.507306, "lon": 100.953934, "ele": 970.8, "text": "", "event": "Manual Point"},
-    # 12u. Laos Guide 1 (16:20 ICT = 2026-12-31T09:20:23Z Dec 31)
+    # 12t. Laos Guide 1 (16:20 ICT = 2026-12-31T09:20:23Z Dec 31)
     {"time": "2026-12-31T09:20:23Z", "lat": 20.519124, "lon": 100.954177, "ele": 986.5, "text": "", "event": "Manual Point"},
-    # 12v. Laos Guide 1 (16:28 ICT = 2026-12-31T09:28:03Z Dec 31)
+    # 12u. Laos Guide 1 (16:28 ICT = 2026-12-31T09:28:03Z Dec 31)
     {"time": "2026-12-31T09:28:03Z", "lat": 20.524977, "lon": 100.957309, "ele": 995.2, "text": "", "event": "Manual Point"},
-    # 12w. Laos Guide 1 (16:44 ICT = 2026-12-31T09:44:45Z Dec 31)
+    # 12v. Laos Guide 1 (16:44 ICT = 2026-12-31T09:44:45Z Dec 31)
     {"time": "2026-12-31T09:44:45Z", "lat": 20.531150, "lon": 100.970980, "ele": 1014.3, "text": "", "event": "Manual Point"},
-    # 12x. Laos Guide 1 (16:51 ICT = 2026-12-31T09:51:01Z Dec 31)
+    # 12w. Laos Guide 1 (16:51 ICT = 2026-12-31T09:51:01Z Dec 31)
     {"time": "2026-12-31T09:51:01Z", "lat": 20.535810, "lon": 100.974692, "ele": 1021.4, "text": "", "event": "Manual Point"},
-    # 12y. Laos Guide 1 (16:56 ICT = 2026-12-31T09:56:19Z Dec 31)
+    # 12x. Laos Guide 1 (16:56 ICT = 2026-12-31T09:56:19Z Dec 31)
     {"time": "2026-12-31T09:56:19Z", "lat": 20.540257, "lon": 100.973423, "ele": 1027.5, "text": "", "event": "Manual Point"},
+    
     # 13. Arrived Laos camp 1 (17:00 ICT = 10:00 UTC Dec 31)
     {"time": "2026-12-31T10:00:00Z", "lat": 20.543020, "lon": 100.975306, "ele": 1038.0, "text": "", "event": "Manual Point"},
+    
     # 14. Arrived Vieng Phoukha (11:30 ICT = 04:30 UTC Jan 1)
     {"time": "2027-01-01T04:30:00Z", "lat": 20.672522, "lon": 101.064309, "ele": 667.0, "text": "", "event": "Manual Point"},
 ]
