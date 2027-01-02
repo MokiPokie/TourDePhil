@@ -732,28 +732,26 @@ countries_list_str = ", ".join(flagged_countries)
 
 for t in transits:
   if t["mode"] == "plane" and len(t["coords"]) == 2:
-    lat1, lon1 = map(math.radians, t["coords"][0])
-    lat2, lon2 = map(math.radians, t["coords"][1])
-    d = 2 * math.asin(
-        math.sqrt(
-            math.sin((lat2 - lat1) / 2) ** 2
-            + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2
-        )
-    )
-    if d > 0.001:
-      steps = max(24, min(80, int(t["km"] // 50)))
+    lat1, lon1 = t["coords"][0]
+    lat2, lon2 = t["coords"][1]
+    dlat, dlon = lat2 - lat1, lon2 - lon1
+    span = math.hypot(dlat, dlon)
+    if span > 0.01:
+      # Perpendicular unit vector (preferring northward/eastward bow)
+      plat, plon = -dlon / span, dlat / span
+      if plat < 0 or (abs(plat) < 0.2 and plon < 0):
+        plat, plon = -plat, -plon
+      bow = span * 0.14
+      ctrl_lat = (lat1 + lat2) / 2.0 + plat * bow
+      ctrl_lon = (lon1 + lon2) / 2.0 + plon * bow
+      steps = max(24, min(64, int(t["km"] // 50)))
       arc = []
       for step in range(steps + 1):
         f = step / steps
-        a = math.sin((1 - f) * d) / math.sin(d)
-        b = math.sin(f * d) / math.sin(d)
-        x = a * math.cos(lat1) * math.cos(lon1) + b * math.cos(lat2) * math.cos(lon2)
-        y = a * math.cos(lat1) * math.sin(lon1) + b * math.cos(lat2) * math.sin(lon2)
-        z = a * math.sin(lat1) + b * math.sin(lat2)
-        arc.append([
-            round(math.degrees(math.atan2(z, math.sqrt(x * x + y * y))), 5),
-            round(math.degrees(math.atan2(y, x)), 5),
-        ])
+        inv = 1.0 - f
+        la = inv * inv * lat1 + 2.0 * inv * f * ctrl_lat + f * f * lat2
+        lo = inv * inv * lon1 + 2.0 * inv * f * ctrl_lon + f * f * lon2
+        arc.append([round(la, 5), round(lo, 5)])
       t["coords"] = arc
       t["mid"] = arc[len(arc) // 2]
 
