@@ -731,29 +731,34 @@ flagged_countries = [
 countries_list_str = ", ".join(flagged_countries)
 
 for t in transits:
-  if t["mode"] == "plane" and len(t["coords"]) == 2:
-    lat1, lon1 = t["coords"][0]
-    lat2, lon2 = t["coords"][1]
-    dlat, dlon = lat2 - lat1, lon2 - lon1
-    span = math.hypot(dlat, dlon)
-    if span > 0.01:
-      # Perpendicular unit vector (preferring northward/eastward bow)
-      plat, plon = -dlon / span, dlat / span
-      if plat < 0 or (abs(plat) < 0.2 and plon < 0):
-        plat, plon = -plat, -plon
-      bow = span * 0.14
-      ctrl_lat = (lat1 + lat2) / 2.0 + plat * bow
-      ctrl_lon = (lon1 + lon2) / 2.0 + plon * bow
-      steps = max(24, min(64, int(t["km"] // 50)))
-      arc = []
-      for step in range(steps + 1):
-        f = step / steps
-        inv = 1.0 - f
-        la = inv * inv * lat1 + 2.0 * inv * f * ctrl_lat + f * f * lat2
-        lo = inv * inv * lon1 + 2.0 * inv * f * ctrl_lon + f * f * lon2
-        arc.append([round(la, 5), round(lo, 5)])
-      t["coords"] = arc
-      t["mid"] = arc[len(arc) // 2]
+  if t["mode"] == "plane" and len(t["coords"]) >= 2:
+    curved = []
+    for hop in range(len(t["coords"]) - 1):
+      lat1, lon1 = t["coords"][hop]
+      lat2, lon2 = t["coords"][hop + 1]
+      dlat, dlon = lat2 - lat1, lon2 - lon1
+      span = math.hypot(dlat, dlon)
+      if span > 0.01:
+        plat, plon = -dlon / span, dlat / span
+        if plat < 0 or (abs(plat) < 0.2 and plon < 0):
+          plat, plon = -plat, -plon
+        bow = span * 0.14
+        ctrl_lat = (lat1 + lat2) / 2.0 + plat * bow
+        ctrl_lon = (lon1 + lon2) / 2.0 + plon * bow
+        steps = max(24, min(64, int(haversine_km(lat1, lon1, lat2, lon2) // 50)))
+        for step in range(steps + (1 if hop == len(t["coords"]) - 2 else 0)):
+          f = step / steps
+          inv = 1.0 - f
+          la = inv * inv * lat1 + 2.0 * inv * f * ctrl_lat + f * f * lat2
+          lo = inv * inv * lon1 + 2.0 * inv * f * ctrl_lon + f * f * lon2
+          curved.append([round(la, 5), round(lo, 5)])
+      else:
+        if hop == 0:
+          curved.append([lat1, lon1])
+        curved.append([lat2, lon2])
+    if len(curved) > 2:
+      t["coords"] = curved
+      t["mid"] = curved[len(curved) // 2]
 
 TRIP_DATA = {
     "is_live": is_live,
