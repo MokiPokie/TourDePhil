@@ -730,6 +730,33 @@ flagged_countries = [
 ]
 countries_list_str = ", ".join(flagged_countries)
 
+for t in transits:
+  if t["mode"] == "plane" and len(t["coords"]) == 2:
+    lat1, lon1 = map(math.radians, t["coords"][0])
+    lat2, lon2 = map(math.radians, t["coords"][1])
+    d = 2 * math.asin(
+        math.sqrt(
+            math.sin((lat2 - lat1) / 2) ** 2
+            + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2
+        )
+    )
+    if d > 0.001:
+      steps = max(24, min(80, int(t["km"] // 50)))
+      arc = []
+      for step in range(steps + 1):
+        f = step / steps
+        a = math.sin((1 - f) * d) / math.sin(d)
+        b = math.sin(f * d) / math.sin(d)
+        x = a * math.cos(lat1) * math.cos(lon1) + b * math.cos(lat2) * math.cos(lon2)
+        y = a * math.cos(lat1) * math.sin(lon1) + b * math.cos(lat2) * math.sin(lon2)
+        z = a * math.sin(lat1) + b * math.sin(lat2)
+        arc.append([
+            round(math.degrees(math.atan2(z, math.sqrt(x * x + y * y))), 5),
+            round(math.degrees(math.atan2(y, x)), 5),
+        ])
+      t["coords"] = arc
+      t["mid"] = arc[len(arc) // 2]
+
 TRIP_DATA = {
     "is_live": is_live,
     "worker_url": WORKER_URL,
