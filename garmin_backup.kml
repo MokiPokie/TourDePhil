@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <kml xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.opengis.net/kml/2.2">
   <Document>
-    <name>KML Export 1/1/2027 11:59:01 PM</name>
+    <name>KML Export 1/2/2027 12:34:09 AM</name>
     <Style id="style_emergency">
       <IconStyle>
         <colorMode>normal</colorMode>
@@ -237016,7 +237016,7 @@
         </Point>
       </Placemark>
       <Placemark>
-        <name>Phil Simms</name>
+        <name />
         <visibility>true</visibility>
         <description />
         <TimeStamp>
@@ -237089,6 +237089,918 @@
           <extrude>false</extrude>
           <altitudeMode>absolute</altitudeMode>
           <coordinates>101.064433,20.672278,667</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name />
+        <visibility>true</visibility>
+        <description />
+        <TimeStamp>
+          <when>2027-01-01T23:59:00Z</when>
+        </TimeStamp>
+        <styleUrl>#style_7331465</styleUrl>
+        <ExtendedData>
+          <Data name="Id">
+            <value>188794804</value>
+          </Data>
+          <Data name="Time UTC">
+            <value>1/1/2027 11:59:00 PM</value>
+          </Data>
+          <Data name="Time">
+            <value>1/1/2027 11:59:00 PM</value>
+          </Data>
+          <Data name="Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Map Display Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Device Type">
+            <value>inReach Mini 2</value>
+          </Data>
+          <Data name="IMEI">
+            <value>301434131992090</value>
+          </Data>
+          <Data name="Incident Id">
+            <value />
+          </Data>
+          <Data name="Latitude">
+            <value>20.672300</value>
+          </Data>
+          <Data name="Longitude">
+            <value>101.064241</value>
+          </Data>
+          <Data name="Elevation">
+            <value>667.80 m from MSL</value>
+          </Data>
+          <Data name="Velocity">
+            <value>2.0 km/h</value>
+          </Data>
+          <Data name="Course">
+            <value>270.00 ° True</value>
+          </Data>
+          <Data name="Valid GPS Fix">
+            <value>True</value>
+          </Data>
+          <Data name="In Emergency">
+            <value>False</value>
+          </Data>
+          <Data name="Text">
+            <value />
+          </Data>
+          <Data name="Note">
+            <value />
+          </Data>
+          <Data name="Event">
+            <value>Tracking turned on from device.</value>
+          </Data>
+          <Data name="Device Identifier">
+            <value />
+          </Data>
+          <Data name="SpatialRefSystem">
+            <value>WGS84</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <extrude>false</extrude>
+          <altitudeMode>absolute</altitudeMode>
+          <coordinates>101.064241,20.6723,667.8</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name />
+        <visibility>true</visibility>
+        <description />
+        <TimeStamp>
+          <when>2027-01-02T00:09:00Z</when>
+        </TimeStamp>
+        <styleUrl>#style_7331465</styleUrl>
+        <ExtendedData>
+          <Data name="Id">
+            <value>188795467</value>
+          </Data>
+          <Data name="Time UTC">
+            <value>1/2/2027 12:09:00 AM</value>
+          </Data>
+          <Data name="Time">
+            <value>1/2/2027 12:09:00 AM</value>
+          </Data>
+          <Data name="Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Map Display Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Device Type">
+            <value>inReach Mini 2</value>
+          </Data>
+          <Data name="IMEI">
+            <value>301434131992090</value>
+          </Data>
+          <Data name="Incident Id">
+            <value />
+          </Data>
+          <Data name="Latitude">
+            <value>20.677288</value>
+          </Data>
+          <Data name="Longitude">
+            <value>101.062846</value>
+          </Data>
+          <Data name="Elevation">
+            <value>667.80 m from MSL</value>
+          </Data>
+          <Data name="Velocity">
+            <value>16.4 km/h</value>
+          </Data>
+          <Data name="Course">
+            <value>315.00 ° True</value>
+          </Data>
+          <Data name="Valid GPS Fix">
+            <value>True</value>
+          </Data>
+          <Data name="In Emergency">
+            <value>False</value>
+          </Data>
+          <Data name="Text">
+            <value />
+          </Data>
+          <Data name="Note">
+            <value />
+          </Data>
+          <Data name="Event">
+            <value>Tracking message received.</value>
+          </Data>
+          <Data name="Device Identifier">
+            <value />
+          </Data>
+          <Data name="SpatialRefSystem">
+            <value>WGS84</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <extrude>false</extrude>
+          <altitudeMode>absolute</altitudeMode>
+          <coordinates>101.062846,20.677288,667.8</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name />
+        <visibility>true</visibility>
+        <description />
+        <TimeStamp>
+          <when>2027-01-02T00:09:00Z</when>
+        </TimeStamp>
+        <styleUrl>#style_7331465</styleUrl>
+        <ExtendedData>
+          <Data name="Id">
+            <value>188795489</value>
+          </Data>
+          <Data name="Time UTC">
+            <value>1/2/2027 12:09:00 AM</value>
+          </Data>
+          <Data name="Time">
+            <value>1/2/2027 12:09:00 AM</value>
+          </Data>
+          <Data name="Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Map Display Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Device Type">
+            <value>inReach Mini 2</value>
+          </Data>
+          <Data name="IMEI">
+            <value>301434131992090</value>
+          </Data>
+          <Data name="Incident Id">
+            <value />
+          </Data>
+          <Data name="Latitude">
+            <value>20.677288</value>
+          </Data>
+          <Data name="Longitude">
+            <value>101.062846</value>
+          </Data>
+          <Data name="Elevation">
+            <value>667.80 m from MSL</value>
+          </Data>
+          <Data name="Velocity">
+            <value>16.4 km/h</value>
+          </Data>
+          <Data name="Course">
+            <value>315.00 ° True</value>
+          </Data>
+          <Data name="Valid GPS Fix">
+            <value>True</value>
+          </Data>
+          <Data name="In Emergency">
+            <value>False</value>
+          </Data>
+          <Data name="Text">
+            <value />
+          </Data>
+          <Data name="Note">
+            <value />
+          </Data>
+          <Data name="Event">
+            <value>Tracking message received.</value>
+          </Data>
+          <Data name="Device Identifier">
+            <value />
+          </Data>
+          <Data name="SpatialRefSystem">
+            <value>WGS84</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <extrude>false</extrude>
+          <altitudeMode>absolute</altitudeMode>
+          <coordinates>101.062846,20.677288,667.8</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name />
+        <visibility>true</visibility>
+        <description />
+        <TimeStamp>
+          <when>2027-01-02T00:09:00Z</when>
+        </TimeStamp>
+        <styleUrl>#style_7331465</styleUrl>
+        <ExtendedData>
+          <Data name="Id">
+            <value>188795508</value>
+          </Data>
+          <Data name="Time UTC">
+            <value>1/2/2027 12:09:00 AM</value>
+          </Data>
+          <Data name="Time">
+            <value>1/2/2027 12:09:00 AM</value>
+          </Data>
+          <Data name="Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Map Display Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Device Type">
+            <value>inReach Mini 2</value>
+          </Data>
+          <Data name="IMEI">
+            <value>301434131992090</value>
+          </Data>
+          <Data name="Incident Id">
+            <value />
+          </Data>
+          <Data name="Latitude">
+            <value>20.677288</value>
+          </Data>
+          <Data name="Longitude">
+            <value>101.062846</value>
+          </Data>
+          <Data name="Elevation">
+            <value>667.80 m from MSL</value>
+          </Data>
+          <Data name="Velocity">
+            <value>16.4 km/h</value>
+          </Data>
+          <Data name="Course">
+            <value>315.00 ° True</value>
+          </Data>
+          <Data name="Valid GPS Fix">
+            <value>True</value>
+          </Data>
+          <Data name="In Emergency">
+            <value>False</value>
+          </Data>
+          <Data name="Text">
+            <value />
+          </Data>
+          <Data name="Note">
+            <value />
+          </Data>
+          <Data name="Event">
+            <value>Tracking message received.</value>
+          </Data>
+          <Data name="Device Identifier">
+            <value />
+          </Data>
+          <Data name="SpatialRefSystem">
+            <value>WGS84</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <extrude>false</extrude>
+          <altitudeMode>absolute</altitudeMode>
+          <coordinates>101.062846,20.677288,667.8</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name />
+        <visibility>true</visibility>
+        <description />
+        <TimeStamp>
+          <when>2027-01-02T00:09:00Z</when>
+        </TimeStamp>
+        <styleUrl>#style_7331465</styleUrl>
+        <ExtendedData>
+          <Data name="Id">
+            <value>188795516</value>
+          </Data>
+          <Data name="Time UTC">
+            <value>1/2/2027 12:09:00 AM</value>
+          </Data>
+          <Data name="Time">
+            <value>1/2/2027 12:09:00 AM</value>
+          </Data>
+          <Data name="Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Map Display Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Device Type">
+            <value>inReach Mini 2</value>
+          </Data>
+          <Data name="IMEI">
+            <value>301434131992090</value>
+          </Data>
+          <Data name="Incident Id">
+            <value />
+          </Data>
+          <Data name="Latitude">
+            <value>20.677288</value>
+          </Data>
+          <Data name="Longitude">
+            <value>101.062846</value>
+          </Data>
+          <Data name="Elevation">
+            <value>667.80 m from MSL</value>
+          </Data>
+          <Data name="Velocity">
+            <value>16.4 km/h</value>
+          </Data>
+          <Data name="Course">
+            <value>315.00 ° True</value>
+          </Data>
+          <Data name="Valid GPS Fix">
+            <value>True</value>
+          </Data>
+          <Data name="In Emergency">
+            <value>False</value>
+          </Data>
+          <Data name="Text">
+            <value />
+          </Data>
+          <Data name="Note">
+            <value />
+          </Data>
+          <Data name="Event">
+            <value>Tracking message received.</value>
+          </Data>
+          <Data name="Device Identifier">
+            <value />
+          </Data>
+          <Data name="SpatialRefSystem">
+            <value>WGS84</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <extrude>false</extrude>
+          <altitudeMode>absolute</altitudeMode>
+          <coordinates>101.062846,20.677288,667.8</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name />
+        <visibility>true</visibility>
+        <description />
+        <TimeStamp>
+          <when>2027-01-02T00:09:00Z</when>
+        </TimeStamp>
+        <styleUrl>#style_7331465</styleUrl>
+        <ExtendedData>
+          <Data name="Id">
+            <value>188795528</value>
+          </Data>
+          <Data name="Time UTC">
+            <value>1/2/2027 12:09:00 AM</value>
+          </Data>
+          <Data name="Time">
+            <value>1/2/2027 12:09:00 AM</value>
+          </Data>
+          <Data name="Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Map Display Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Device Type">
+            <value>inReach Mini 2</value>
+          </Data>
+          <Data name="IMEI">
+            <value>301434131992090</value>
+          </Data>
+          <Data name="Incident Id">
+            <value />
+          </Data>
+          <Data name="Latitude">
+            <value>20.677288</value>
+          </Data>
+          <Data name="Longitude">
+            <value>101.062846</value>
+          </Data>
+          <Data name="Elevation">
+            <value>667.80 m from MSL</value>
+          </Data>
+          <Data name="Velocity">
+            <value>16.4 km/h</value>
+          </Data>
+          <Data name="Course">
+            <value>315.00 ° True</value>
+          </Data>
+          <Data name="Valid GPS Fix">
+            <value>True</value>
+          </Data>
+          <Data name="In Emergency">
+            <value>False</value>
+          </Data>
+          <Data name="Text">
+            <value />
+          </Data>
+          <Data name="Note">
+            <value />
+          </Data>
+          <Data name="Event">
+            <value>Tracking message received.</value>
+          </Data>
+          <Data name="Device Identifier">
+            <value />
+          </Data>
+          <Data name="SpatialRefSystem">
+            <value>WGS84</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <extrude>false</extrude>
+          <altitudeMode>absolute</altitudeMode>
+          <coordinates>101.062846,20.677288,667.8</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name />
+        <visibility>true</visibility>
+        <description />
+        <TimeStamp>
+          <when>2027-01-02T00:09:00Z</when>
+        </TimeStamp>
+        <styleUrl>#style_7331465</styleUrl>
+        <ExtendedData>
+          <Data name="Id">
+            <value>188795597</value>
+          </Data>
+          <Data name="Time UTC">
+            <value>1/2/2027 12:09:00 AM</value>
+          </Data>
+          <Data name="Time">
+            <value>1/2/2027 12:09:00 AM</value>
+          </Data>
+          <Data name="Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Map Display Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Device Type">
+            <value>inReach Mini 2</value>
+          </Data>
+          <Data name="IMEI">
+            <value>301434131992090</value>
+          </Data>
+          <Data name="Incident Id">
+            <value />
+          </Data>
+          <Data name="Latitude">
+            <value>20.677288</value>
+          </Data>
+          <Data name="Longitude">
+            <value>101.062846</value>
+          </Data>
+          <Data name="Elevation">
+            <value>667.80 m from MSL</value>
+          </Data>
+          <Data name="Velocity">
+            <value>16.4 km/h</value>
+          </Data>
+          <Data name="Course">
+            <value>315.00 ° True</value>
+          </Data>
+          <Data name="Valid GPS Fix">
+            <value>True</value>
+          </Data>
+          <Data name="In Emergency">
+            <value>False</value>
+          </Data>
+          <Data name="Text">
+            <value />
+          </Data>
+          <Data name="Note">
+            <value />
+          </Data>
+          <Data name="Event">
+            <value>Tracking message received.</value>
+          </Data>
+          <Data name="Device Identifier">
+            <value />
+          </Data>
+          <Data name="SpatialRefSystem">
+            <value>WGS84</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <extrude>false</extrude>
+          <altitudeMode>absolute</altitudeMode>
+          <coordinates>101.062846,20.677288,667.8</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name />
+        <visibility>true</visibility>
+        <description />
+        <TimeStamp>
+          <when>2027-01-02T00:09:00Z</when>
+        </TimeStamp>
+        <styleUrl>#style_7331465</styleUrl>
+        <ExtendedData>
+          <Data name="Id">
+            <value>188795613</value>
+          </Data>
+          <Data name="Time UTC">
+            <value>1/2/2027 12:09:00 AM</value>
+          </Data>
+          <Data name="Time">
+            <value>1/2/2027 12:09:00 AM</value>
+          </Data>
+          <Data name="Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Map Display Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Device Type">
+            <value>inReach Mini 2</value>
+          </Data>
+          <Data name="IMEI">
+            <value>301434131992090</value>
+          </Data>
+          <Data name="Incident Id">
+            <value />
+          </Data>
+          <Data name="Latitude">
+            <value>20.677288</value>
+          </Data>
+          <Data name="Longitude">
+            <value>101.062846</value>
+          </Data>
+          <Data name="Elevation">
+            <value>667.80 m from MSL</value>
+          </Data>
+          <Data name="Velocity">
+            <value>16.4 km/h</value>
+          </Data>
+          <Data name="Course">
+            <value>315.00 ° True</value>
+          </Data>
+          <Data name="Valid GPS Fix">
+            <value>True</value>
+          </Data>
+          <Data name="In Emergency">
+            <value>False</value>
+          </Data>
+          <Data name="Text">
+            <value />
+          </Data>
+          <Data name="Note">
+            <value />
+          </Data>
+          <Data name="Event">
+            <value>Tracking message received.</value>
+          </Data>
+          <Data name="Device Identifier">
+            <value />
+          </Data>
+          <Data name="SpatialRefSystem">
+            <value>WGS84</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <extrude>false</extrude>
+          <altitudeMode>absolute</altitudeMode>
+          <coordinates>101.062846,20.677288,667.8</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name />
+        <visibility>true</visibility>
+        <description />
+        <TimeStamp>
+          <when>2027-01-02T00:09:00Z</when>
+        </TimeStamp>
+        <styleUrl>#style_7331465</styleUrl>
+        <ExtendedData>
+          <Data name="Id">
+            <value>188795645</value>
+          </Data>
+          <Data name="Time UTC">
+            <value>1/2/2027 12:09:00 AM</value>
+          </Data>
+          <Data name="Time">
+            <value>1/2/2027 12:09:00 AM</value>
+          </Data>
+          <Data name="Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Map Display Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Device Type">
+            <value>inReach Mini 2</value>
+          </Data>
+          <Data name="IMEI">
+            <value>301434131992090</value>
+          </Data>
+          <Data name="Incident Id">
+            <value />
+          </Data>
+          <Data name="Latitude">
+            <value>20.677288</value>
+          </Data>
+          <Data name="Longitude">
+            <value>101.062846</value>
+          </Data>
+          <Data name="Elevation">
+            <value>667.80 m from MSL</value>
+          </Data>
+          <Data name="Velocity">
+            <value>16.4 km/h</value>
+          </Data>
+          <Data name="Course">
+            <value>315.00 ° True</value>
+          </Data>
+          <Data name="Valid GPS Fix">
+            <value>True</value>
+          </Data>
+          <Data name="In Emergency">
+            <value>False</value>
+          </Data>
+          <Data name="Text">
+            <value />
+          </Data>
+          <Data name="Note">
+            <value />
+          </Data>
+          <Data name="Event">
+            <value>Tracking message received.</value>
+          </Data>
+          <Data name="Device Identifier">
+            <value />
+          </Data>
+          <Data name="SpatialRefSystem">
+            <value>WGS84</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <extrude>false</extrude>
+          <altitudeMode>absolute</altitudeMode>
+          <coordinates>101.062846,20.677288,667.8</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name />
+        <visibility>true</visibility>
+        <description />
+        <TimeStamp>
+          <when>2027-01-02T00:09:00Z</when>
+        </TimeStamp>
+        <styleUrl>#style_7331465</styleUrl>
+        <ExtendedData>
+          <Data name="Id">
+            <value>188795674</value>
+          </Data>
+          <Data name="Time UTC">
+            <value>1/2/2027 12:09:00 AM</value>
+          </Data>
+          <Data name="Time">
+            <value>1/2/2027 12:09:00 AM</value>
+          </Data>
+          <Data name="Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Map Display Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Device Type">
+            <value>inReach Mini 2</value>
+          </Data>
+          <Data name="IMEI">
+            <value>301434131992090</value>
+          </Data>
+          <Data name="Incident Id">
+            <value />
+          </Data>
+          <Data name="Latitude">
+            <value>20.677288</value>
+          </Data>
+          <Data name="Longitude">
+            <value>101.062846</value>
+          </Data>
+          <Data name="Elevation">
+            <value>667.80 m from MSL</value>
+          </Data>
+          <Data name="Velocity">
+            <value>16.4 km/h</value>
+          </Data>
+          <Data name="Course">
+            <value>315.00 ° True</value>
+          </Data>
+          <Data name="Valid GPS Fix">
+            <value>True</value>
+          </Data>
+          <Data name="In Emergency">
+            <value>False</value>
+          </Data>
+          <Data name="Text">
+            <value />
+          </Data>
+          <Data name="Note">
+            <value />
+          </Data>
+          <Data name="Event">
+            <value>Tracking message received.</value>
+          </Data>
+          <Data name="Device Identifier">
+            <value />
+          </Data>
+          <Data name="SpatialRefSystem">
+            <value>WGS84</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <extrude>false</extrude>
+          <altitudeMode>absolute</altitudeMode>
+          <coordinates>101.062846,20.677288,667.8</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name />
+        <visibility>true</visibility>
+        <description />
+        <TimeStamp>
+          <when>2027-01-02T00:19:00Z</when>
+        </TimeStamp>
+        <styleUrl>#style_7331465</styleUrl>
+        <ExtendedData>
+          <Data name="Id">
+            <value>188796173</value>
+          </Data>
+          <Data name="Time UTC">
+            <value>1/2/2027 12:19:00 AM</value>
+          </Data>
+          <Data name="Time">
+            <value>1/2/2027 12:19:00 AM</value>
+          </Data>
+          <Data name="Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Map Display Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Device Type">
+            <value>inReach Mini 2</value>
+          </Data>
+          <Data name="IMEI">
+            <value>301434131992090</value>
+          </Data>
+          <Data name="Incident Id">
+            <value />
+          </Data>
+          <Data name="Latitude">
+            <value>20.686055</value>
+          </Data>
+          <Data name="Longitude">
+            <value>101.066108</value>
+          </Data>
+          <Data name="Elevation">
+            <value>708.67 m from MSL</value>
+          </Data>
+          <Data name="Velocity">
+            <value>0.0 km/h</value>
+          </Data>
+          <Data name="Course">
+            <value>0.00 ° True</value>
+          </Data>
+          <Data name="Valid GPS Fix">
+            <value>True</value>
+          </Data>
+          <Data name="In Emergency">
+            <value>False</value>
+          </Data>
+          <Data name="Text">
+            <value />
+          </Data>
+          <Data name="Note">
+            <value />
+          </Data>
+          <Data name="Event">
+            <value>Tracking message received.</value>
+          </Data>
+          <Data name="Device Identifier">
+            <value />
+          </Data>
+          <Data name="SpatialRefSystem">
+            <value>WGS84</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <extrude>false</extrude>
+          <altitudeMode>absolute</altitudeMode>
+          <coordinates>101.066108,20.686055,708.67</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Phil Simms</name>
+        <visibility>true</visibility>
+        <description />
+        <TimeStamp>
+          <when>2027-01-02T00:29:00Z</when>
+        </TimeStamp>
+        <styleUrl>#style_7331465</styleUrl>
+        <ExtendedData>
+          <Data name="Id">
+            <value>188796835</value>
+          </Data>
+          <Data name="Time UTC">
+            <value>1/2/2027 12:29:00 AM</value>
+          </Data>
+          <Data name="Time">
+            <value>1/2/2027 12:29:00 AM</value>
+          </Data>
+          <Data name="Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Map Display Name">
+            <value>Phil Simms</value>
+          </Data>
+          <Data name="Device Type">
+            <value>inReach Mini 2</value>
+          </Data>
+          <Data name="IMEI">
+            <value>301434131992090</value>
+          </Data>
+          <Data name="Incident Id">
+            <value />
+          </Data>
+          <Data name="Latitude">
+            <value>20.685475</value>
+          </Data>
+          <Data name="Longitude">
+            <value>101.067438</value>
+          </Data>
+          <Data name="Elevation">
+            <value>708.67 m from MSL</value>
+          </Data>
+          <Data name="Velocity">
+            <value>4.0 km/h</value>
+          </Data>
+          <Data name="Course">
+            <value>0.00 ° True</value>
+          </Data>
+          <Data name="Valid GPS Fix">
+            <value>True</value>
+          </Data>
+          <Data name="In Emergency">
+            <value>False</value>
+          </Data>
+          <Data name="Text">
+            <value />
+          </Data>
+          <Data name="Note">
+            <value />
+          </Data>
+          <Data name="Event">
+            <value>Tracking message received.</value>
+          </Data>
+          <Data name="Device Identifier">
+            <value />
+          </Data>
+          <Data name="SpatialRefSystem">
+            <value>WGS84</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <extrude>false</extrude>
+          <altitudeMode>absolute</altitudeMode>
+          <coordinates>101.067438,20.685475,708.67</coordinates>
         </Point>
       </Placemark>
       <Placemark>
@@ -240216,7 +241128,19 @@
 101.064433,20.672278,667
 101.064433,20.672278,667
 101.064433,20.672278,667
-101.064433,20.672278,667</coordinates>
+101.064433,20.672278,667
+101.064241,20.6723,667.8
+101.062846,20.677288,667.8
+101.062846,20.677288,667.8
+101.062846,20.677288,667.8
+101.062846,20.677288,667.8
+101.062846,20.677288,667.8
+101.062846,20.677288,667.8
+101.062846,20.677288,667.8
+101.062846,20.677288,667.8
+101.062846,20.677288,667.8
+101.066108,20.686055,708.67
+101.067438,20.685475,708.67</coordinates>
         </LineString>
       </Placemark>
     </Folder>
